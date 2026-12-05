@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>报告标题 · AI 报告</title>
+  <link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#business">商业新闻</a></li>
+        <li><a href="#tech">行业科技</a></li>
+        <li><a href="#papers">论文研究</a></li>
+        <li><a href="#next">下周专题候选</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">定期报告</p>
+      <h1>报告标题</h1>
+      <p class="meta">覆盖：YYYY年M月D日–M月D日 · 亚洲/上海时间（UTC+8）· 撰于 YYYY年M月D日</p>
+      <p class="lede">用两三句话概括本期最重要的变化。</p>
+
+      <h2 id="takeaways"><span class="num">01</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">跨板块的几件事</p>
+        <ol>
+          <li>要点一，写清事实，不写判断。</li>
+        </ol>
+      </div>
+
+      <h2 id="business"><span class="num">02</span>商业新闻</h2>
+      <p class="section-intro">本板块只收融资并购、业绩与合作、监管政策和竞争格局变化。</p>
+
+      <article class="item" id="item-1">
+        <h3>条目标题</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>只写已核过的事实。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>说明影响，仍与事实分开。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>可选。必须单独标注，写清依据和还不确定的地方，不把推测写成既成事实。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="#">来源链接</a>，YYYY-MM-DD。</p>
+        <!--
+        <figure>
+          <img src="../素材/example.png" alt="图注">
+          <figcaption>图注，并注明出处。</figcaption>
+        </figure>
+        -->
+      </article>
+
+      <h2 id="tech"><span class="num">03</span>行业科技</h2>
+      <p class="section-intro">本板块收模型与产品发布、芯片与云推理基础设施，以及 Agent、编程与机器人等落地进展。</p>
+
+      <h2 id="papers"><span class="num">04</span>论文研究</h2>
+      <p class="section-intro">以下论文均为预印本或研究器物，除另有说明外尚未经同行评审。</p>
+
+      <h2 id="next"><span class="num">05</span>值得做成下周专题的问题</h2>
+      <div class="next">
+        <ol>
+          <li>问题一。</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">06</span>主要来源</h2>
+      <ol class="sources-list">
+        <li>
+          <div>
+            <a href="#">来源标题</a>
+            <span class="site">机构</span>
+            <span class="date">YYYY-MM-DD</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="footer">由「AI 报告」撰写。本地文件，可用浏览器直接打开。打印时目录会自动隐藏。</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>

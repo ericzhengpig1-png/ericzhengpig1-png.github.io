@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能定期报告：2026年12月1–3日 · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#scope">覆盖范围</a></li>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#business">商业新闻</a></li>
+        <li><a class="depth-1" href="#pacing">Anthropic 与 OpenAI 公开约束前沿训练</a></li>
+        <li><a class="depth-1" href="#openai-aws">OpenAI 与 AWS 扩大企业合作</a></li>
+        <li><a class="depth-1" href="#google-search">Google 拆分搜索历史与 AI 训练</a></li>
+        <li><a class="depth-1" href="#openai-apple">OpenAI 反诉苹果商业秘密</a></li>
+        <li><a href="#tech">行业科技</a></li>
+        <li><a class="depth-1" href="#ergo">Amazon Ergo 与智能体基础设施</a></li>
+        <li><a class="depth-1" href="#cellgemma">DeepMind 开源 CellGemma</a></li>
+        <li><a class="depth-1" href="#muse-charm">Meta Muse Charm 开售</a></li>
+        <li><a class="depth-1" href="#claude-watch">Claude for Apple Watch</a></li>
+        <li><a class="depth-1" href="#bytedance">字节 Seed TTS 3.0 与 Seedance Space</a></li>
+        <li><a class="depth-1" href="#qwen-audio">通义千问 Qwen-Audio-3.1-Live</a></li>
+        <li><a href="#papers">论文研究</a></li>
+        <li><a class="depth-1" href="#lumine">Lumine 2</a></li>
+        <li><a class="depth-1" href="#lattices">Anthropic 格密论文与 Lean 形式化</a></li>
+        <li><a class="depth-1" href="#group-evo">Group Evolution</a></li>
+        <li><a class="depth-1" href="#kairos">Kairos 3.2</a></li>
+        <li><a class="depth-1" href="#pickpack">PickPack</a></li>
+        <li><a href="#next">下周专题候选</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">定期报告</p>
+      <h1>人工智能定期报告：2026年12月1–3日</h1>
+      <p class="meta">覆盖：2026年12月1日–3日 · 亚洲/上海时间（UTC+8）· 撰于 2026年12月3日</p>
+      <p class="lede">这一期整理前沿实验室的安全约束与监管主张、OpenAI 与 AWS 的企业绑定、Amazon Ergo 开源权重、CellGemma 与消费级 AI 硬件，以及几篇可验证性较强的预印本。</p>
+
+      <h2 id="scope"><span class="num">00</span>覆盖范围</h2>
+      <p>本期以 2026 年 12 月 1 日至 12 月 3 日（亚洲/上海时间，UTC+8）为主覆盖窗口。若无特别说明，页面上的日期都按这一时区报告；带有其他时区的时间戳已换算。</p>
+      <p>12 月 1 日至 3 日硬新闻相对集中，但 11 月 27 日至 30 日有几项仍在发酵、且足以改变监管辩论或竞争格局的动态，因此一并收入，并在条目中写清原始日期。未独立核实的数字、引语或二手摘要，不写进正文。</p>
+
+      <h2 id="takeaways"><span class="num">01</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">跨板块的五件事</p>
+        <ol>
+          <li>美国头部实验室在同一时段公开主张给超级智能设限：Anthropic 把下一代前沿预训练从 11 月推迟至 1 月，并试验 14 天的能力递归改进等待期；OpenAI 提出跨越能力门槛前须证明安全措施足够，并准备公布困惑度进展。这是公司自愿约束和政策倡导，还不是法律。</li>
+          <li>OpenAI 与 AWS 在 re:Invent 扩大企业合作，把网络安全模型、Bedrock 托管智能体和驻场工程绑在一起；AWS 同时发布 1.1 万亿参数开源权重模型 Ergo，以及用自动化推理约束智能体行为的 Greenlight。云与模型的企业绑定在加深。</li>
+          <li>Google DeepMind 开源 CellGemma，并展示经湿实验验证的 CAR T 增敏预测；同一窗口还出现可通关现代 3A 游戏的开源智能体，以及用 Lean 机器检查的密码学与学习理论结果。科学与具身方向的可验证性被推到前台。</li>
+          <li>消费级 AI 硬件进入零售：Meta 开售 299 美元的 Muse Charm；Anthropic 推出 Apple Watch 版 Claude。专用终端从概念进入交付。</li>
+          <li>诉讼与数据政策同步出现：OpenAI 就商业秘密反诉苹果（苹果否认）；Google 把搜索历史与生成式 AI 训练拆成可单独关闭的选项。字节跳动则用 Seed TTS 3.0 和 Seedance Space 加码语音与沉浸视频。</li>
+        </ol>
+      </div>
+
+      <h2 id="business"><span class="num">02</span>商业新闻</h2>
+      <p class="section-intro">本板块只收融资并购、业绩与合作、监管政策和竞争格局变化。</p>
+
+      <article class="item" id="pacing">
+        <h3>Anthropic 与 OpenAI 公开约束前沿训练</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Anthropic CEO Dario Amodei 发表长文《We Must Pace the Frontier, Part 2》。文章提出美国前沿 AI 立法的五项原则：风险评估要覆盖训练与内部部署；强制测试与审计，政府可阻止不可接受的发布或前沿训练；嵌入式评估方享有近似员工的访问权；设 60 至 90 天等待期，限制新前沿模型立即用于提升下一代能力，以防止完整递归自我改进；以及放缓前沿推进节奏。他也呼吁国会将两党 MATCH、AI OVERWATCH 和 Chip Security 法案纳入国防授权法。</p>
+          <p>同一篇文章写明，Anthropic 已主动把下一代模型的预训练推迟至少六周，从 11 月改到 1 月，主要用于加强权重保护与对齐质量。公司称这不是因为已发生安全事件，若 1 月前进展不满意会再延期；小规模内部研发未停，可补回部分但非全部延误。另一项实验是：对于推进前沿的新模型，训练完成后 14 天内不用其做下一代能力研究，安全与对齐工作除外。Amodei 明确这 14 天远短于他建议立法规定的 60 天以上。</p>
+          <p>同日，Sam Altman、Greg Brockman 与 OpenAI 发表《People must remain in control of the future》。文章提出两条原则：对超级智能相对于人的能力设置可随安全技术信心调整的上限；跨越一系列能力门槛前，须证明安全措施已足够。作者认为困惑度加其他评测是目前最有希望的共享尺度，并决定公布困惑度进展；第一个门槛的核心应是可监控性。文章称，OpenAI 曾在 9 月暂停其最强模型的训练与评估以开展安全工作。他们写道：宁愿永远不打造超级智能，也不愿以丧失人类对自身未来的控制为代价去打造它。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是前沿实验室少见的同步表态：把自愿等待、共享能力尺度和立法倡导放在一起。它也暴露了差距：Anthropic 自己承诺的 14 天远短于它建议的 60 至 90 天；OpenAI 的门槛尚未给出可执行的公共数值。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>基于两篇官方文章的文本，这更像是在为共享规则叙事，而不是已经存在可执行的行业速度限制。还不确定的是：国会是否采纳相关条款、其他实验室是否跟进、以及这些约束会如何影响 2027 年初的模型发布日程。</p>
+        </aside>
+        <p class="source">来源与日期。Amodei 长文页面标注 2026 年 11 月：<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">darioamodei.com</a>。TechCrunch 于美国太平洋时间 11 月 30 日 7:59 报道，对应亚洲/上海时间 11 月 30 日 23:59。OpenAI 文章标注 2026 年 11 月 30 日：<a href="https://openai.com/index/people-must-remain-in-control-of-the-future">openai.com</a>。</p>
+      </article>
+
+      <article class="item" id="openai-aws">
+        <h3>OpenAI 与 AWS 扩大企业合作</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>OpenAI 在 AWS re:Invent 期间宣布扩大合作。符合条件的 AWS 客户可通过 Daybreak Red 使用 GPT-6 Cyber，通过 Daybreak Blue 使用 GPT-6 Sol 与 GPT-6 Luna，用于发现可利用漏洞并测试防御；GPT-6.2 Cyber 即将登录 Bedrock。OpenAI 称，正为基础服务行业的合格 AWS 客户提供总额最高 2500 万美元、由 OpenAI 出资的 AWS 信用额，每家最高 5 万美元，用于 Daybreak 模型，信用额于 2027 年 3 月 31 日到期。Amazon Bedrock Managed Agents for OpenAI 进入公开预览。双方还宣布共同派驻前置工程师（含 OpenAI Deployment Company）进入客户自己的 AWS 环境，并通过 AWS AI Factories 把 OpenAI 模型送到客户数据中心、仍用 Bedrock 接口做推理。OpenAI 称 JPMorgan Chase 正在 Bedrock 上用 Cyber 模型做红队与渗透测试。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这把前沿模型、云上安全工具链和驻场落地服务绑定在同一个企业渠道里。对于已在 AWS 上跑业务的大客户，采购和部署路径更短；对于云厂商之间，这也是一种更紧密的模型分销关系。</p>
+        </div>
+        <p class="source">来源与日期。OpenAI 官方博客，标注 2026 年 12 月 1 日：<a href="https://openai.com/index/openai-aws-reinvent-2026/">openai.com</a>。</p>
+      </article>
+
+      <article class="item" id="google-search">
+        <h3>Google 拆分搜索历史与 AI 训练</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Google 宣布新增一项独立设置：用户可以保留 Search Services History，同时退出将未来在 Search、Maps 和 Shopping 等搜索服务中的活动用于训练生成式 AI 模型。新设置将在未来数月全球推开，目前并非一夜全部到位。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是对之前「要退出训练就得关掉搜索历史」政策的修正。它不改变已用历史数据训练过的模型，但把消费者对搜索个性化与模型训练的控制权拆开了。</p>
+        </div>
+        <p class="source">来源与日期。Google 官方博客，标注 2026 年 11 月 30 日：<a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/">blog.google</a>。</p>
+      </article>
+
+      <article class="item" id="openai-apple">
+        <h3>OpenAI 反诉苹果商业秘密</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>据路透社报道，OpenAI 在加州联邦法院提出反请求，指控苹果通过重新聘用一名曾在 OpenAI 工作约六个月的前员工获取其新设备与硬件路线机密信息，并施压供应商不要参与 OpenAI 的消费级 AI 设备。OpenAI 还称，苹果的雇佣做法意在困住员工、阻止他们前往竞争对手，并称已有 400 名员工从苹果投奔 OpenAI。苹果否认借重聘员工获取机密信息，也否认试图压制 AI 设备制造竞争，并称这些反请求是为了转移视线。苹果于 7 月起诉 OpenAI 及前苹果员工 Tang Tan、Chang Liu。以上均为诉讼主张和媒体转述，尚非法院认定的事实。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>诉争落点在消费级 AI 硬件与人才。若诉讼持续，它可能影响供应链合作和高管跳槽，但目前只能当作双方的对抗性主张来读。</p>
+        </div>
+        <p class="source">来源与日期。路透社，标注 2026 年 11 月 27 日 18:28 UTC（亚洲/上海时间 11 月 28 日 02:28），11 月 28 日更新：<a href="https://www.reuters.com/5f374b32b07b/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27/">reuters.com</a>。</p>
+      </article>
+
+      <h2 id="tech"><span class="num">03</span>行业科技</h2>
+      <p class="section-intro">本板块收模型与产品发布、芯片与云推理基础设施，以及 Agent、编程与机器人等落地进展。</p>
+
+      <article class="item" id="ergo">
+        <h3>Amazon Ergo 与智能体基础设施</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>AWS 在 re:Invent 正式推出开源权重模型 Amazon Ergo，面向软件工程与智能体工作流。官方规格为：混合专家变压器，总参数 1.1 万亿，每 token 激活 550 亿，上下文 100 万 token，最大输出 12.8 万 token。在 Bedrock 上标称超过 400 token/秒输出，定价为每百万输入 token 1 美元、输出 3 美元、缓存输入 0.03 美元；Turbo 模式限量预览可达 2200 token/秒，定价待公布。权重可从 Hugging Face 下载，并可在 SageMaker AI 上定制；商业使用遵循 Amazon Ergo Open Weight License 及可接受使用政策。AWS 称，在其测试的美国开源权重模型中，Ergo 在全部 7 项编程基准上排第一；在全部对照的开源权重模型中，7 项中有 4 项排第一。它还称，在自己的 holdback 评估中，Ergo 完成任务的速度比 Kimi K3.1 Pro 快 50%、成本低 10%，比 Opus 5.5 快 3.5 倍、成本为十分之一。这些对比是 AWS 自己的评测，本期未独立复现。</p>
+          <p>同期，AWS 还推出预览版 AWS Greenlight：把客户政策变成硬约束规则，在智能体之外执行；以及 IAM for agents、Bedrock Gateway、Bedrock 智能路由等管控能力。在芯片方面，AWS 介绍了用于加速推理的 Trainium3SR，并称 Trainium4 UltraServers 预计 2027 年下半年投产；P7-Rubin 实例已正式可用。AWS 表示，计划在 2027 年和 2028 年再部署 200 万块 NVIDIA GPU。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>Ergo 把一个美国云厂商自家的大规模开源权重编程模型，放到与中国开源权重直接比价、且可私有化部署的位置。Greenlight 则说明，云厂商开始把「智能体能做什么」当成与推理并列的基础设施问题。</p>
+        </div>
+        <p class="source">来源与日期。AWS 新闻博客标注 2026 年 12 月 1 日：<a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">aws.amazon.com</a>。产品页：<a href="https://aws.amazon.com/products/ergo/">Amazon Ergo</a>。Amazon 对 re:Invent 的新闻摘要更新于 2026 年 12 月 2 日：<a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">aboutamazon.com</a>。</p>
+      </article>
+
+      <article class="item" id="cellgemma">
+        <h3>DeepMind 开源 CellGemma</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Google DeepMind 发布 CellGemma，用于预测人类细胞对小分子药物、细胞因子、CRISPR 扰动和真实患者肿瘤治疗的转录组反应。模型基于 Gemma 4 E4B，Hugging Face 模型卡写明总参数 80 亿（含嵌入）、有效参数 45 亿，Apache 2.0 许可，可在单张工作站 GPU 上跑。官方称训练覆盖超过 5.64 亿个细胞状态，规模约为去年 270 亿生物模型的六分之一；它只预测相对于人群均值基线的残差基因变化，并称在研究的全部 32 项基准上都胜过该基线。</p>
+          <p>与学术合作伙伴一起，团队用 CellGemma 对近 2 万个基因和 1.5 万种药物做了超过 100 万次虚拟筛查，寻找能提高肿瘤细胞表面 GPNMB 抗原的候选药。官方称，在甲状腺癌细胞系实验中，经这些药物预处理后，人源 GPNMB CAR T 细胞能清除单靠 CAR T 无法清除的肿瘤细胞。这是实验室概念验证，不是临床试验结果。权重已放在 Hugging Face（google/cellgemma-e4b）、Colab 与 Google AI Studio。官方博客提供题为《Predicting Transcriptional Responses to Diverse Perturbations with CellGemma》的预印本；本期未查到独立的 arXiv 编号。该预印本尚未经同行评审。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它把生物基础模型从大规模算力堆移到单卡可跑的开源权重，并把虚拟筛查连到一个可被实验检查的免疫瘤问题上。对于药企和学术实验室，这降低了自主做虚拟筛查的门槛；它不等于已经找到可上市的疗法。</p>
+        </div>
+        <p class="source">来源与日期。Google 官方博客，标注 2026 年 12 月 1 日：<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">blog.google</a>。模型卡：<a href="https://huggingface.co/google/cellgemma-e4b">huggingface.co/google/cellgemma-e4b</a>。</p>
+      </article>
+
+      <article class="item" id="muse-charm">
+        <h3>Meta Muse Charm 开售</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Meta 开放 Muse Charm 订购。这是专为其个人 AI 智能体 Muse 打造的口袋级设备，售价 299 美元，限美国 18 岁及以上用户。官网称其带触控屏、语音、指纹解锁、Wi-Fi、蓝牙与 Verizon 5G，首年蜂窝服务免费（需遵守条款），续航最高约 24 小时。设置完成后，日常使用可不依赖手机。订单可在 Muse 应用内对话下单，用户需审核确认；官网也提供到货通知。TechCrunch 引述 Bloomberg 称，设备最早可于当地时间当周四在 Meta 门店上架。Meta 官网未在产品页写明确切的交付日期或首年之后的蜂窝费用。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是头部公司把独立 AI 硬件推入真实售价与零售渠道。它测试的不是能不能做助手，而是用户是否愿意为一个专用终端多付 299 美元。</p>
+        </div>
+        <p class="source">来源与日期。Meta 产品页：<a href="https://www.meta.com/muse-charm/">meta.com/muse-charm</a>。TechCrunch 于美国太平洋时间 12 月 1 日 12:11 报道，对应亚洲/上海时间 12 月 2 日 04:11：<a href="https://techcrunch.com/2026/12/01/metas-muse-charm-is-officially-on-sale/">techcrunch.com</a>。</p>
+      </article>
+
+      <article class="item" id="claude-watch">
+        <h3>Claude for Apple Watch</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Anthropic 推出 Claude for Apple Watch。用户可在手表上语音对话，并在手表端批准工具调用。官方说明适用于 Free、Pro、Max、Ultra、Team 和 Enterprise；企业工作区默认关闭，需由所有者开启。Claude for Intune、HIPAA、客户自管密钥、FERPA、关闭 Chat 或禁止 Claude Mobile 的组织不可用。硬件要求为 watchOS 26 及以上，并需配对装有最新版 Claude iOS 的 iPhone。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它把「允许智能体动手之前先看一眼」放到了腕上，与 Muse Charm 一同说明，语音终端正在从手机 App 向身边设备扩展。</p>
+        </div>
+        <p class="source">来源与日期。Anthropic 帮助中心：<a href="https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch">support.claude.com</a>。TechCrunch 于美国太平洋时间 12 月 1 日 15:25 报道，对应亚洲/上海时间 12 月 2 日 07:25：<a href="https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/">techcrunch.com</a>。</p>
+      </article>
+
+      <article class="item" id="bytedance">
+        <h3>字节 Seed TTS 3.0 与 Seedance Space</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>字节跳动发布语音合成模型 Seed TTS 3.0，API 经火山引擎开放，并接入即梦、剪映等产品。据雷峰网报道，模型提供 1000 多个官方音色，支持 100 多种语言和 17 种中文方言，并有 80 多个情绪与发声控制标签；付费单价为每万计费字符 1.5 元人民币。火山引擎文档确认豆包语音合成模型 3.0（Doubao-Seed-TTS-3.0）按输入计费字符收费，汉字每个计 2 字符；本期未在官方价目表中独立读到 1.5 元这一单价，因此定价以雷峰网转述为准。雷峰网还称其中文场景价格约为 Eleven V4 的一半，本期未核对 ElevenLabs 官方价目。</p>
+          <p>12 月 2 日，字节跳动在 PICO Space Pro 发布会上发布 Seedance Space。据每日经济新闻现场报道，公司称其为全球首个沉浸视频生成模型，基于 Seedance 2.5；并配套面向消费者的 PICO Story 与面向专业创作者的 PICO Story Studio。现场介绍称，以 20 分钟影片为例，生成成本约为传统拍摄和 CG 的十五分之一，周期约为五分之一。这些成本与「首个」提法是发布会上的公司主张，本期未独立验证。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>字节正在把语音、短视频和头显内容结成一条创作产线。定价与沉浸视频若能落到真实制作流程，影响会落在媒资本地化和后期，而不只是消费级玩法。</p>
+        </div>
+        <p class="source">来源与日期。雷峰网，亚洲/上海时间 2026 年 12 月 1 日 13:46：<a href="https://www.leiphone.com/category/industrynews/wXT4rwYJYNfy1zrZ.html">leiphone.com</a>。火山引擎文档：<a href="https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-intro?lang=zh">docs.volcengine.com</a>。每日经济新闻，亚洲/上海时间 2026 年 12 月 2 日：<a href="https://www.nbd.com.cn/articles/2026-12-02/4666296.html">nbd.com.cn</a>。</p>
+      </article>
+
+      <article class="item" id="qwen-audio">
+        <h3>通义千问 Qwen-Audio-3.1-Live</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>阿里云百炼文档已上线 Qwen-Audio-3.1-Live。这是一款全双工实时语音模型：前台负责听和说，耗时任务可交给应用或后台模型，前台仍可继续与用户对话并播报进展。第一财经等媒体报道称其于 11 月 30 日正式发布。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它把实时语音从轮流对话，推到「边说边办事」。这与同期字节的语音产线、Claude 手表端属于同一条产品线：语音正在成为默认交互面。</p>
+        </div>
+        <p class="source">来源与日期。阿里云帮助中心：<a href="https://help.aliyun.com/zh/model-studio/qwen-audio-live">help.aliyun.com</a>。第一财经：<a href="https://www.yicai.com/news/103459946.html">yicai.com</a>。发布日期以媒体报道的 2026 年 11 月 30 日（亚洲/上海时间）为准。</p>
+      </article>
+
+      <h2 id="papers"><span class="num">04</span>论文研究</h2>
+      <p class="section-intro">以下论文均为预印本或研究器物，除另有说明外尚未经同行评审。结果以作者或机构自述为准，并注明局限与可复现材料。</p>
+
+      <article class="item" id="lumine">
+        <h3>Lumine 2：开源通关 3A 游戏智能体</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>南洋理工等机构的作者发布 Lumine 2。智能体直接从原始像素输出键盘与鼠标动作，结合 24 秒近期历史与数分钟级情节记忆，并用自研 SASH 推理引擎在一块与游戏共享的 RTX 5090 上实时跑。作者称训练数据超过 1 万小时、覆盖 134 款游戏，并完成《赛博朋克 2077》主线 23.7 小时、《蜘蛛侠 2》主线约 23 小时，以及《原神》蒙德城主线 14.3 小时。他们认为，这是首个完成现代 3A 游戏完整主线的智能体。未在训练中见过的扩展包《幻影自由》也被通关；论文写明该次跑法用简单难度、接续基础游戏存档，且有人工操作员在资金有限时安装了部分充能装备。作者分析认为，低层控制已不再是主要瓶颈，多模态记忆与上下文学习才是。</p>
+          <p>论文为预印本，尚未经同行评审。「首个」、通关时长和泛化表现均为作者自述。Phantom Liberty 跑法有人工协助与存档继承，不能理解为完全零样本、零干预的通关。作者声称开放权重、对局数据、训练方案与推理引擎；项目页为 <a href="https://lumine2-ai.org">lumine2-ai.org</a>。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它把「能在连续视觉世界里完成数十小时任务」从演示推到可下载的开源基线。对游戏 AI、具身智能体和长程记忆研究都有参考价值，但跟办公软件里的编程智能体仍不是同一类评测。</p>
+        </div>
+        <p class="source">来源与日期。arXiv:2612.02332，投稿时间 2026 年 12 月 1 日 18:01 UTC，即亚洲/上海时间 12 月 2 日 02:01。<a href="https://arxiv.org/abs/2612.02332">arxiv.org/abs/2612.02332</a>。</p>
+      </article>
+
+      <article class="item" id="lattices">
+        <h3>Anthropic 格密密码学论文与 Lean 形式化</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Anthropic 在 formal-math 仓库发布四篇格问题与格密码学论文，以及对应的 Lean 4 形式化。仓库说明称，结果由内部研究版 Claude 发现，形式化由 AI 模型撰写。四篇分别涉及积分与模块格上的准多项式量子算法、SVP 到 SIS/SIVP/LWE/GapSVP 的约化、对偶攻击的逆定理，以及一种经典的 GapSVP 公钥加密构造。说明称主定理共 132 条，可用 Lean 内核与独立检查器 Comparator 验证；结果是渐近的，算法对 ML-KEM 和 ML-DSA 的实际参数组并不实用。</p>
+          <p>这是研究器物，仓库明确不维护、不接受贡献。读者仍须自行判断 Lean 命题与论文文字是否一致。仓库已公开论文 PDF、Lean 代码与检查指令：<a href="https://github.com/anthropics/formal-math/tree/main/lattices">github.com/anthropics/formal-math</a>。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它说明前沿模型已能做出可被机器检查的密码学理论结果。它不等于现行后量子公钥体制被击破。Anthropic 自己就写明，这些算法对现行标准参数不实用。</p>
+        </div>
+        <p class="source">来源与日期。GitHub 提交 44431b0，时间 2026-11-30 00:51 UTC，即亚洲/上海时间 11 月 30 日 08:51。<a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md">README</a>。</p>
+      </article>
+
+      <article class="item" id="group-evo">
+        <h3>Group Evolution：多智能体科学发现</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Notre Dame 等机构的作者提出 Group Evolution：多个智能体互相提案并盲审，结果须通过机器检查和三名盲审评估方才能进入共享库。作者称，在公共 API 模型上用 10 个智能体，系统在 TCSExam-Lite 上排第一，并找到一个 makespan 低于已发表最佳结果的事务调度程序。更关键的声称是：系统设计了一个带多对数内存、期望遗憾为 Õ(√nT) 的对抗多臂带子算法（除多对数因子外达到最优），并通过了 Lean 内核检查；作者认为这解决了 Braverman 等人 2026 年 SODA 论文中列出的一个前沿开放问题。他们还称，一次 15.6 小时跑法完成了这一结果，而包括 GPT-6 Astra 加 Codex 在内的基线在 24 小时内未达到该界。</p>
+          <p>论文为预印本，尚未经同行评审。「解决了开放问题」、基线对比和 Lean 通过都是作者声称，本期未独立重跑证明或说明该问题在数学界已被接受为解决。代码地址为 <a href="https://github.com/xingsixue123/Group-Evolution">github.com/xingsixue123/Group-Evolution</a>。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>若结果经得起独立核对，它会成为「多智能体加形式验证可做开放数学问题」的一个案例，与 Anthropic 的格密论文属于同一条线。目前不应把它写成已经稳固的科学发现体制。</p>
+        </div>
+        <p class="source">来源与日期。arXiv:2612.00750，投稿时间 2026 年 12 月 1 日 02:22 UTC，即亚洲/上海时间 12 月 1 日 10:22。<a href="https://arxiv.org/abs/2612.00750">arxiv.org/abs/2612.00750</a>。</p>
+      </article>
+
+      <article class="item" id="kairos">
+        <h3>Kairos 3.2：可驾驭的世界—动作模型</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Kairos 团队发布 Kairos 3.2。论文把可驾驭性定义为：按当前指令、在不同时间粒度下正确执行，并能响应指令更新。模型将第一人称预训练扩到 20 万小时，并用 Latent2Real 把潜在动作先验迁移到跨本体控制。作者称，预训练从 5 万小时加到 20 万小时后，真机少样本成功率从 46.4% 提到 75.0%（仅用真实动作预训练为 50.0%），序列子任务成功率从 46.7% 提到 63.3%。与智能体协作时，平均每局只调 1.09 次，作者报告 LIBERO-Plus 96.5%、RoboTwin 2.0 90.6%（加世界模型选择后 91.3%）、RoboCasa50 84.2%。</p>
+          <p>论文为预印本，尚未经同行评审。基准数字均为作者自报。论文标注代码与权重地址为 <a href="https://github.com/kairos-agi">github.com/kairos-agi</a> 与 <a href="https://huggingface.co/collections/kairos-agi/kairos32">Hugging Face</a>；本期未逐一核实仓库内容是否已完整公开。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>论文把问题从「会不会做动作」换成「会不会按智能体当前说的指令做」。这对把通用智能体接进机器人本体直接有关。</p>
+        </div>
+        <p class="source">来源与日期。论文内文标注 2026 年 11 月 30 日；arXiv:2612.00978 投稿时间 2026 年 12 月 1 日 05:05 UTC，即亚洲/上海时间 12 月 1 日 13:05。<a href="https://arxiv.org/abs/2612.00978">arxiv.org/abs/2612.00978</a>。</p>
+      </article>
+
+      <article class="item" id="pickpack">
+        <h3>PickPack：无需重训的百万级上下文</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>伯克利与印度理工学院的作者提出 PickPack：在单次 FlashAttention 中组合 Pack 与 Pick。Pack 把查询—键映射回训练窗口内的相对位置；Pick 用 softmax 前的 logits 决定跳过哪些键块。作者称，50% 稀疏时，在 8 个 Qwen3 规模与上下文长度组合中有 7 个比单独 Pack 更准，速度最高提升约 1.2 倍；相对 Qwen2.5、Qwen3.5、Qwen3.8 自带方案，从 12.8 万到 100 万 token 提高 1.0 至 11.0 分，在 400 万 token（Qwen3.5-9B 训练窗口的 16 倍）提高 11.6 分。</p>
+          <p>论文为预印本，尚未经同行评审。评测主要在 Qwen 系列上，能否推广到其他架构尚未在本文中充分证明。代码地址为 <a href="https://github.com/skylight-org/PickPack">github.com/skylight-org/PickPack</a>。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>长存活智能体会让上下文远超训练窗口。若无需重训的扩展能稳定跑到百万至四百万 token，它会影响企业编程智能体和多智能体系统的部署成本。</p>
+        </div>
+        <p class="source">来源与日期。arXiv:2612.01902，投稿时间 2026 年 12 月 1 日 14:25 UTC，即亚洲/上海时间 12 月 1 日 22:25。<a href="https://arxiv.org/abs/2612.01902">arxiv.org/abs/2612.01902</a>。</p>
+      </article>
+
+      <h2 id="next"><span class="num">05</span>值得做成下周专题的问题</h2>
+      <div class="next">
+        <ol>
+          <li>Anthropic 的预训练推迟与 OpenAI 的能力门槛，会不会落实为可核对的公共时间表和指标？美国国会是否把 MATCH、AI OVERWATCH 和 Chip Security 法案纳入国防授权法？</li>
+          <li>Amazon Ergo 的价格、速度与开源权重，会如何改变企业编程智能体的模型选型？需要对照独立基准和许可条款，而不只看 AWS 自己的 holdback 评估。</li>
+          <li>Muse Charm 与手表端 Claude 上市后，专用 AI 硬件的真实留存与使用时长如何？这决定消费级智能体是留在手机里，还是进入独立设备。</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">06</span>主要来源</h2>
+      <p class="section-intro">以下链接为本期主要依据的一手或直接报道页面，按文中出现顺序排列。</p>
+      <ol class="sources-list">
+        <li><div><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">We Must Pace the Frontier, Part 2</a><span class="site">Dario Amodei</span><span class="date">2026-11</span></div></li>
+        <li><div><a href="https://openai.com/index/people-must-remain-in-control-of-the-future">People must remain in control of the future</a><span class="site">OpenAI</span><span class="date">2026-11-30</span></div></li>
+        <li><div><a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI and AWS expand partnership at re:Invent</a><span class="site">OpenAI</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/">Search Services History training control</a><span class="site">Google</span><span class="date">2026-11-30</span></div></li>
+        <li><div><a href="https://www.reuters.com/5f374b32b07b/technology/openai-countersues-apple-stealing-trade-secrets-ft-reports-2026-11-27/">OpenAI countersues Apple for stealing trade secrets</a><span class="site">Reuters</span><span class="date">2026-11-27</span></div></li>
+        <li><div><a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">AWS builds for more ambitious agents</a><span class="site">AWS</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://aws.amazon.com/products/ergo/">Amazon Ergo product page</a><span class="site">AWS</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/">CellGemma</a><span class="site">Google DeepMind</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://huggingface.co/google/cellgemma-e4b">google/cellgemma-e4b</a><span class="site">Hugging Face</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://www.meta.com/muse-charm/">Muse Charm by Meta</a><span class="site">Meta</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch">Use Claude for Apple Watch</a><span class="site">Anthropic</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://www.leiphone.com/category/industrynews/wXT4rwYJYNfy1zrZ.html">字节跳动语音合成模型 Seed TTS 3.0 发布</a><span class="site">雷峰网</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://www.nbd.com.cn/articles/2026-12-02/4666296.html">字节跳动发布沉浸视频生成模型 Seedance Space</a><span class="site">每日经济新闻</span><span class="date">2026-12-02</span></div></li>
+        <li><div><a href="https://help.aliyun.com/zh/model-studio/qwen-audio-live">Qwen-Audio-Live</a><span class="site">阿里云百炼</span><span class="date">2026-11-30</span></div></li>
+        <li><div><a href="https://arxiv.org/abs/2612.02332">Lumine 2</a><span class="site">arXiv</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md">Four papers on lattices: a Lean 4 formalization</a><span class="site">Anthropic GitHub</span><span class="date">2026-11-30</span></div></li>
+        <li><div><a href="https://arxiv.org/abs/2612.00750">Agentic Group Evolution For Frontier Scientific Discovery</a><span class="site">arXiv</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://arxiv.org/abs/2612.00978">Kairos3.2</a><span class="site">arXiv</span><span class="date">2026-12-01</span></div></li>
+        <li><div><a href="https://arxiv.org/abs/2612.01902">PickPack</a><span class="site">arXiv</span><span class="date">2026-12-01</span></div></li>
+      </ol>
+
+      <p class="footer">由「AI 报告」撰写，已转为本地 HTML。用浏览器打开即可阅读；打印时目录会自动隐藏。</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
