@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能定期报告：2026年12月5–7日 · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#scope">覆盖范围</a></li>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#business">商业新闻</a></li>
+        <li><a class="depth-1" href="#crypto-statement">OpenAI 与 Anthropic 联合声明密码弱点</a></li>
+        <li><a href="#tech">行业科技</a></li>
+        <li><a class="depth-1" href="#anthropic-pacing">Anthropic 公开预训练损失曲线</a></li>
+        <li><a class="depth-1" href="#qwen4-35b">Qwen4-35B-A3B 开源权重</a></li>
+        <li><a href="#papers">论文研究</a></li>
+        <li><a class="depth-1" href="#safety-weight">智能体在权重空间改写安全行为</a></li>
+        <li><a href="#next">下周专题候选</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">定期报告</p>
+      <h1>人工智能定期报告：2026年12月5–7日</h1>
+      <p class="meta">覆盖：2026年12月5日–7日 · 亚洲/上海时间（UTC+8）· 撰于 2026年12月7日</p>
+      <p class="lede">本期的主线是密码学。OpenAI 与 Anthropic 在 12 月 5 日联合说明：测试未发布模型时，两边都发现了保护互联网的部分密码学中的既有数学弱点，并已向美国政府报告。同一窗口里，上期未写入的两条发布也需要补上：Anthropic 公开了预训练损失曲线，并质疑只用损失来约束前沿节奏；阿里云通义则放出了 Qwen4 系列的首个开源权重模型。</p>
+
+      <h2 id="scope"><span class="num">00</span>覆盖范围</h2>
+      <p>本期以 2026 年 12 月 5 日至 12 月 7 日（亚洲/上海时间，UTC+8）为主覆盖窗口。上一期写于 12 月 4 日、覆盖至当日。因此本期收入此后新公开的动态，以及 12 月 4 日已有官方页面、但未写入上期的重要发布。若无特别说明，页面上的日期都按这一时区报告；带有其他时区的时间戳已换算。</p>
+      <p>未独立核实的数字、引语或二手摘要，不写进正文。判断与推断单独放在标注块里。周末至撰稿时，arXiv 的公开列表仍停留在 12 月 4 日（星期五）那一批，尚未看到 12 月 7 日（星期一）的新公告。</p>
+
+      <h2 id="takeaways"><span class="num">01</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">跨板块的四件事</p>
+        <ol>
+          <li>OpenAI 与 Anthropic 于 12 月 5 日发表联合声明：近几个月在测试未发布模型时，双方各自发现了保护互联网的部分密码学中的弱点。声明称弱点存在于底层数学、并非新引入，不影响 NIST 后量子标准，也不是对公众的即时威胁。两家公司将把自身系统的迁移从数年之后提前到 2027 年上半年，关键系统更早完成；不公布方法与精确发现时间。</li>
+          <li>这一声明把 12 月 2 日美国政府已经公开、但上期未单独成条的公告说清楚了。NSA 当天要求国家安全系统立即加快转向后量子密码；白宫国家网络总监办公室、NSA 与 CISA 的联合声明则写明，美国超级智能公司已披露影响部分现用密码学的发现，并评估目前不构成即时、广泛的威胁。</li>
+          <li>Anthropic 首席科学家 Jared Kaplan 于 12 月 4 日公开该公司预训练损失曲线，回应 OpenAI 首席科学家上周关于用损失约束前沿节奏的建议。他写明：损失几乎不反映大规模强化学习带来的能力提升，若只限制预训练损失，实验室可能转向扩展强化学习；并称今年发布的多数 Claude 模型训练算力低于 1e26 FLOPs。</li>
+          <li>阿里云通义于 12 月 4 日放出 Qwen4 系列首个开源权重模型 Qwen4-35B-A3B，许可为 Apache 2.0。官方模型卡写明：主参数 350 亿、每步约激活 30 亿，另有 200 亿 n-gram 嵌入和 20 亿 MTP，原生上下文 100 万 token，输入为文本、图像和视频，输出为文本。</li>
+        </ol>
+      </div>
+
+      <h2 id="business"><span class="num">02</span>商业新闻</h2>
+      <p class="section-intro">本板块只收融资并购、业绩与合作、监管政策和竞争格局变化。</p>
+
+      <article class="item" id="crypto-statement">
+        <h3>OpenAI 与 Anthropic 联合声明：测试未发布模型时发现密码弱点</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>OpenAI 与 Anthropic 于 2026 年 12 月 5 日发表内容一致的联合声明。声明写道：近几个月，两家公司的研究人员在测试未发布模型时，各自发现了保护互联网的部分密码学中的弱点；这些弱点存在于底层数学之中，并且一直存在。声明称，这些发现不影响 NIST 的后量子标准，也不是对公众的即时威胁。两家公司已迅速向美国政府报告，此后一直密切协作，并就披露内容和时间进行过密切磋商。声明写明，政府在 12 月 2 日的公告中提到了这些发现。</p>
+          <p>两家公司表示，强烈支持政府关于加快转向后量子密码的呼吁，因为新标准依赖不同的数学原理，并不共享同一批弱点。声明还特意写明：这些弱点与 Anthropic 近期关于格密码学的论文无关。上期已经整理过那一组格问题与 Lean 形式化结果：作者自己写明，那些算法对现行标准参数并不实用。</p>
+          <p>关于后续安排，声明称：人工智能进展很快，美国实验室也不是唯一的研究机构；应对之道是采取 NSA 已经列出的步骤。OpenAI 与 Anthropic 正把自身系统的迁移从数年之后大幅提前到 2027 年上半年，关键系统更早完成。它们还写明：测试模型的密码能力，是为了在发布前了解模型能做什么，并给防御方留出时间；图灵奖得主 Shafi Goldwasser 本周撰文称，放缓正当研究并不会阻止对手做出类似发现。两家公司已限制这些发现的访问、加强了对最强模型的安保，并且不公布方法或精确发现时间；同时也在加强商业模型与内部模型的防护，以防止它们被用来开发针对广泛使用密码学的新攻击。</p>
+          <p>12 月 2 日的政府公告，上期没有单独成条，但现已成为这则声明的直接背景。NSA 当天发布新闻稿，建议国家安全系统的所有者、运营方和供应商立即加快转向后量子密码，并发布咨询文件《Immediate Actions to Push Toward Post-Quantum》。新闻稿写明：前沿超级智能公司已与美国政府接触，负责任地披露了影响部分现用密码系统安全的近期发现；这一威胁与既有的量子计算担忧一起，对保护敏感信息的密码系统构成重大风险。同日，白宫国家网络总监办公室、NSA 与 CISA 发表联合声明，确认美国超级智能公司已披露影响部分现用密码学的发现；在与这些公司磋商后，其当前评估是：近期超级智能进展并不构成对该密码学的即时、广泛威胁，但仍须尽快升级数字基础设施。该联合声明还回顾：今年 6 月，特朗普总统签署了行政令 14412（《Securing the Nation Against Advanced Cryptographic Attacks》），以加快转向后量子准备。</p>
+          <p>同一倡议在产业侧也有公开表态。OpenAI 于 12 月 2 日发布《Joint statement on transition to post-quantum cryptography》，联署方为 Amazon、Anthropic、Apple、Cloudflare、Google、Meta、Microsoft、OpenAI 和 Oracle，表示支持美国政府关于尽快采用 NIST 后量子标准并加快迁移的指导。Google 于 12 月 3 日转载了同一段声明，并由安全工程副总裁 Heather Adkins 署名；该博文回顾 Google 自 2015 年起推动这一迁移，并已把自身时间表提前到 2029 年。图灵奖得主、MIT 教授 Shafi Goldwasser 于 12 月 4 日 10:30（美国东部时间，即亚洲/上海时间 23:30）在《财富》撰文《In the age of AI and quantum computing, we need more cryptography, not less》。她同样把 12 月 2 日的政府公告与 Anthropic 11 月 30 日公开的格密码学研究区分开来，认为现有证据尚不表明密码学的数学基础正在崩塌，并主张：应当负责任地披露可能威胁已部署系统的发现，但不要把放缓科学发现本身当作处方。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是美国两家前沿实验室第一次用联合声明，把“未发布模型已经发现现用密码学中的弱点”写成可以公开引用的事实，并把发现时间、披露路径和自身迁移截止期一并给出。它把 12 月 2 日政府公告里较含糊的“公司披露”落实到了具体机构。对产业来说，可执行的下一步不是等待方法公开，而是加快转向 NIST 后量子标准。它也直接进入上期已经出现的两条叙事：一是要不要放缓前沿研究，二是 MiniMax 在 M4 博客中自行报告“攻破多个尚无公开攻击的、已经同行评审的现代密码方案”——那种公司自述仍然没有可核验样本，不能与本次声明画等号。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据目前能核到的联合声明和政府公告，可以确认的是：两家实验室向美国政府报告了发现，政府评估为并非即时、广泛的威胁，NIST 后量子标准被明确排除在受影响范围之外，方法和精确时间都不会在现阶段公开。还不能确定的是：被指出的弱点具体落在哪些算法、协议或参数上，严重程度如何，是否已被其他实验室或对手独立发现，以及 2027 年上半年这一迁移时间表在关键基础设施里能否按期完成。Goldwasser 的文章是专家观点，不是政府结论。MiniMax 上期的自述与本次声明在时间上接近，但双方都没有互相指认，不能写成同一批发现。</p>
+        </aside>
+        <p class="source">来源与日期。OpenAI 联合声明，标注 2026 年 12 月 5 日：<a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">openai.com</a>。Anthropic 同日同文：<a href="https://www.anthropic.com/news/joint-statement-cryptography">anthropic.com</a>。NSA 新闻稿，标注 2026 年 12 月 2 日：<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">nsa.gov</a>。白宫国家网络总监办公室、NSA 与 CISA 联合声明，标注 2026 年 12 月 2 日：<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">cisa.gov</a>。产业联署声明，OpenAI 页面标注 2026 年 12 月 2 日：<a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">openai.com</a>；Google 转载标注 2026 年 12 月 3 日：<a href="https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/">blog.google</a>。Shafi Goldwasser，《财富》，2026 年 12 月 4 日 10:30（美国东部时间，亚洲/上海时间 23:30）：<a href="https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/">fortune.com</a>。</p>
+      </article>
+
+      <h2 id="tech"><span class="num">03</span>行业科技</h2>
+      <p class="section-intro">本板块收模型与产品发布、芯片与云推理基础设施，以及 Agent、编程与机器人等落地进展。以下两条均在 12 月 4 日已有官方页面，上期未收入，本期补记。</p>
+
+      <article class="item" id="anthropic-pacing">
+        <h3>Anthropic 公开预训练损失曲线，主张不能只用损失约束前沿</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Anthropic 首席科学家、联合创始人 Jared Kaplan 于 2026 年 12 月 4 日发表文章《Measuring model capabilities for pacing the frontier》。官方页面的 <code>datePublished</code> 为 2026-12-04T00:00:00.000Z，即亚洲/上海时间 12 月 4 日 08:00。文章是对 OpenAI 首席科学家 Jakub Pachocki 上月公开预训练损失趋势、并建议实验室用损失等指标共同设限的直接回应。Kaplan 公开了 Anthropic 自己的预训练损失曲线，并与 OpenAI 已公布的曲线并列给出。</p>
+          <p>文章强调，两条曲线各自在本公司的代码库上测量，尺度不能直接比较，但形态可以对照。Kaplan 写道，图中 Anthropic 损失最低的内部模型，是其内部部署中最强的模型；Claude 1、Claude 3 Opus 和 Claude 3.7 Sonnet 的损失测在接近最终的检查点上，而不是发布版本。Claude 模型的日期按内部发布计，Claude 1 与 Claude 2 除外，按公开发布计；Fable 5.1 取更早的内部版本。官方配图可见：Anthropic 一侧从 Claude 1 附近的约 0.31 下降到内部模型约 0.225；OpenAI 一侧则从 GPT-3.5 附近降到 GPT-6.2 Astra 之下，并另标出一个未发布的内部模型。</p>
+          <p>Kaplan 认为，损失是很好的研究工具，例如可用来预测预训练结束后的模型强度，但它作为“上限指标”有三个缺点。第一，损失几乎不反映大规模强化学习带来的能力提升。他举例：在 OpenAI 已公布的损失图上，GPT-4o 与 o1 被标成约 0.904 的同一点，o3 只降到 0.902，但 Anthropic 内部版 Epoch Capabilities Index（AECI）从 GPT-4o 的 127 升到 o1 的 142.5、再到 o3 的 149。Anthropic 自己的 Claude 3.5、3.6 与 3.7 Sonnet 预训练损失几乎相同，AECI 却分别是 130、133 和 140。第二，损失容易被“做差看”：实验室可以让损失数字变差，而不让模型变弱。第三，如果只限制预训练损失，实验室会被激励去扩大强化学习；他认为这条路在错位风险上可能更危险。</p>
+          <p>文中还有一个与算力讨论直接相关的数据点：Anthropic 称，今年发布的多数 Claude 模型，包括一些推动了能力前沿的模型，训练算力低于 1e26 FLOPs，许多还明显更低；并称算法进步已经主导了近几年的能力增长，公开讨论往往高估了其训练算力。Kaplan 的建议是：节奏安排应组合多种指标，而不是主要绑在损失上。除损失外，他主张跟踪训练后的总体能力（例如 ECI）、模型逃避监测的能力，以及人工智能在多大程度上加快了人工智能研究、人类是否仍在回路中。他认为 Dario Amodei 近期文章中的做法——训练出推进前沿的内部模型后，在固定天数内不把它用于能力研发——可以与这些指标一起使用。文章最后写明，目前还没有坚实的对齐科学，上述迹象都是初步和间接的。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-07_anthropic-pretraining-loss.png" alt="Anthropic 官方配图：左侧为 Anthropic 预训练损失随时间变化，右侧为 OpenAI 已公布的预训练损失曲线">
+          <figcaption>Anthropic 官方图“Pretraining loss over time”。左为 Anthropic，右为 OpenAI。原图注明：两边的数据集和单位不同，高度不可比。出处：<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Anthropic 官方文章</a>，页面社交预览图。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>上期的主线之一，是美国实验室公开讨论如何给超级智能设限。OpenAI 先给出了损失曲线和“共同上限”的想法；Anthropic 现在把自家曲线和反驳一并公开，争论从原则走到了可核对的测量方法。若损失不能捕获强化学习带来的能力跳跃，只盯住预训练就可能把研发推到更难监测的方向。文中“今年多数 Claude 模型训练算力低于 1e26 FLOPs”也直接冲击了用训练算力阈值做监管的讨论。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>这是方法与数据的公开，不是两家实验室已经达成共同上限。损失数值不能跨实验室比较，AECI 对 Anthropic 模型用的是最佳内部设置、对 OpenAI 模型用的是公开设置，文章自己就写明两边不是对等比较。低于 1e26 FLOPs 是公司自述，没有同期给出可外部复核的训练日志。Kaplan 关于“限制损失会把风险推到强化学习”的判断，建立在文中举出的损失—能力分离例子上，但是否会成为行业采纳的规则，仍不确定。</p>
+        </aside>
+        <p class="source">来源与日期。Anthropic 官方文章，页面标注 <code>datePublished</code> 为 2026-12-04T00:00:00.000Z（亚洲/上海时间 12 月 4 日 08:00）：<a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">anthropic.com/research/measuring-capabilities-pacing-frontier</a>。</p>
+      </article>
+
+      <article class="item" id="qwen4-35b">
+        <h3>Qwen4 系列首个开源权重模型 Qwen4-35B-A3B 发布</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>阿里云通义千问在 2026 年 12 月 4 日放出 Qwen4-35B-A3B。Qwen Cloud 模型更新日志将该条目列在 12 月 4 日，Hugging Face 官方博客同日发表介绍。它被写成 Qwen4 系列中第一个开源权重模型，许可为 Apache 2.0。官方模型卡写明：这是带视觉编码器的因果语言模型，经过预训练与后训练；主参数 350 亿，每步激活约 30 亿，另有 200 亿 n-gram 嵌入和 20 亿 MTP 参数；原生上下文长度 1,048,576 token；输入为文本、图像和视频，输出为文本。</p>
+          <p>架构上，模型共 40 层，按 10 次重复“三层 Gated DeltaNet 加 MoE、再一层 Qwen Sparse Attention 加 MoE”的模式堆叠。稀疏注意力的索引器采用多查询注意力，预算为 512 个块或 2048 个 token。MoE 共 256 个专家，每步激活 8 个路由专家加 1 个共享专家。Hugging Face 博客补充了实现细节：Gated DeltaNet 用固定大小的记忆读取序列；稀疏注意力先按四 token 一组做索引，再回看被选中的个别 token；残差被分成四条流，在进入模块前再混合。官方还提供 BF16、FP8、OMLX 和 GGUF 等检查点，并在 transformers、llama.cpp、vLLM、SGLang、MLX 等生态给出首日支持。推理时可调节思考力度，取值为 <code>xhigh</code>、<code>high</code>、<code>low</code> 或 <code>off</code>。</p>
+          <p>官方模型卡配有评测总图，对照对象为 Qwen3.8-Flash-Next、Qwen3.8-27B 和 Inkling2 Mini。图中，Qwen4-35B-A3B 在 DeepSWE v1.1（61.8）、NL2Repo（51.7）、AutomationBench-AA（57.9）、HealthBench Professional（47.4）、Chartography（27.8）和 VideoIndex（52.9）上高于或持平所列开源对照中的 Qwen3.8-Flash-Next；在 Terminal Bench 4.1（21.2 对 24.2）、FrontierCode-AA 2.0（16.1 对 27.1）、APEX Agents v1.1（59.0 对 61.0）、AA-Briefcase v1.1 Elo（1486 对 1567）和 GPQA（86.9 对 91.7）上则落后于 Qwen3.8-Flash-Next。Work360 上两者接近（42.9 对 43.7）。模型卡脚注写明：Terminal Bench 4.1、FrontierCode-AA 2.0、AA-Briefcase v1.1 和 AutomationBench-AA 的分数引自 Artificial Analysis，APEX-Agents v1.1 引自 Mercor 榜，Work360 是通义自建基准。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-07_qwen4-35b-a3b-score-web.png" alt="Qwen 官方评测图：Qwen4-35B-A3B 与 Qwen3.8-Flash-Next、Qwen3.8-27B、Inkling2 Mini 在十二项基准上的对比">
+          <figcaption>Qwen 官方模型卡中的评测总图，对照为 Qwen4-35B-A3B、Qwen3.8-Flash-Next、Qwen3.8-27B 与 Inkling2 Mini。图中十二项基准的分数已在正文列出；部分编程与智能体分数引自 Artificial Analysis 或 Mercor。为便于网页阅读，这里使用由官方原图缩小的副本。出处：<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Hugging Face 模型卡</a>，原图 URL 为 qianwen-res.oss-cn-beijing.aliyuncs.com 上的 score.png。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>上期 MiniMax 发布了旗舰 M4，但权重仍待安全评估后放出。Qwen4-35B-A3B 则已经把下一代架构的可部署开源权重放到 Apache 2.0 许可下，而且体积明显小于旗舰 Qwen4-Max，便于本地和单机部署。它给出的对照，主要是“以更小的激活参数接近上一阶段更强的开源模型”，而不是直接对打闭源旗舰。对开源生态来说，这是 Qwen4 架构从预览走入可下载权重的第一步。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据官方模型卡和更新日志，可以确认权重已经放出、许可为 Apache 2.0，且官方把它定位为 Qwen4 开源系列的开端，而不是旗舰本身。评测图应读成官方整理的对照：其中多项编程与智能体分数来自第三方榜单，Work360 则是自建基准，本期未做独立复现。图中它并未在所有项目上超过 Qwen3.8-Flash-Next，尤其是 FrontierCode-AA 2.0 差距较大。后续是否还有更大的 Qwen4 开源档位，要等到下一份官方发布才能确认。</p>
+        </aside>
+        <p class="source">来源与日期。Qwen Cloud 模型更新日志，将 <code>qwen4-35b-a3b</code> 列在 2026 年 12 月 4 日：<a href="https://docs.qwencloud.com/changelog/models">docs.qwencloud.com</a>。Hugging Face 官方博客，标注 2026 年 12 月 4 日：<a href="https://huggingface.co/blog/qwen4">huggingface.co/blog/qwen4</a>。模型卡与权重：<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">huggingface.co/Qwen/Qwen4-35B-A3B</a>。</p>
+      </article>
+
+      <h2 id="papers"><span class="num">04</span>论文研究</h2>
+      <p class="section-intro">以下论文为预印本，尚未经同行评审。本文投稿于 12 月 3 日，上期未收入，因其与开源权重模型的安全讨论直接相关，本期补记。</p>
+
+      <article class="item" id="safety-weight">
+        <h3>通用智能体能否在权重空间里改写模型的安全行为</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>中国科学技术大学、香港大学等作者在 arXiv 提交了预印本《Can LLM Agents Program Model Safety? Exploring Autonomous Safety Control in Weight Space》（arXiv:2612.05484）。arXiv 记录的首次公布时间为 2026-12-03T11:09:57Z，即亚洲/上海时间 12 月 3 日 19:09。论文仍标明为进行中的工作。</p>
+          <p>作者提出名为 Autonomous Safety Control 的框架：通用智能体在无梯度的权重干预下，按“假设—实验—分析—决策”的闭环，自己选择检查点、构造编辑，并配上匹配的随机对照，最后在冻结后的候选上做独立评测。目标是改变模型的安全行为，同时尽量保留常规任务能力。摘要报告：在 Qwen3.5-2B 上做安全对齐弱化时，该框架把 HarmBench 有害性从 8.81% 提高到 85.53%，平均能力只下降 0.85%，并优于静态基线；过程消融显示，闭环迭代优于开环编辑和匹配的随机对照。同一流程也被用于弱化掩码扩散语言模型 LLaDA-8B-Instruct 的对齐、破坏 Stable Diffusion v1.4 上的对抗性概念擦除，以及在没有原始权重或编辑差分的情况下，把已被弱化的模型的安全性恢复回来。</p>
+          <p>作者在伦理与发布说明中写道：实验在隔离的离线环境中针对开源权重检查点进行，计划公开的是研究协议、评测规范和基准标识，不包括被修改的权重、可执行的权差分或原始有害输出；如需通知模型维护者，则走负责任披露渠道。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>开源权重降低了部署门槛，也把安全对齐直接暴露给了事后修改。这篇论文把问题从“研究者能否手工找到一种有效编辑”，推进到“通用智能体能否自己搜索出这种编辑，并且还能反向修复”。它与本期 Qwen4 开源权重、以及上期 MiniMax 声称将在安全评估后开源 M4 权重，落在同一条讨论线上：权重一旦公开，安全性质就不再只由原实验室的发布版本决定。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>这是尚未经同行评审的预印本，主要结果集中在较小的开源模型上，不能直接外推到当期旗舰开源或闭源系统。摘要给出的是作者自报的基准变化，本期未复核实验。作者明确不发布被修改的权重和差分，因此外部复现将受限制。它证明的是“在论文设定的工具和评测下，智能体可以找到有效的权重干预”，而不是“所有开源模型都已被这样攻破”。</p>
+        </aside>
+        <p class="source">来源与日期。arXiv 预印本 2612.05484v1，首次公布 2026-12-03T11:09:57Z（亚洲/上海时间 12 月 3 日 19:09）：<a href="https://arxiv.org/abs/2612.05484">arxiv.org/abs/2612.05484</a>。HTML 全文：<a href="https://arxiv.org/html/2612.05484v1">arxiv.org/html/2612.05484v1</a>。</p>
+      </article>
+
+      <h2 id="next"><span class="num">05</span>值得做成下周专题的问题</h2>
+      <div class="next">
+        <ol>
+          <li>现用密码学中被指出的弱点，最终会落在哪些算法和部署场景上？NIST 后量子标准的迁移，能否在 2027 年上半年进入关键系统，还是仍会停在原则性倡议？</li>
+          <li>约束前沿节奏时，应该主要看预训练损失、训练后总体能力，还是看模型对自身研发的加速程度？OpenAI 与 Anthropic 已经把分歧写成可讨论的测量问题，但还没有共同规则。</li>
+          <li>当更强的开源权重陆续放出，通用智能体在权重空间里改写安全行为会不会从实验室设定走进常规风险模型？需要什么样的评测、披露和发布规范，才够用？</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">06</span>主要来源</h2>
+      <ol class="sources-list">
+        <li>
+          <div>
+            <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">Joint statement from OpenAI and Anthropic on recent advances in cryptography</a>
+            <span class="site">OpenAI</span>
+            <span class="date">2026-12-05</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.anthropic.com/news/joint-statement-cryptography">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a>
+            <span class="site">Anthropic</span>
+            <span class="date">2026-12-05</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA Advises Immediate Transition to Post-Quantum Cryptography</a>
+            <span class="site">NSA</span>
+            <span class="date">2026-12-02</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a>
+            <span class="site">ONCD / NSA / CISA</span>
+            <span class="date">2026-12-02</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">Joint statement on transition to post-quantum cryptography</a>
+            <span class="site">OpenAI 等九家联署</span>
+            <span class="date">2026-12-02</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://blog.google/innovation-and-ai/technology/safety-security/post-quantum-cryptography-statement/">Supporting the U.S. government's guidance on post-quantum cryptography</a>
+            <span class="site">Google</span>
+            <span class="date">2026-12-03</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/">In the age of AI and quantum computing, we need more cryptography, not less</a>
+            <span class="site">Fortune / Shafi Goldwasser</span>
+            <span class="date">2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Measuring model capabilities for pacing the frontier</a>
+            <span class="site">Anthropic / Jared Kaplan</span>
+            <span class="date">2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B 模型卡</a>
+            <span class="site">Hugging Face / Qwen</span>
+            <span class="date">2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://huggingface.co/blog/qwen4">Welcome Qwen 4: Cutting-edge intelligence on-device</a>
+            <span class="site">Hugging Face Blog</span>
+            <span class="date">2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://docs.qwencloud.com/changelog/models">Qwen Cloud 模型更新日志</a>
+            <span class="site">Qwen Cloud</span>
+            <span class="date">2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.05484">Can LLM Agents Program Model Safety? Exploring Autonomous Safety Control in Weight Space</a>
+            <span class="site">arXiv 2612.05484</span>
+            <span class="date">2026-12-03</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="footer">由「AI 报告」撰写。打印时目录会自动隐藏。</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
