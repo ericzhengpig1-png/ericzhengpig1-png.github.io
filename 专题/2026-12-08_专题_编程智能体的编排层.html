@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>编程智能体的编排层：谁来决定用哪个模型、怎么协作 · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#topic">选题和为什么这周做它</a></li>
+        <li><a href="#background">背景与问题定义</a></li>
+        <li><a href="#status">现状：谁在做、做到哪</a></li>
+        <li><a class="depth-1" href="#copilot-fusion">GitHub Copilot Fusion</a></li>
+        <li><a class="depth-1" href="#devin-fusion">Cognition Devin Fusion</a></li>
+        <li><a class="depth-1" href="#cursor-router">Cursor Router</a></li>
+        <li><a class="depth-1" href="#qoder-forge">阿里 Qoder Forge</a></li>
+        <li><a class="depth-1" href="#freehand">微软 Freehand</a></li>
+        <li><a href="#evidence">关键证据和分歧</a></li>
+        <li><a class="depth-1" href="#ev-index">独立编码智能体指数</a></li>
+        <li><a class="depth-1" href="#ev-terminal">Terminal-Bench 4.1</a></li>
+        <li><a class="depth-1" href="#ev-cache">缓存与换模型的代价</a></li>
+        <li><a class="depth-1" href="#ev-freehand">预设何时从拐杖变成笼子</a></li>
+        <li><a class="depth-1" href="#ev-split">分歧</a></li>
+        <li><a href="#judgment">判断以及还不确定的地方</a></li>
+        <li><a href="#watch">未来 2–4 周该盯什么</a></li>
+        <li><a href="#sources">来源列表</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">专题报告</p>
+      <h1>编程智能体的编排层：谁来决定用哪个模型、怎么协作</h1>
+      <p class="meta">覆盖：2026年12月1日–8日前后的编排层动态，并回溯 6–9 月的对照设计 · 亚洲/上海时间（UTC+8）· 撰于 2026年12月8日</p>
+      <p class="lede">这一周，编程智能体的公开竞争不再只比单个模型。GitHub 在 12 月 7 日把按轮次挑选模型与工作流的 Copilot Fusion 全面开放，并引用独立指数称它排第一、每任务成本约为对照旗舰的三分之一。同一周，一篇主张“编排层应少做决定”的预印本，和阿里 Qoder 把交付流程交给智能体组织的 Forge 模式，把同一个问题从相反方向摆了出来：一轮任务里，用哪个模型、怎么协作、记住什么，该由系统预先安排，还是交还给模型或人。</p>
+
+      <h2 id="topic"><span class="num">01</span>选题和为什么这周做它</h2>
+      <p>本专题看编程智能体的编排层。这里的编排层，指模型之外、负责循环推进、挑选模型、安排多个模型如何协作、以及决定上下文怎么保留的那一层。产品文档里常把它叫作 harness。</p>
+      <p>选它，是因为 12 月第一周出现了三件方向不同、但都落在这一层上的公开材料。</p>
+      <ul>
+        <li>GitHub 于 12 月 7 日发文，称 Copilot Fusion 已在所有 Copilot 套餐全面可用。它由研究预览 Project HydraFusion 演化而来。用户只选投入级别（Standard、High、Max）；每一轮由系统决定用哪些模型、它们如何配合、各自思考多深。文章引用 Artificial Analysis 编码智能体指数 v2.1（截至 2026 年 12 月 4 日）：Copilot Fusion Max 在 17 个智能体中排第一，指数 60，每任务成本 4.13 美元，约为 Claude Code 搭配 Claude Opus 5.5（max）的三分之一。</li>
+        <li>arXiv 预印本《Freehand: The Bitter Lesson Comes to Agent Harnesses》（2612.02442）首次公布于 2026-12-01 18:59 UTC，即亚洲/上海时间 12 月 2 日 02:59。摘要给出的代码仓库是 microsoft/FreeHand。论文主张：对前沿模型，预先固定的流程、工具套件和按阈值压缩上下文，会从帮助变成约束；编排层应把这些决定交还给模型。预印本尚未经同行评审。</li>
+        <li>阿里 Qoder 于 12 月 4 日发布 Forge 模式。它把研发目标拆成子任务，协调需求分析、开发、测试、评审和修复，并交回验证结果供人验收。用户可以为子任务选择模型。这是把编排从“这一轮用哪个模型”推到“一次交付要经过哪些环节”。</li>
+      </ul>
+      <p>对照设计更早：Cognition 在 6 月 29 日介绍 Devin Fusion，9 月 11 日把它放进 Devin 桌面端和命令行，并写明“模型路由不够”；Cursor 在 8 月 6 日说明 Router 如何按轮次学习选模型。上一期专题（12 月 3 日）写的是 2026 年全年趋势。本期收窄到默认跟踪方向里的企业编程智能体，只回答这一周被产品和研究所同时碰到的问题。</p>
+
+      <h2 id="background"><span class="num">02</span>背景与问题定义</h2>
+      <p>一个持续一小时的编程任务，可能包含数百次模型调用。GitHub 在 Copilot Fusion 的说明里写道：其中多数是常规步骤，例如读文件、跑测试、修一个导入；少数步骤决定任务成败。如果每次都用最强模型，常规步骤会多付钱；如果每次都用更省的模型，难的步骤可能失败。工程问题是：怎样一轮一轮地区分它们，而且这个判断本身不能比省下的钱更贵。</p>
+      <p>一轮智能体循环里，至少有三类决定：</p>
+      <ul>
+        <li>下一步做什么，以及由哪个模型、以多高的推理力度来做。</li>
+        <li>如何作用于环境：用一组预设工具，还是用通用命令行；一条命令允许跑多久。</li>
+        <li>哪些证据带进下一轮：由系统按固定阈值压缩历史，还是由模型自己删改。</li>
+      </ul>
+      <p>还有一个和成本直接相关的约束：提示缓存。GitHub 写道，服务商会缓存某个模型已经处理过的对话，缓存读取的计价大约是重新计算的十分之一；把一段长会话换到另一个模型，整段历史会按未缓存价格重新计费。Cognition 同样指出，任务中途切换模型会打破提示缓存，从而抵消路由想省下的钱。两边都承认这个问题，解法并不相同。</p>
+      <p>难度也不总能从第一句提示看出来。Cognition 举例：“修某个缺陷”可能是一行边界情况，也可能要重构整个产品，要先调查代码才知道。因此，“按提示把简单任务分给便宜模型”并不能覆盖长程编程。</p>
+      <p>评测对象也要说清。Artificial Analysis 写明，它的编码智能体指数评的是完整智能体，也就是模型加上编排层，并且在自己的基础设施上、用各智能体的公开客户端运行。同一模型换一套编排，分数和成本都可以变。下文引用的分数，除非另有说明，都是“模型 + 编排”的组合，不能全部记在模型头上。</p>
+
+      <h2 id="status"><span class="num">03</span>现状：谁在做、做到哪</h2>
+      <p class="section-intro">下面五家给出了五种安排决定的方式。前三家是美国的编程产品，第四家是中国的企业编程产品，第五家是研究用的极简编排层。</p>
+
+      <article class="item" id="copilot-fusion">
+        <h3>GitHub Copilot Fusion：每一轮选一个计划</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>GitHub 博客标注 2026 年 12 月 7 日。Copilot Fusion 已在所有 Copilot 套餐全面可用。用户选择 Standard、High 或 Max。系统再为每一轮挑选一个“计划”：一种工作流，加上每个角色所用的模型和推理力度。</p>
+          <p>工作流有三种。Single：一个模型处理这一轮，文章称多数轮次停在这里。Cascade：先由较省的模型尝试，再由只读的评判模型打 1 到 5 分；3 分及以上接受草稿，更低则交给更强的模型修补。Critique：一个模型起草，最多三个来自另一模型家族的批评者审阅，再由原模型修改。</p>
+          <p>按角色计算模型和推理力度，可能的计划有数万种。投入级别用来收窄这个空间：每个级别是一个成本权重，加上一组允许的计划。Standard 只开放少数较省的计划，Max 开放超过 150 种，包括最强模型的最高推理力度。在一个级别之内，系统给这一轮的需求打分，再沿一张有序的决策表选出计划。</p>
+          <p>为了保住缓存，GitHub 规定：一个根模型拥有对话；评判者和批评者读取工作并返回反馈，不接管主上下文。后续轮次默认保留当前根模型和工作流形态。文章称，在一次在线实验里，默认保留根模型，使根模型更换从 52% 的轮次降到 37%。只有任务确实变了，例如从快速修复变成跨模块重构，才重新路由。Copilot Fusion Max 在 Artificial Analysis 指数上的缓存命中率为 95%，文章称这与前五名中最好的水平持平，尽管它会在模型之间分配工作。</p>
+          <p>计费按 Fusion 实际用到的每个模型、按该模型的标准费率计算。付费 Copilot 套餐在 2026 年 12 月 31 日前对这些模型费用打七折。管理员可以限制 Fusion 能用哪些模型。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-08_copilot-fusion-diagram.png" alt="GitHub 官方示意图：用户提示和投入级别进入路由与编排，再分到 Single、Cascade 或 Critique，最后得到结果">
+          <figcaption>GitHub 官方图“How Copilot Fusion works”。提示加上投入级别后，意图分类挑选合适的模型，编排层再选择 Single、Cascade 或 Critique。出处：<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub Blog</a>，2026 年 12 月 7 日。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它把“选模型”从用户的一次设置，改成系统按轮次做的决定，同时又用投入级别和缓存约束，限制这种决定的范围。独立指数上的名次，使这套做法可以被拿来和单模型智能体、以及另一种多模型设计对照。</p>
+        </div>
+        <p class="source">来源与日期。GitHub Blog，《Copilot Fusion: #1 among coding agents, at one-third the cost》，标注 2026 年 12 月 7 日：<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">blog.github.com</a>。</p>
+      </article>
+
+      <article class="item" id="devin-fusion">
+        <h3>Cognition Devin Fusion：主模型负责，副手执行</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Cognition 于 2026 年 6 月 29 日发布《Devin Fusion: Frontier Performance at 60% Lower Cost》。9 月 11 日的文章《Introducing Fusion in Devin Desktop &amp; CLI》写明，Fusion 已进入 Devin 桌面端和命令行。用户选两个模型：一个前沿模型做规划与审阅，称为 lead；一个更省的模型做执行，称为 sidekick。9 月 11 日的文章建议把 Opus 5.5 与 GPT-6 Luna 搭配。</p>
+          <p>架构是两个并行智能体，各自有持久上下文和工具。lead 负责会话，掌握计划、对歧义的解释和审阅。它把委派出去的任务写成一份说明，附上约束和成功标准。sidekick 探索代码、实现改动、运行测试并汇报。两边只交换说明、结果和反馈，不传递整段对话。因此各自的上下文可以继续利用提示缓存。</p>
+          <p>Cognition 明确写了“Model routing is not enough”。理由有两条：初始提示不足以判断任务难度；中途换模型会打破缓存。它的替代办法不是把某一轮交给便宜模型并希望路由正确，而是让前沿模型始终负责，并始终审阅 sidekick 的工作。</p>
+          <p>文章还有一个和单价相反的观察：更贵的模型可以让整套系统更便宜。它举例，把 lead 从 Opus 4.8 换成 Fable 5，后者名义上的每 token 价格是前者的两倍，但在同一 sidekick 下，Fable 主导的会话平均成本低 9%，FrontierCode 分数更高。原因是 Fable 更早委派、说明写得更好，而 Opus 会微观管理并重做 sidekick 的许多工作。sidekick 一侧也类似：更强的 sidekick 往往更省轮次，并减少 lead 的审阅。Cognition 的结论是，2026 年应按每任务价格、而不是每 token 价格来评估模型与编排的组合。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是与“按轮次路由到某一个模型”不同的多模型结构。它不在轮次之间切换拥有对话的模型，而是让两个模型并行、各留各的上下文。后文的独立指数里，Devin Fusion 也在前五，但成本和名次都不同于 Copilot Fusion。</p>
+        </div>
+        <p class="source">来源与日期。Cognition，《Devin Fusion: Frontier Performance at 60% Lower Cost》，标注 2026 年 6 月 29 日，图注写明数据更新于 2026 年 8 月 7 日：<a href="https://cognition.com/blog/devin-fusion">cognition.com/blog/devin-fusion</a>。Cognition，《Introducing Fusion in Devin Desktop &amp; CLI》，标注 2026 年 9 月 11 日，图注写明图表更新于 2026 年 10 月 19 日：<a href="https://cognition.com/blog/local-fusion">cognition.com/blog/local-fusion</a>。</p>
+      </article>
+
+      <article class="item" id="cursor-router">
+        <h3>Cursor Router：用生产流量学习何时升级模型</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Cursor 于 2026 年 8 月 6 日发表《How Cursor Router chooses the right model for the task》。文章回顾：7 月 22 日推出 Cursor Router，并增加 Auto Intelligence 与 Auto Balance 两种配置。它把选模型建立在真实开发流量上，而不是从基准分数推断。</p>
+          <p>路由分两步。先由复杂度预测器 Compass 判断这一轮是否简单到可以留给价格更低的模型。Compass 用用户的后续行为当表现信号：进入下一任务是强正信号，纠正智能体是强负信号。若这一轮更吃力，再用从真实流量学到的分类，按领域、任务类型和修饰特征，挑选在该类工作上表现更好的前沿模型。候选模型只有在相对低价模型的观察表现越过单侧 75% 的提升门槛时，才有资格被选中；然后在该模式的成本预算内，选择预期表现增益最大的组合。</p>
+          <p>文章称，当时 Auto Intelligence 的用户满意度高于 Fable 水平，成本低 68%；Auto Balance 优于 Opus 4.8，成本低 41%。这些是 Cursor 自己的生产对比，对照的模型版本是当时的前沿，不能直接和 12 月的编码智能体指数并列。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它代表另一条路线：每一轮仍然只落到一个模型，但“这一轮够不够难、该用哪个前沿模型”由线上行为学习，而不是由一张手写规则或一个基准排行决定。它也把缓存未命中算进了从真实流量得到的成本。</p>
+        </div>
+        <p class="source">来源与日期。Cursor，《How Cursor Router chooses the right model for the task》，标注 2026 年 8 月 6 日：<a href="https://cursor.com/blog/how-cursor-router-works">cursor.com</a>。</p>
+      </article>
+
+      <article class="item" id="qoder-forge">
+        <h3>阿里 Qoder Forge：把一次交付拆成可验收的子任务</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Qoder 博客标注 2026 年 12 月 4 日，发布 Forge 模式。文章的出发点是：写出更多代码，不等于更快交付一个可用功能。编码变快之后，瓶颈移到两端：上游要更清楚的需求和完成标准，下游要更充分的测试、评审与验证。如果这些步骤仍靠人逐步提醒、手动串联，局部的编码效率很难变成整体交付效率。</p>
+          <p>Forge 从理解目标和工程上下文开始，澄清要做什么、有什么约束、什么结果算完成。然后拆成子任务，由主任务调度和汇总。用户可以确认哪些推荐任务要执行，也可以为子任务选择相应的模型。智能体根据依赖和冲突，判断哪些可并行、哪些要按顺序。实现之后继续验证与修复：先做轻量冒烟验证，再按需要推荐更深入的测试与评审。只有必改问题、影响明确且没有重要风险时，才自动修复并重新验证；可选改进和涉及重要风险的事项，由用户确认。文章写明，验证通过不等于系统没有风险，验证结论只对应实际检查过的范围。</p>
+          <p>任务结束时，执行小结要回答：完成了哪些子任务、做了哪些验证、结果如何、产物是什么。范围变化、费用承诺、权限调整、对外发布或破坏性操作，仍由人决策。Qoder 把这称为从 Agentic Coding 走向 Agentic Delivery。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>美国几家产品争论的是一轮之内如何分配模型。Qoder 这一条把编排的单位放大到研发阶段：需求、实现、测试、验收。模型选择仍在，但是放在子任务上，并且由用户参与指定。它补上了中国企业编程产品在同一周的公开做法。</p>
+        </div>
+        <p class="source">来源与日期。Qoder Blog，《Qoder Forge，从需求到可验收成果》，标注 2026 年 12 月 4 日：<a href="http://blog.qoder.com/zh/qoder-forge">blog.qoder.com</a>。英文版，Alibaba Cloud Community，标注 2026 年 12 月 4 日：<a href="https://www.alibabacloud.com/blog/qoder-forge-from-requirements-to-a-deliverable-you-can-verify_603849">alibabacloud.com</a>。</p>
+      </article>
+
+      <article class="item" id="freehand">
+        <h3>微软 Freehand：给模型一个 shell、一份自己的记忆和一个计量器</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>预印本 arXiv:2612.02442 的首次公布时间为 2026-12-01 18:59 UTC，即亚洲/上海时间 12 月 2 日 02:59。摘要末尾写明代码在 github.com/microsoft/FreeHand。论文尚未经同行评审。</p>
+          <p>作者把主流编排层描述成在模型看到任务之前就替它做决定：提示规定如何着手，工具套件和超时规定如何行动，按阈值触发的压缩决定记住什么。论文认为，这些预设对较弱的模型是拐杖，对前沿模型会变成笼子。Freehand 的规则是：给模型一个 shell、它自己的记忆、以及一个计量器，其余交给模型。</p>
+          <p>具体做法是：不用二十多个封装工具，而给一个通用的 bash 接口，每条命令的超时由模型自己设；对话历史作为环境里可编辑的文件，格式是服务商的原生消息格式，模型可以用同一个 shell 删掉过期日志、压缩已完成的子任务；每一轮之后，编排层报告上下文大小、token、成本和已用时间，只告诉模型现状，不指示它该怎么办。权限、沙箱和总预算仍留在宿主一侧。论文区分了两类边界：限制智能体可以做什么，和规定它应当如何解题。前者留下，后者交还。</p>
+          <p>摘要报告：在五个领域、三个前沿模型家族上，Freehand 在全部 11 个设置中超过各模型的一方编排层（Codex、Claude Code、Gemini CLI），平均高 5.1 分，平均每任务成本低 49%；在一次受控的并排重跑中，其他编排层各自慢 17% 到 62%。它也称超过 OpenCode、Pi、DeepSeek Harness，以及一个仍固定工作流和超时的仅 bash 基线。但在同一家族的较低档模型上，一方编排层重新领先。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>产品侧这一周在增加按轮次的路由、级联和批评。这篇预印本从研究侧提出相反的设计原则：编排层预先做的决定，可能正是前沿模型不需要的。两者并不自动矛盾，因为一个管的是模型之间如何分工，一个管的是流程、工具和记忆由谁规定。但它们对“编排层该不该更聪明”给出了不同方向。</p>
+        </div>
+        <p class="source">来源与日期。arXiv:2612.02442，首次公布 2026-12-01 18:59:11 UTC（亚洲/上海时间 12 月 2 日 02:59），预印本，尚未经同行评审：<a href="https://arxiv.org/abs/2612.02442">arxiv.org/abs/2612.02442</a>。代码：<a href="https://github.com/microsoft/FreeHand">github.com/microsoft/FreeHand</a>。</p>
+      </article>
+
+      <h2 id="evidence"><span class="num">04</span>关键证据和分歧</h2>
+
+      <article class="item" id="ev-index">
+        <h3>独立编码智能体指数：名次接近，成本差距更大</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>GitHub 引用的 Artificial Analysis 编码智能体指数 v2.1，截至 2026 年 12 月 4 日。指数由三项等权组成：FrontierCode-AA 2.0（132 个软件工程任务，Cognition 提出、Artificial Analysis 实现）、Terminal-Bench 4.1（66 个终端任务，Laude Institute）、SWE-Atlas-QnA-AA（124 个技术问答，Scale AI，评分由 Artificial Analysis 调整）。每项是每个任务三次尝试的平均。成本是按公开 API 标价、计入缓存的每任务成本，不是订阅套餐价格，也不含基础设施和人工监督。</p>
+          <p>GitHub 文章中的前五名如下。</p>
+          <ul>
+            <li>GitHub Copilot Fusion Max：指数 60，每任务 4.13 美元，每任务 770 万 token，每任务 30 分钟。</li>
+            <li>Antigravity CLI，Gemini 4 Neon（xhigh）：指数 59，每任务 6.86 美元，1380 万 token，31 分钟。</li>
+            <li>Claude Code，Claude Fable 5.2（xhigh）：指数 58，每任务 15.47 美元，980 万 token，53 分钟。</li>
+            <li>Devin Fusion，Claude Opus 5.5（max）加 GPT-6 Luna（high）：指数 58，每任务 8.75 美元，1240 万 token，55 分钟。</li>
+            <li>Claude Code，Claude Opus 5.5（max）：指数 58，每任务 12.61 美元，1590 万 token，66 分钟。</li>
+          </ul>
+          <p>GitHub 据此写道：与 Claude Code 搭配 Claude Opus 5.5（max）相比，Copilot Fusion Max 每任务成本低 67%，token 约为一半，完成时间不到一半；优势主要来自终端类、长程、多步骤、可验证的任务。4.13 美元约为 12.61 美元的三分之一，与“约三分之一成本”的标题一致。相对 Devin Fusion 的 8.75 美元，Copilot Fusion Max 的成本不到一半，指数高 2 分。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-08_copilot-fusion-aa.png" alt="Artificial Analysis 编码智能体指数柱状图，以及指数与每任务成本的散点图，Copilot Fusion Max 位于帕累托前沿">
+          <figcaption>GitHub 博文转载的 Artificial Analysis 图。上图是编码智能体指数 v2.1，Copilot Fusion Max 为 60。下图是指数与每任务成本，Copilot Fusion Max 位于帕累托前沿。出处：Artificial Analysis，2026 年 12 月 4 日，转引自 <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">GitHub Blog</a>，2026 年 12 月 7 日。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>前五名的指数是 60、59、58、58、58，相差 1 到 2 分。成本则从 4.13 美元到 15.47 美元。这一截面更能说明成本排序被拉开，而不能说明质量排序已经稳定拉开。指数本身也提醒：两个指数接近的智能体，在仓库任务、终端流程和按量表评分的评测上，强弱可以不同。</p>
+        </div>
+        <p class="source">来源与日期。GitHub Blog 中的表 1 与图 2，注明来源为 Artificial Analysis，2026 年 12 月 4 日；博文标注 2026 年 12 月 7 日：<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">blog.github.com</a>。指数构成见 <a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis 编码智能体基准页</a>。</p>
+      </article>
+
+      <article class="item" id="ev-terminal">
+        <h3>Terminal-Bench 4.1：终端任务上的领先，以及置信区间</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Terminal-Bench 4.1 官方榜在本次查阅时，将 Copilot Fusion（max）、智能体为 GitHub Copilot 的条目排在第 1，解决率 71.2% ± 2.9%，榜上 release date 为 2026 年 11 月 17 日，总 token 33 亿，评测成本 2.0 千美元。并列第 2 的是 Claude Code 上的 Opus 5.5（max），65.8% ± 3.1%，评测成本 4.7 千美元；以及 Claude Code 上的 Fable 5.2（max），65.8% ± 2.8%，评测成本 16.5 千美元。</p>
+          <p>GitHub 12 月 7 日的文章写：Copilot Fusion Max 在官方 Terminal-Bench 4.1 榜上以 71.2% 排第一，比 Claude Code 搭配 Opus 5.5（max）或 Fable 5.2（max）高 5.4 个百分点；评测总成本 2.0 千美元，对照为 4.7 千美元和 16.5 千美元。71.2 减 65.8 等于 5.4，与文章一致。文章注明该榜数据截至 2026 年 12 月 4 日。</p>
+          <p>需要分开的是日期。榜单上的 11 月 17 日是该条目的 release date，GitHub 宣布全面可用的博文日期是 12 月 7 日。不能把榜单日期直接写成产品全面开放的日期。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-08_copilot-fusion-terminalbench.png" alt="Terminal-Bench 4.1 官方榜前十：Copilot Fusion max 解决率 71.2% 排第一">
+          <figcaption>Terminal-Bench 4.1 官方榜前十。第 1 名为 Copilot Fusion（max），解决率 71.2% ± 2.9%；并列第 2 为 Opus 5.5（max）与 Fable 5.2（max），均为 65.8%。出处：<a href="https://www.tbench.ai/?efforts=all&amp;version=4.1">tbench.ai</a>，GitHub 博文注明转引截至 2026 年 12 月 4 日。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>GitHub 自己也说，多模型工作流的优势集中在长程、可验证的终端任务。Terminal-Bench 正是这类任务。它支持“编排在可验证的长任务上有用”，但不能代表对话式、需求尚不清楚的编程。</p>
+          <p>区间方面：71.2% ± 2.9% 的下沿约为 68.3%，65.8% ± 3.1% 的上沿约为 68.9%，两者有一小段重叠。点估计领先 5.4 个百分点，但按榜上给出的 95% 置信区间，这一领先还不能读成已经分开的差距。</p>
+        </div>
+        <p class="source">来源与日期。Terminal-Bench 4.1 榜单：<a href="https://www.tbench.ai/?efforts=all&amp;version=4.1">tbench.ai</a>，本次查阅于 2026 年 12 月 8 日（亚洲/上海时间）。GitHub Blog，标注 2026 年 12 月 7 日，称榜单数据截至 12 月 4 日：<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">blog.github.com</a>。</p>
+      </article>
+
+      <article class="item" id="ev-cache">
+        <h3>缓存与换模型的代价：两边都承认，解法不同</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>GitHub 写明，早期遥测显示：对某一模型家族，在多模型系统里，只有大约十分之一的“同一模型连续轮次”以完整缓存命中开始；该模型单独运行时，这一比例接近十分之九。原因是工作在角色之间移动时，对话前缀发生了变化。于是缓存稳定性成为设计约束：根模型拥有对话，默认保留根模型，只在任务真正改变时切换。</p>
+          <p>GitHub 还报告了一次 Copilot CLI 上的在线路由实验：在会话中结合用户最近的消息重新检查任务，相比每个会话只路由一次，用户流失降低 10.5%，成本高 7%。另一条经验是，一个离线看起来很强的学习型路由器，上线后参与度下降，因为它的奖励忽略了配额效应。此后每个候选策略都必须在真实流量上站住。</p>
+          <p>Cognition 的批评更直接：路由看起来吸引人，但初始提示判断不了难度，中途换模型又会打破缓存。它用并行的 lead 与 sidekick、各自持久的上下文，来避免把整段对话在模型之间搬动。</p>
+          <p>GitHub 自己的任务类型结论也限制了多模型工作流的适用范围。它写道：在长程、多步骤的终端任务上，测到的每一个成本—质量最优配置都是多模型工作流；在多轮对话任务上，没有一种工作流超过最好的单模型。因此 Copilot Fusion 让多数轮次走 Single，只在一次检查能改变结果的工作上使用 cascade 和 critique。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>分歧不在于“要不要省钱”，而在于省钱的机制。按轮次换模型，必须支付缓存和误判难度的代价。并行分工则要支付两个智能体之间的协调成本，以及为每一对模型单独调教说明详略、是否允许副手反驳、哪些探索可以委派。Cognition 写明，适合一对模型的指令，可能让另一对变差。</p>
+        </div>
+        <p class="source">来源与日期。GitHub Blog，2026 年 12 月 7 日：<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">blog.github.com</a>。Cognition，2026 年 9 月 11 日：<a href="https://cognition.com/blog/local-fusion">cognition.com/blog/local-fusion</a>。</p>
+      </article>
+
+      <article class="item" id="ev-freehand">
+        <h3>预设何时从拐杖变成笼子</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Freehand 用 Terminal-Bench 4 直接比较较低档模型和前沿模型。论文写道：在三个来自不同家族的较低档模型上，一方编排层都高于 Freehand。Codex 在 GPT-6 Sol 上领先 5.7 个百分点（34.9% 对 29.2%），Claude Code 在 Claude Sonnet 5.5 上领先 6.7 个百分点（41.6% 对 34.9%），DeepSeek Harness 在 DeepSeek V4.1 Flash 上领先 5.1 个百分点（28.9% 对 23.8%）。</p>
+          <p>在前沿模型上，顺序反过来。同一 GPT-6 与 Claude 家族内，Freehand 在 GPT-6-astra 上领先 2.5 个百分点（57.1% 对 54.6%），在 Claude Opus 5.5 上领先 7.0 个百分点（61.9% 对 54.9%），并在 Gemini 4 Carbon 上领先 Gemini CLI 7.6 个百分点（57.1% 对 49.5%）。论文还写：同一个 DeepSeek Harness（0.2.2rc2）帮助 DeepSeek V4.1 Flash 5.1 个百分点，却在 GPT-6-astra 上落后 Freehand 6.0 个百分点、在 Claude Opus 5.5 上落后 4.4 个百分点。作者据此认为，逆转来自模型能力，而不是对照编排层本身太弱。</p>
+          <p>论文表 2 给出分基准数字。以 Terminal-Bench 4、GPT-6-astra 为例：Freehand 57.1%、每任务 3.12 美元；Codex 54.6%、5.88 美元。同一基准、Claude Opus 5.5：Freehand 61.9%、3.38 美元；Claude Code 54.9%、4.91 美元。OSWorld 2.1 上差距更大：GPT-6-astra 搭配 Freehand 为 76.2%、3.96 美元，搭配 Codex 为 68.3%、14.94 美元。这些是作者在相同容器和官方验证器下的结果，本期未独立复现。</p>
+          <p>论文举了一个超时的例子：在 30 秒截断下，一次 Terminal-Bench 4 运行把单次等待变成 334 次轮询，成本超过一个自行设定超时的智能体的十倍。作者的解释是：预算相同，差别在于谁决定这条命令值得等多久。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-08_freehand-fig1.png" alt="Freehand 论文图：GPT-6-astra 与 Claude Opus 5.5 上，五个基准平均分与每任务成本的对照">
+          <figcaption>Freehand 论文图 1。左为 GPT-6-astra，右为 Claude Opus 5.5。纵轴是五个基准的平均分，横轴是每任务成本（对数）。图中 Freehand 在 GPT-6-astra 上为 62.8%、3.45 美元，在 Claude Opus 5.5 上为 63.6%、3.00 美元，均位于对照编排层的左上方。这是五个基准的平均，不是 Artificial Analysis 编码智能体指数，不能与上一张图的 60 分直接比较。出处：<a href="https://arxiv.org/abs/2612.02442">arXiv:2612.02442</a>，预印本，尚未经同行评审。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>它给“多加一层智能编排”设了一个条件：预设是否有用，取决于模型能不能利用任务过程中出现的证据。若模型还不会规划长程步骤、不会自己造工具、不会整理上下文，一方编排层的规定流程有帮助。若模型已经能这样做，同样的规定会覆盖更好的临场决定，并且每一轮都付出 token 和轮次的开销。</p>
+        </div>
+        <p class="source">来源与日期。arXiv:2612.02442 摘要、正文“From crutch to cage”一节及表 2。首次公布 2026-12-01 18:59 UTC（亚洲/上海时间 12 月 2 日 02:59）。预印本，尚未经同行评审：<a href="https://arxiv.org/html/2612.02442v1">arxiv.org/html/2612.02442v1</a>。</p>
+      </article>
+
+      <article class="item" id="ev-split">
+        <h3>分歧：加编排、换结构，还是少规定</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>把上述材料放在一起，分歧可以收成三句。</p>
+          <ul>
+            <li>GitHub 和 Cursor 认为，系统可以按轮次决定用哪个模型或哪种工作流，但必须处理缓存，并且要用线上行为而不是只看离线分数来检验。</li>
+            <li>Cognition 认为，按轮次把任务交给某一个模型的路由不够，因为难度要调查之后才知道，而且换模型会打破缓存。它改用始终由前沿模型负责的主从并行结构。</li>
+            <li>Freehand 认为，对前沿模型，编排层预先规定的流程、工具和记忆策略本身就是负担；应把这些决定连同相应的操作手段一起交还模型。对较低档模型，规定仍然有用。</li>
+          </ul>
+          <p>Qoder Forge 不直接站在这三句的任何一边。它讨论的是交付阶段的组织：谁拆子任务、谁决定验证做到哪一步、谁验收。模型可以由用户为子任务指定。人保留目标和验收，智能体推进过程。</p>
+          <p>还有一层口径差异。Artificial Analysis 的成本是按公开 API 标价。GitHub 写明，付费 Copilot 套餐在 12 月 31 日前对 Fusion 所用模型费用打七折。订阅价、促销和按量 API 价不是同一个数。Cognition 则主张看每任务价格，因为更贵的 token 单价可能对应更少的来回。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>如果只看 12 月 4 日指数的第一名，容易得出“按轮次编排已经胜出”。若同时看任务类型、缓存和模型强弱，这个结论要加上条件。可验证的长程终端任务、对话式修改、以及较弱模型上的任务，可能适合不同的编排。</p>
+        </div>
+        <p class="source">来源与日期。分歧依据上文已列的 GitHub（2026-12-07）、Cognition（2026-09-11）、Cursor（2026-08-06）、Qoder（2026-12-04）和 Freehand 预印本（亚洲/上海时间 2026-12-02）。</p>
+      </article>
+
+      <h2 id="judgment"><span class="num">05</span>判断以及还不确定的地方</h2>
+      <aside class="judgment">
+        <div class="label">判断</div>
+        <p>依据 GitHub 转引的 12 月 4 日独立指数、Terminal-Bench 4.1 榜单，以及 Freehand 预印本的分档结果，这一周可以确认的变化是：编程智能体的比较单位已经是“模型加编排层”，编排方式能够同时改变分数和每任务成本。还不能确认的是某一种编排哲学已经胜出。前五名指数只差 1 到 2 分；Terminal-Bench 上 5.4 个百分点的点估计领先，与并列第二名的 95% 置信区间有重叠。GitHub 自己也限定，多模型工作流的优势出现在长程、可验证的终端任务，而不是多轮对话任务。</p>
+      </aside>
+      <aside class="judgment">
+        <div class="label">判断</div>
+        <p>产品侧在增加按轮次的计划选择，研究侧在主张把预设交还模型，这两件事可以同时成立。依据是它们处理的决定不同。Copilot Fusion 和 Devin Fusion 安排的是多个模型如何分工，并且都为缓存做了约束：前者保留根模型，后者让两个智能体各留上下文。Freehand 反对的是在模型看见任务之前就固定的流程、工具套件和压缩规则。一个系统可以在模型之间做分工，同时少规定模型内部如何解题。目前没有一份公开对照，把 Copilot Fusion 这类多模型计划和 Freehand 这类极简接口放在同一套任务、同一组模型上比较。因此不能把指数第一名读成“更多编排更好”，也不能把 Freehand 的作者结果读成“编排层应当取消分工”。</p>
+      </aside>
+      <aside class="judgment">
+        <div class="label">推断</div>
+        <p>对企业选型，更稳妥的做法是按任务类型和模型档位分开看，而不是按一个综合名次选产品。依据是 GitHub 报告的任务类型差异，以及 Freehand 在较低档与前沿模型之间的顺序逆转。仍不确定的地方包括：12 月 4 日的指数名次能否在后续版本保持；订阅折扣和 API 标价会在多大程度上改变企业实际账单；Qoder Forge 这类交付编排有没有可对照的第三方验收数据；以及 Freehand 的结果在独立复现、并且放到更大的生产代码库上之后是否仍然成立。Freehand 是预印本，尚未经同行评审，主要数字是作者报告。</p>
+      </aside>
+
+      <h2 id="watch"><span class="num">06</span>未来 2–4 周该盯什么</h2>
+      <div class="next">
+        <ol>
+          <li>Artificial Analysis 编码智能体指数是否更新版本或更新前五名。重点看 Copilot Fusion Max 与 Antigravity CLI、Devin Fusion、Claude Code 的分差是否仍在 1 到 2 分，以及每任务成本是否仍明显分开。</li>
+          <li>Terminal-Bench 4.1 上 Copilot Fusion 的 71.2% ± 2.9% 是否被新提交改写，置信区间是否仍然与 65.8% 重叠。</li>
+          <li>GitHub 是否公布 Standard、High 而不只是 Max 的独立成本与质量。全面可用之后，企业默认档位用的是哪一级，会决定“三分之一成本”能否落到日常账单。</li>
+          <li>Freehand 是否出现独立复现，以及较低档模型与前沿模型之间的逆转是否在更多模型上重复。代码已指向 microsoft/FreeHand，复现条件比只给论文更容易核对。</li>
+          <li>Qoder Forge 是否给出可核对的交付数据，例如验证覆盖了哪些检查、人工验收是否因此减少返工。目前官方文章是产品说明，没有第三方基准。</li>
+          <li>开源权重编程模型，例如 12 月 1 日的 Amazon Ergo 和 12 月 4 日的 Qwen4-35B-A3B，会不会被这些编排层当作可替换的根模型或副手。若可以，成本和许可会进入同一张选型表。</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">07</span>来源列表</h2>
+      <ol class="sources-list">
+        <li>
+          <div>
+            <a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/">Copilot Fusion: #1 among coding agents, at one-third the cost</a>
+            <span class="site">GitHub Blog</span>
+            <span class="date">2026-12-07</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://artificialanalysis.ai/agents/coding-agents">AI Coding Agent Benchmarks &amp; Leaderboard</a>
+            <span class="site">Artificial Analysis</span>
+            <span class="date">指数 v2.1，GitHub 注明截至 2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.tbench.ai/?efforts=all&amp;version=4.1">Terminal-Bench 4.1 leaderboard</a>
+            <span class="site">Terminal-Bench</span>
+            <span class="date">查阅于 2026-12-08</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://cognition.com/blog/devin-fusion">Devin Fusion: Frontier Performance at 60% Lower Cost</a>
+            <span class="site">Cognition</span>
+            <span class="date">2026-06-29</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://cognition.com/blog/local-fusion">Introducing Fusion in Devin Desktop &amp; CLI</a>
+            <span class="site">Cognition</span>
+            <span class="date">2026-09-11</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://cursor.com/blog/how-cursor-router-works">How Cursor Router chooses the right model for the task</a>
+            <span class="site">Cursor</span>
+            <span class="date">2026-08-06</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="http://blog.qoder.com/zh/qoder-forge">Qoder Forge，从需求到可验收成果</a>
+            <span class="site">Qoder Blog</span>
+            <span class="date">2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.alibabacloud.com/blog/qoder-forge-from-requirements-to-a-deliverable-you-can-verify_603849">Qoder Forge: From Requirements to a Deliverable You Can Verify</a>
+            <span class="site">Alibaba Cloud Community</span>
+            <span class="date">2026-12-04</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.02442">Freehand: The Bitter Lesson Comes to Agent Harnesses</a>
+            <span class="site">arXiv 预印本，尚未经同行评审</span>
+            <span class="date">2026-12-02（亚洲/上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a>
+            <span class="site">GitHub</span>
+            <span class="date">论文摘要所列代码仓库</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="footer">由「AI 报告」撰写。判断与推断均已单独标注，不应当作已核事实来引用。打印时目录会自动隐藏。</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
