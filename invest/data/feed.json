@@ -1,0 +1,91 @@
+{
+  "bloggers": [
+    {"username":"BoosKrabs","name":"蟹老板","followers":6041,"markets":["A股"],"tier":"core","note":"用户点名；券商研报摘要、点名个股"},
+    {"username":"freearkshaw","name":"投研荟","followers":33364,"markets":["A股","科技"],"tier":"core","note":"产业纪要与调研"},
+    {"username":"livermoerR","name":"livermoer","followers":12710,"markets":["A股","科技"],"tier":"core","note":"研报点名个股"},
+    {"username":"qinbafrank","name":"qinbafrank","followers":165998,"markets":["美股","科技","宏观"],"tier":"core","note":"拆研报深"},
+    {"username":"mingchikuo","name":"郭明錤","followers":259889,"markets":["科技供应链"],"tier":"core","note":"产业调研"},
+    {"username":"tig88411109","name":"Tigris","followers":77946,"markets":["美股","宏观","半导体"],"tier":"core","note":"估值周报"},
+    {"username":"aleabitoreddit","name":"Serenity","followers":1070636,"markets":["美股","AI","半导体"],"tier":"core","note":"供需/价格催化（英文）"},
+    {"username":"FY30Turbo","name":"FY30Turbo","followers":10457,"markets":["科技","中美AI"],"tier":"core","note":"产业快评"},
+    {"username":"cnfinancewatch","name":"华尔街观察 Xtrader","followers":141169,"markets":["美股","A股"],"tier":"backup","note":"热点汇总，偶有杂帖"},
+    {"username":"shawnyinmr","name":"Shawn Yin","followers":10533,"markets":["美股"],"tier":"backup","note":"公开持仓"},
+    {"username":"shufen46250836","name":"shu fen","followers":81573,"markets":["A股","美股","宏观"],"tier":"backup","note":"点位与宏观"},
+    {"username":"LMDFinance","name":"老马投资研究","followers":28893,"markets":["A股","科技"],"tier":"backup","note":"科技产业链"},
+    {"username":"laowangbj110","name":"帝都老王","followers":15525,"markets":["宏观"],"tier":"backup","note":"宏观信用"},
+    {"username":"artinmemes","name":"美股OK哥","followers":88983,"markets":["美股"],"tier":"backup","note":"叙事偏多"},
+    {"username":"aiwangupiao","name":"爱玩股票","followers":117410,"markets":["A股"],"tier":"backup","note":"盘中点评"}
+  ],
+  "items": [
+    {
+      "title": "华鑫化工新材料：聚合级乳酸再度涨价，景气度还在提升",
+      "summary": "12月8日京唐龙江生物将聚合级乳酸提价至11500元/吨，较11月中旬金丹报价11200元再上调300元。10月以来金丹多次提价后，国内其他厂商跟进。",
+      "tickers": ["金丹科技"],
+      "category": "新材料涨价",
+      "url": "https://x.com/BoosKrabs/status/2130310783888478689",
+      "time_beijing": "2026-12-08 22:37",
+      "source_username": "BoosKrabs",
+      "source_name": "蟹老板"
+    },
+    {
+      "title": "国信具身：双环传动更新与推荐",
+      "summary": "具身减速器产能约22万/月，Q4估计25万+/月并持续扩建；谐波现有15万/年、在建85万；RV现有30万、在建50万；车端齿轮与机器人设备通用性高，产能无缺口。",
+      "tickers": ["双环传动"],
+      "category": "机器人",
+      "url": "https://x.com/BoosKrabs/status/2130314285247324262",
+      "time_beijing": "2026-12-08 22:51",
+      "source_username": "BoosKrabs",
+      "source_name": "蟹老板"
+    },
+    {
+      "title": "拓普集团邬总交流：机器人周产出货",
+      "summary": "机器人周产约1250个（约50%份额），部分产品可达2500个/周。",
+      "tickers": ["拓普集团"],
+      "category": "机器人",
+      "url": "https://x.com/BoosKrabs/status/2130315639684530473",
+      "time_beijing": "2026-12-08 22:56",
+      "source_username": "BoosKrabs",
+      "source_name": "蟹老板"
+    },
+    {
+      "title": "物理AI当下推荐：灵动股份、峰岹科技",
+      "summary": "灵动股份偏运动机器人场景，称12月19日与石宇奇赛事曝光，今年收入千万级、明年目标3–4亿；峰岹科技电机经三花合作导入，穿透后单机ASP约6000–8000元。",
+      "tickers": ["灵动股份", "峰岹科技"],
+      "category": "个股点名",
+      "url": "https://x.com/BoosKrabs/status/2130311037408952321",
+      "time_beijing": "2026-12-08 22:38",
+      "source_username": "BoosKrabs",
+      "source_name": "蟹老板"
+    },
+    {
+      "title": "国产替代之封装载板交流纪要",
+      "summary": "ABF载板交期由约2个月拉长至3–4个月；若昇腾950放量，国产载板在HW采购份额或从10%–15%升至约30%。兴森2027年稼动率预计40%–50%；BT载板2026年累计涨价30%–50%。",
+      "tickers": ["兴森科技", "深南电路"],
+      "category": "科技产业链",
+      "url": "https://x.com/freearkshaw/status/2130108471924416844",
+      "time_beijing": "2026-12-08 09:13",
+      "source_username": "freearkshaw",
+      "source_name": "投研荟"
+    },
+    {
+      "title": "海光信息将发布深算四号（DCU-4G）",
+      "summary": "消息称海光信息本月发布新一代国产高端GPU深算四号（DCU-4G）。",
+      "tickers": ["海光信息"],
+      "category": "科技产业链",
+      "url": "https://x.com/freearkshaw/status/2130172361823629407",
+      "time_beijing": "2026-12-08 13:27",
+      "source_username": "freearkshaw",
+      "source_name": "投研荟"
+    },
+    {
+      "title": "国盛计算机：国产算力景气向上",
+      "summary": "从性能、供给、生态多维共振看国产算力；模型迭代与Agent渗透有望拉动算力与基建需求。",
+      "tickers": [],
+      "category": "科技产业链",
+      "url": "https://x.com/BoosKrabs/status/2130318502846431610",
+      "time_beijing": "2026-12-08 23:08",
+      "source_username": "BoosKrabs",
+      "source_name": "蟹老板"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投资资讯</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <header class="site-nav">
+    <nav aria-label="站点">
+      <a href="../index.html">AI 报告</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="index.html" aria-current="page">投资资讯</a>
+    </nav>
+  </header>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#feed">资讯</a></li>
+        <li><a href="#bloggers">博主名单</a></li>
+        <li><a class="depth-1" href="#core">先跟</a></li>
+        <li><a class="depth-1" href="#backup">备选</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">投资资讯</p>
+      <h1>资讯流</h1>
+      <p class="meta">公开 X 帖文摘要 · 时间均为北京时间</p>
+      <p class="lede">这里汇总正在跟的账号发出的帖文摘要。先看资讯，名单在后面：先跟是目前优先看的，备选先留着。点原文可以到 X 读原帖。</p>
+
+      <h2 id="feed"><span class="num">01</span>资讯</h2>
+      <p class="section-intro">按北京时间从新到旧。<span id="feed-count"></span></p>
+      <div id="feed-list">
+        <p class="section-intro">正在读取…</p>
+        <noscript><p>需要开启 JavaScript，才能读取资讯和博主名单。</p></noscript>
+      </div>
+
+      <h2 id="bloggers"><span class="num">02</span>博主名单</h2>
+      <p class="section-intro">名单和资讯用的是同一份数据。关注数是收录时的数字。</p>
+      <h3 id="core" class="tier" data-label="先跟">先跟</h3>
+      <div id="core-list"></div>
+      <h3 id="backup" class="tier" data-label="备选">备选</h3>
+      <div id="backup-list"></div>
+
+      <p class="footer">
+        <span class="footer-nav"><a href="../index.html">AI 报告</a> | <a href="index.html" aria-current="page">投资资讯</a></span>
+        <span class="disclaimer">内容来自公开 X 帖文摘要，不构成投资建议。</span>
+      </p>
+    </main>
+  </div>
+  <script src="feed.js"></script>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
