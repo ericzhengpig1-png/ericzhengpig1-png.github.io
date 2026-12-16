@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能定期报告：2026年12月14–16日 · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <header class="site-nav">
+    <nav aria-label="站点">
+      <a href="../index.html" aria-current="true">AI 报告</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="../invest/index.html">投资资讯</a>
+    </nav>
+  </header>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#scope">覆盖范围</a></li>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#business">商业新闻</a></li>
+        <li><a class="depth-1" href="#nvidia-china">媒体报道：NVIDIA 暂停向中国出货四款符合美国出口规定的 AI 芯片</a></li>
+        <li><a class="depth-1" href="#ai-infra-finance">AI 基础设施的融资：Cloudflare 86 亿美元协议与 Oracle 的“资金已落实”</a></li>
+        <li><a class="depth-1" href="#cma-whatsapp">后续：英国 CMA 对 Meta 采取临时措施，要求 WhatsApp 允许第三方 AI 智能体继续运行</a></li>
+        <li><a class="depth-1" href="#lab-oversight">实验室谈监督与人类理解：Anthropic 的嵌入式评估原则，OpenAI 的“人类理解”目标</a></li>
+        <li><a href="#tech">行业科技</a></li>
+        <li><a class="depth-1" href="#deepseek-1214">DeepSeek 更新 V4.1-Flash-1214：并行工具调用缩短任务耗时，MIT 许可开放权重</a></li>
+        <li><a class="depth-1" href="#computer-use">电脑操作智能体提速：OpenAI Skydive 与 Google 向免费用户开放 Gemini 电脑操作</a></li>
+        <li><a class="depth-1" href="#anthropic-agents">Anthropic 公开内部智能体规模：约 4.3 万个智能体同时运行</a></li>
+        <li><a class="depth-1" href="#decision-models">决策模型：Google 发布 Gemini Decision 2，NVIDIA 发布开放权重的 Nemotron 3.5 Decision</a></li>
+        <li><a class="depth-1" href="#video-world">视频与世界模型：阿里 HappyOyster 1.5、可灵 4.5 Preview 与 Google Lyria 4</a></li>
+        <li><a href="#papers">论文研究</a></li>
+        <li><a class="depth-1" href="#openai-beal">后续：OpenAI 公开 Beal 猜想的证明，Lean 形式化通过外部检查</a></li>
+        <li><a class="depth-1" href="#openphysics">OpenPhysics-Bench：衡量 AI 智能体能否推进物理学开放问题</a></li>
+        <li><a class="depth-1" href="#rsi-compass">RSI-Compass：把自主研究、自我改进和递归自我改进分开评测</a></li>
+        <li><a href="#next">下周专题候选</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">定期报告</p>
+      <h1>人工智能定期报告：2026年12月14–16日</h1>
+      <p class="meta">覆盖：2026年12月14日上午–16日上午 · 亚洲/上海时间（UTC+8）· 撰于 2026年12月16日</p>
+      <p class="lede">这两天的新发布集中在智能体“怎么干活”：DeepSeek 更新开源权重模型 V4.1-Flash-1214，用并行工具调用缩短长任务耗时；OpenAI 推出用实时视频流看屏幕的电脑操作界面 Skydive，Google 则把 Gemini 的电脑操作开放给免费用户。Anthropic 公开了内部智能体团队的规模数据，Google 和 NVIDIA 各自发布面向智能体判断环节的决策模型。商业上，媒体报道 NVIDIA 暂停向中国出货部分合规 AI 芯片，英国 CMA 下令 WhatsApp 在调查期间保留第三方智能体。研究方面，OpenAI 公开 Beal 猜想的证明，其 Lean 形式化通过了外部检查；arXiv 上出现一批衡量自主研究和递归自我改进的基准。</p>
+
+      <h2 id="scope"><span class="num">00</span>覆盖范围</h2>
+      <p>上一期定期报告写于 2026 年 12 月 14 日上午（亚洲/上海时间，UTC+8），覆盖 12 月 11 日至 14 日。本期收入此后到 12 月 16 日上午新公开的动态。若无特别说明，页面上的日期都按亚洲/上海时间报告；带有其他时区的时间戳已换算。</p>
+      <p>arXiv 方面，本期覆盖 12 月 14 日（星期一）和 12 月 15 日（星期二）两批公告。cs.AI 与 cs.LG 的新提交和交叉列表去重后，12 月 14 日一批 435 条，12 月 15 日一批 852 条。截至本期撰稿（12 月 16 日上午 9 点前），arXiv 列表页显示的最新一批仍是 12 月 15 日那一批，12 月 16 日一批按惯例在上午 9 点前后发布，尚未出现。Hugging Face Daily Papers 有 12 月 14 日和 15 日两期。</p>
+      <p>上期已写的内容本期不重复，包括 GPT-6.3 Astra、OpenAI 12 月 12 日的 12 篇数学手稿、加州行政令 N-16-26、OpenAI 11 月收入目标报道、MiniMax MIM 内测、Mini-Frontier-Lab 和 PyRUA-Coder。12 月 15 日专题《AI 的密码分析能力应该向谁开放？》已覆盖截至 15 日上午的密码分析开放问题。本期查阅公开信页面时，签名数从专题统计的 298 个增加到 305 个（页面最后修改于 2026-12-15 18:17 GMT，即亚洲/上海时间 12 月 16 日 02:17）；本期没有找到 OpenAI 或 Anthropic 对公开信的正式回应，也没有找到 MiniMax M4 权重放出的迹象（Hugging Face 的 MiniMaxAI 账号下仍没有 M4 仓库，GitHub 仓库仍写着“We will release the weights soon.”）。这些变化不足以单独成条，因此本期不设密码分析相关条目。属于已报事件后续的条目标明“后续”。媒体报道但没有一手来源支撑的说法，会标明是媒体转述。</p>
+
+      <h2 id="takeaways"><span class="num">01</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">跨板块的五件事</p>
+        <ol>
+          <li>DeepSeek 于 12 月 14 日更新 DeepSeek-V4.1-Flash-1214，网页、App 和 API 同步切换，API 价格不变，权重以 MIT 许可在 Hugging Face 和 ModelScope 开放。官方称该系列由 NVIDIA GPU 和昇腾 950DT 联合训练；模型在总输出长度相近的情况下，借助并行工具调用缩短端到端任务耗时。</li>
+          <li>电脑操作智能体集中提速。OpenAI 于 12 月 14 日 18:00 UTC（亚洲/上海时间 12 月 15 日 02:00）发布 Skydive，把整个桌面的实时视频流送给模型；The Verge 报道，Google 于 12 月 15 日（美国时间）把 macOS Gemini 应用的后台电脑操作开放给免费用户。</li>
+          <li>Anthropic 于 12 月 15 日（美国时间）发布报告《Evidence from scaling agents at Anthropic》。报告称，截至 2026 年 10 月，其最常用的内部智能体平台约有 4.3 万个智能体同时运行，同期员工约 5,300 人；约四分之三的智能体在 10 个以上的团队中工作。</li>
+          <li>据 The Decoder 转述 Reuters 援引两名知情人士的报道，NVIDIA 暂停向中国出货四款符合美国出口规定的 AI 芯片，包括 L20、RTX Pro 5000 和 RTX Pro 6000D，并取消了 12 月少量 RTX Pro 5500 的出货计划。NVIDIA 未公开说明原因。</li>
+          <li>OpenAI 在 GitHub 仓库 openai/math 新增四篇 12 月 14 日的数学手稿，称其证明了 Beal 猜想，并由此给出费马大定理的新证明。MIT 数学家 Andrew Sutherland 的页面最后更新于 2026-12-15 15:21 UTC（亚洲/上海时间 23:21），报告相关 Lean 检查全部通过；OpenAI 自己的范围说明写明，Lean 证明与论文中的证明不同。</li>
+        </ol>
+      </div>
+
+      <h2 id="business"><span class="num">02</span>商业新闻</h2>
+      <p class="section-intro">本板块只收融资并购、业绩与合作、监管政策和竞争格局变化。</p>
+
+      <article class="item" id="nvidia-china">
+        <h3>媒体报道：NVIDIA 暂停向中国出货四款符合美国出口规定的 AI 芯片</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>The Decoder 于 12 月 15 日 20:10（亚洲/上海时间）报道，援引 Reuters：NVIDIA 暂停向中国出货多款 AI 芯片，尽管这些芯片符合美国出口规定。报道称，受影响的是四款产品，包括 L20、RTX Pro 5000 和 RTX Pro 6000D，消息来自两名知情人士。TechCrunch 于 12 月 15 日 07:11 PST（亚洲/上海时间 23:11）的报道同样转述 Reuters。</p>
+          <p>The Decoder 写道，中国公司主要用这些性能较低的芯片运行 AI 模型，部分情况下也用来训练较小的模型。报道还称，NVIDIA 取消了原计划 12 月出货的新款 RTX Pro 5500，并放弃了每机架 256 张该卡的整机方案，因为合计算力会超过美国的限制；字节跳动、阿里巴巴和腾讯合计订购了超过 300 万张此类卡，价值超过 350 亿美元。报道把此事放在美国两党对 NVIDIA 及其 CEO 黄仁勋商业做法、以及高性能芯片涉嫌被转移至中国的调查背景下，并说消息人士没有说明暂停的原因和持续时间。TechCrunch 称，NVIDIA 没有立即回应置评请求。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是中国 AI 公司可用算力的供给变化。本期 DeepSeek 在 V4.1-Flash-1214 的公告中写明，该系列由 NVIDIA GPU 和昇腾 950DT 联合训练，国产算力在训练环节的角色正在被公开写进模型说明。如果暂停持续，中国大客户对进口合规芯片和国产芯片的组合会受到影响。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>以上全部来自媒体对匿名信源的转述，本期没有找到 NVIDIA 或中国主管部门的公开说明，暂停原因和期限都不清楚。订单数量和金额同样来自报道。DeepSeek 所说的“联合训练”没有说明两类芯片各自承担的比例，不能据此推断其训练已经主要依赖昇腾。</p>
+        </aside>
+        <p class="source">来源与日期。媒体转述：<a href="https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/">The Decoder</a>，2026-12-15 20:10；<a href="https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/">TechCrunch</a>，2026-12-15 07:11 PST（亚洲/上海时间 23:11）；Reuters 原文：<a href="https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/">reuters.com</a>，2026-12-15。DeepSeek 训练说明：<a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">DeepSeek API 文档</a>，2026-12-14。</p>
+      </article>
+
+      <article class="item" id="ai-infra-finance">
+        <h3>AI 基础设施的融资：Cloudflare 86 亿美元协议与 Oracle 的“资金已落实”</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Cloudflare 于 2026-12-14 13:15 UTC（亚洲/上海时间 21:15）发布新闻稿，宣布与一家未具名的美国 AI 公司签订七年期协议，金额超过 86 亿美元。协议包括一份 79 亿美元的 CPU 计算基础设施合同，以及把该客户的承诺扩大为超过 7.5 亿美元云服务资金池的安排。Cloudflare 称，这相当于七年平均每年超过 12 亿美元的合同额；预计在 2027 财年第二季度末交付约 45% 的 CPU 计算基础设施，到 2027 财年末完成全部部署；新增资本开支约 23 亿美元。新闻稿称，CPU 承担大规模执行 AI 工作流的高频工作，并估计未来五年网上的智能体数量将是人类的 1,000 倍。</p>
+          <p>Oracle 在美国时间 12 月 14 日（星期一）公布 2027 财年第二季度业绩。TechCrunch 报道，Oracle 表示其 2027 至 2030 财年投资周期的资金“已全部落实”，不包括现有债务再融资；得州阿比林的吉瓦级 AI 数据中心园区提前完工。当季营收同比增长 38% 至 221 亿美元，剩余履约义务（RPO）为 6,380 亿美元，同比增长 1,150 亿美元。Oracle 预计可推迟约 1,100 亿美元的前期现金支出，其中包括 400 亿美元客户预付款、450 亿美元客户提供的硬件和 250 亿美元供应商融资；当季自由现金流为负 244 亿美元，公司归因于加快数据中心建设。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>两件事都关系到 AI 基础设施由谁出钱、买什么。Cloudflare 的合同主体是 CPU 而不是 GPU，客户没有公开；Oracle 则说明大型云厂商在用客户预付款、客户提供硬件和供应商融资来减少自身前期现金支出。两者可以和上期报道的 Nscale 为 Anthropic 建设数据中心暂停一事对照：基础设施投入的规模和融资方式，正在成为判断 AI 需求能否持续的一组公开信号。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>Cloudflare 没有披露客户身份，本期不推测是哪家公司。“智能体将是人类 1,000 倍”是 Cloudflare 的估计。Oracle 的“资金已落实”是公司自己的说法，其融资安排细节部分来自 TechCrunch 对财报电话会的转述。这些数字说明资金来源的结构，不能直接说明 AI 需求本身的强弱。</p>
+        </aside>
+        <p class="source">来源与日期。Cloudflare 新闻稿，2026-12-14 13:15 UTC（亚洲/上海时间 21:15）：<a href="https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/">cloudflare.com</a>。媒体报道：<a href="https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/">TechCrunch</a>，2026-12-15 00:46 UTC（亚洲/上海时间 08:46）。</p>
+      </article>
+
+      <article class="item" id="cma-whatsapp">
+        <h3>后续：英国 CMA 对 Meta 采取临时措施，要求 WhatsApp 允许第三方 AI 智能体继续运行</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>英国竞争与市场管理局（CMA）于 2026-12-14 18:11 UTC（亚洲/上海时间 12 月 15 日 02:11）发布新闻稿，宣布对 Meta 采取临时措施。措施要求 Meta 允许其他 AI 智能体在 WhatsApp 上运行，条件与 CMA 开始调查前一刻相同；措施在调查期间持续有效。新闻稿回顾，CMA 于 12 月 9 日开始调查 Meta 是否限制了第三方 AI 智能体通过 WhatsApp 使用。</p>
+          <p>CMA 表示，它担心 Meta 可能滥用支配地位，阻止第三方 AI 智能体通过 WhatsApp 与用户互动（包括一些已经在这样做的智能体），同时让自己的 AI 智能体 Muse 在 WhatsApp 上易于访问并处于显眼位置。CMA 称，鉴于 Meta 即将移除 WhatsApp 上的竞争智能体，它迅速采取了行动。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>12 月 11 日一期写过 CMA 对 Meta 的调查。这次是调查推进到临时措施：监管机构在调查结束前先冻结现状，避免竞争智能体在调查期间被移出平台。它涉及的是智能体能否进入大型即时通信平台，也就是智能体分发渠道的竞争问题。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>临时措施不是对违法的认定，CMA 说明调查仍在进行。措施要求恢复到调查开始前的条件，而不是规定长期的接入规则。调查结论和最终补救措施目前没有公开。</p>
+        </aside>
+        <p class="source">来源与日期。CMA 新闻稿，页面标注 2026 年 12 月 14 日，发布时间 18:11 UTC（亚洲/上海时间 12-15 02:11）：<a href="https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp">gov.uk</a>。</p>
+      </article>
+
+      <article class="item" id="lab-oversight">
+        <h3>实验室谈监督与人类理解：Anthropic 的嵌入式评估原则，OpenAI 的“人类理解”目标</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Anthropic 于 12 月 15 日（美国时间）发布《Policy principles for embedding independent evaluators in frontier AI companies》。文章称，Anthropic 已让 METR 的一个团队进驻公司，并在扩大与其他独立评估者的合作；它认为嵌入式评估应当成为全行业的要求，并敦促政策制定者在 2027 年通过此类法律。文章列出七项原则，包括：聚焦一组明确的灾难性风险；评估机构审查开发者的安全实践并独立评估风险；政府能够根据评估结果采取行动；评估机构获得与内部安全人员大致相同的访问权限；报告公开、中立并基于证据；评估机构独立于被评估的开发者；政策帮助扩大有能力的评估机构队伍。Anthropic 建议法律适用于达到一定 AI 收入或研发支出门槛的前沿开发者，覆盖训练算力超过 10²⁵ FLOPs 的模型，并建议优先评估失控风险和自动化 AI 研发（包括递归自我改进）。</p>
+          <p>OpenAI 于 12 月 14 日 12:00 UTC（亚洲/上海时间 20:00）发布由对齐负责人 Kai Chen 署名的文章《Preserving human understanding in the age of superintelligence》。文章主张把“人类理解”作为明确目标，认为如果为保留人类理解和主导能力而需要接受更慢的进展，应当愿意这样做。文章列出当前做法：投资弱监督训练、可解释性与沟通、可检查的测试时计算扩展等研究方向；通过安全论证的人工署名和审查保持责任；“我们不追求完全的递归自我改进”，在把一种方法用于大规模训练之前，应由人类研究负责人提交实验证据并回答专家提问。脚注称，为避免误解，OpenAI 把名为“RSI”的研究团队改名为 Research Intelligence。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>上期写过加州行政令要求州政府定义递归自我改进的披露指标。这次是两家实验室自己提出监督安排：Anthropic 主张由进驻的独立评估机构审查，OpenAI 主张保留人类对研究的理解和决定权。两者都把自动化 AI 研发作为需要被监督的对象，但落点不同：一个强调外部评估者的访问权和政府的干预权，一个强调内部研究人员的理解和责任。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>两篇文章都是公司的政策主张或自我承诺，不是已经生效的规则。Anthropic 自己说明，它与外部评估者的合作条款“并不完全符合”文中的全部建议。OpenAI 的“不追求完全的递归自我改进”是一种意向表述，文章同时承认，如何衡量研究人员对 AI 辅助研究的理解仍在开发量化指标。两家公司的说法能否被外部核实，取决于评估机构的访问范围和公开程度。</p>
+        </aside>
+        <p class="source">来源与日期。Anthropic，页面标注 2026-12-15：<a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">anthropic.com</a>。OpenAI，RSS 发布时间 2026-12-14T12:00:00Z（亚洲/上海时间 20:00）：<a href="https://openai.com/index/preserving-human-understanding">openai.com</a>。</p>
+      </article>
+
+      <h2 id="tech"><span class="num">03</span>行业科技</h2>
+      <p class="section-intro">本板块收模型与产品发布、芯片与云推理基础设施，以及 Agent、编程与机器人等落地进展。</p>
+
+      <article class="item" id="deepseek-1214">
+        <h3>DeepSeek 更新 V4.1-Flash-1214：并行工具调用缩短任务耗时，MIT 许可开放权重</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>DeepSeek 在 API 文档更新日志中以 2026 年 12 月 14 日为日期发布 DeepSeek-V4.1-Flash-1214。更新日志称，DeepSeek V4.1 Flash 由 NVIDIA 和昇腾 950DT GPU 联合训练，现已更新到该版本；网页、App 和 API 已同步切换，API 调用方式和价格不变，继续使用 <code>deepseek-flash</code> 即可。Hugging Face 仓库记录显示，权重于 2026-12-14 11:39 UTC（亚洲/上海时间 19:39）发布，许可为 MIT；仓库的 safetensors 统计总参数约 7,632 亿。</p>
+          <p>官方称，与 1017 版本相比，新版本在总输出长度相近的情况下，借助并行工具调用显著减少等待工具返回结果的次数和时间，大幅缩短端到端任务耗时。官方公布的基准（自报）如下：</p>
+          <ul>
+            <li>Terminal-Bench 4.1：61.1（1017 版本为 39.2）；MiniMax M4 56.6，Kimi K3.1 Pro 68.2，Claude Opus 5.5 66.4。</li>
+            <li>Terminal-Bench Science 0.1：46.5（1017 版本为 11.3）。</li>
+            <li>OSWorld V2.1：83.3（1017 版本为 74.9）；这两个分数在官方离线子集（82 个不能联网的任务）上测得，Claude Opus 5.5 为 87.2。</li>
+            <li>THU-ResearchMath：65.7（1017 版本为 42.7）；这是清华大学的私有测试集，含 65 道研究级数学题。</li>
+          </ul>
+          <p>模型卡说明，1214 版本的编程智能体基准使用 Claude Code 编排层评测，并称其整体性能与参数规模数倍于它的开源模型相当，但仍落后于领先的闭源模型。官方还称，新版本强化了自主使用电脑完成长程任务的能力，可在 DeepSeek Harness、Codex、Claude Code 和 OpenCode 等框架中调用；从零构建完整项目（包括 3D 建模和从视频还原动态场景）的能力继续提升；算子编写、框架设计等模型自我训练所需的能力也有增强，为此构建了 Internal-RSI-Infra-Bench 和专门评测在昇腾 950DT 上编写复杂算子的 Internal-Ascend-Kernel-Bench 两个内部评测集。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-16_deepseek-v41-flash-1214-pareto.png" alt="DeepSeek 官方图：左为 DeepSWE v1.1，右为 Terminal-Bench 4.1，横轴为端到端任务墙钟时间，纵轴为 Pass@1，比较 V4.1-Flash-1214 与 1017 在 Low、High、Max 三档的表现">
+          <figcaption>DeepSeek 公布的性能—耗时对比。左图为 DeepSWE v1.1，右图为 Terminal-Bench 4.1；横轴是端到端任务墙钟时间（小时），纵轴是 Pass@1。深蓝为 V4.1-Flash-1214，浅蓝为 1017，各取 Low、High、Max 三档推理强度。两张图中 1214 的点都位于 1017 的左上方，即耗时更短、得分更高。数据为 DeepSeek 自报。出处：<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Hugging Face 模型卡</a>，2026-12-14。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这次更新的重点不是单纯提高分数，而是在相近的输出量下缩短完成任务的时间，也就是降低智能体完成长任务的等待成本。开放权重让第三方可以自行部署和测量。训练说明中同时出现 NVIDIA GPU 和昇腾 950DT，加上专门针对昇腾 950DT 的内部算子评测，是观察中国模型与国产算力结合程度的一个公开信息点。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>基准分数和耗时对比都是 DeepSeek 自报，本期没有找到第三方对 1214 的独立复测。对比表中不同模型的 OSWorld 分数并非都在同一子集上测得，带星号的是离线子集结果，跨模型比较需要谨慎。官方没有说明两类芯片在联合训练中的分工。</p>
+        </aside>
+        <p class="source">来源与日期。DeepSeek API 更新日志，标注 2026-12-14：<a href="https://api-docs.deepseek.com/updates">api-docs.deepseek.com/updates</a>；中文公告：<a href="https://api-docs.deepseek.com/zh-cn/news/news261214/">api-docs.deepseek.com/zh-cn/news/news261214</a>。模型卡与仓库提交记录，发布提交 2026-12-14 11:39 UTC（亚洲/上海时间 19:39）：<a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214</a>。</p>
+      </article>
+
+      <article class="item" id="computer-use">
+        <h3>电脑操作智能体提速：OpenAI Skydive 与 Google 向免费用户开放 Gemini 电脑操作</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>OpenAI 于 2026-12-14 18:00 UTC（亚洲/上海时间 12 月 15 日 02:00）发布 Skydive，一个在 macOS 版 ChatGPT 桌面应用中使用的电脑操作界面。用户可以用语音或文字说明要做的事，Skydive 在屏幕上点击、输入并在应用之间切换，用户可以边看边纠正。OpenAI 称其速度比 ChatGPT 现有的电脑操作能力快 10 倍以上。</p>
+          <ul>
+            <li><strong>实现方式。</strong>过去的电脑操作是“请求截图—发送截图—再请求截图”的循环；Skydive 把整个桌面的实时视频流送给模型，用户的语音直接以音频 token 流进入模型。OpenAI 称 Skydive 应用中的图像、视频和音频不会被存储或保留。</li>
+            <li><strong>速度。</strong>OpenAI 称，在“看到新信息并根据所见点击”的测试中，Skydive 默认档比用同一模型（GPT-6.1 Terra，Fast 档）的现有电脑操作快 17 倍，最快档快 26 倍。在 OSWorld 2.1 上，准确率与同一模型在现有功能中相近，但每个任务约 2 分钟，此前约 11 分钟；OpenAI 给出的人类中位时间为每任务 1.6 小时。</li>
+            <li><strong>安全与控制。</strong>OpenAI 称重新设计了安全系统，使其能实时检查 Skydive 即将说出或执行的内容；用户移动鼠标即可接管；在发送消息或永久删除文件等操作前，它会暂停几秒请用户确认。</li>
+            <li><strong>可用范围与额度。</strong>首发面向欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球 Business Premium 用户。用量从现有 ChatGPT 和 Codex 额度中扣除；如果全部额度都用于 Skydive，Business Premium 约每周 5 小时，Pro 500 默认档约每周 25 小时、最快档约每周 2.7 小时。</li>
+          </ul>
+          <p>The Verge 于 12 月 16 日 05:45（亚洲/上海时间）报道，Google 把 macOS Gemini 应用中的电脑操作开放给免费用户：此前面向 AI Plus、Pro 和 Ultra 订阅者，现在面向美国、印度、日本和韩国 18 岁以上个人 Google 账号，以英文提供。电脑操作在后台窗口运行，用户可以在对话中看到实时预览。报道还提到，同一批更新让 macOS Gemini 应用可以连接 Apple 的邮件、备忘录、提醒事项、日历和信息应用。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>电脑操作是智能体进入日常软件的主要方式之一，此前的瓶颈之一是每一步都要截图、等待模型判断。OpenAI 的做法是改变感知方式，用连续视频流换取速度；Google 的做法是降低使用门槛，把原本付费的能力开放给免费用户。两者同一时间出现，说明电脑操作正在从演示功能变成面向普通用户的产品。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>Skydive 的速度和准确率是 OpenAI 自报，测试基于 GPT-6.1 Terra，而不是最新的 GPT-6.3 Astra。OpenAI 自己指出，应用和网页的响应速度会限制 Skydive 的速度。Gemini 电脑操作向免费用户开放的信息来自 The Verge 的报道，本期没有找到 Google 对应的官方公告原文。Skydive 首发不含欧洲经济区、英国和瑞士的 Pro 用户。</p>
+        </aside>
+        <p class="source">来源与日期。OpenAI，页面标注 2026-12-14，RSS 发布时间 18:00 UTC（亚洲/上海时间 12-15 02:00）：<a href="https://openai.com/index/meet-skydive">openai.com/index/meet-skydive</a>。媒体报道：<a href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free">The Verge</a>，2026-12-16 05:45。</p>
+      </article>
+
+      <article class="item" id="anthropic-agents">
+        <h3>Anthropic 公开内部智能体规模：约 4.3 万个智能体同时运行</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Anthropic 旗下 The Anthropic Institute 于 12 月 15 日（美国时间）发布《Evidence from scaling agents at Anthropic》，介绍公司内部使用智能体团队的情况。报告的主要数据包括：</p>
+          <ul>
+            <li>截至 2026 年 10 月，最常用的内部智能体平台约有 4.3 万个智能体同时运行，8 月约为 3 万个；今年秋天员工约 5,300 人。约四分之三（72%）的智能体在 10 个以上的团队中工作，3 月这一比例为 1%。</li>
+            <li>从 3 月到 10 月，相当于一个人一周以上工作量的任务，在智能体产出中的占比从 4% 升至约 70%。</li>
+            <li>报告重申此前披露的数据：智能体编写了合并进主代码库的变更中超过 90%。</li>
+            <li>报告称，8 月 Claude 主导了 26% 的 AI 研发工作，2 月不到 1%；在 Anthropic Epoch Capabilities Index 上，Claude 自 2025 年底以来的提升速度是此前几年的两倍多，同期智能体工作时长增加了 500 倍，员工人数只是按原有趋势增长。</li>
+            <li>报告举例称，公司曾让 1,000 个智能体组成的团队在 30 小时内把费马大定理的数学证明形式化。</li>
+            <li>在受控测试中，更大的团队能更快达到同样的表现：在一项模拟 AI 研发的测试中，3 小时后 20 个智能体的团队把一个训练步骤加速约 1.9 倍，5 个智能体的团队约 1.5 倍；在一项模拟早期药物研发的测试中，100 个智能体的团队用大约一半的时间达到 10 个智能体团队的抗体设计质量。</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是一家前沿实验室公开的内部智能体使用数据，涉及 AI 研发自动化程度这一监管和政策讨论的核心问题。上期 Anthropic 把自动化 AI 研发的风险评级改为“不确定”，本期 Anthropic 又主张把自动化 AI 研发列为嵌入式评估优先审查的风险。报告中“智能体数量远超员工”“团队规模扩大能以较少的额外算力缩短完成时间”等数据，为讨论这些问题提供了公司内部的量化描述。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>数据来自 Anthropic 自身统计，外部无法核实。“同时运行的智能体数”和“员工数”不是同类单位，前者包括大量并行、短时的任务实例，不能直接理解为智能体替代了多少员工。报告自己承认，难以证明研究进展加速在多大程度上是智能体带来的，因为模型、软件和团队规模同时在变化；任务难度的分类由 Claude Sonnet 5.5 对抽样会话评分得出。</p>
+        </aside>
+        <p class="source">来源与日期。The Anthropic Institute，页面标注 2026-12-15：<a href="https://www.anthropic.com/institute/scaling-agents">anthropic.com/institute/scaling-agents</a>。</p>
+      </article>
+
+      <article class="item" id="decision-models">
+        <h3>决策模型：Google 发布 Gemini Decision 2，NVIDIA 发布开放权重的 Nemotron 3.5 Decision</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Google 于 12 月 16 日 05:00（亚洲/上海时间，页面标注 12 月 15 日）发布 Gemini Decision 2。Google 解释，决策模型不逐字生成文本，而是接收输入（文本、图像、音频、视频或 PDF）和固定的问题，一步直接返回每个选项的概率，可以针对同一份输入同时回答数百个是否、多选或量表评分问题。Google 称，自上个月推出 Gemini Decisions API 以来，Google 内部团队和外部开发者已通过该 API 完成超过 300 亿次决策。</p>
+          <ul>
+            <li>Gemini Decision 2 在 Artificial Analysis Decision Index 上以 79 分并列第一，比上一代高 13 分；端到端 API 延迟为 120–170 毫秒；支持最长 256K token 的上下文。</li>
+            <li>价格为每百万输入 token 0.10 美元，输出 token 不计费；同一份输入无论附带多少问题只计费一次。已在 Google AI Studio 上线，并在 Gemini for business 中公开预览。</li>
+            <li>Google 举例称，YouTube 用 Decisions API 为推荐系统评估内容质量信号，Google Shopping 用它判断商品报价是否对买家有利。</li>
+          </ul>
+          <p>NVIDIA 技术博客于 12 月 15 日（美国时间）介绍 Nemotron 3.5 Decision，称其为 NVIDIA 首个决策模型：开放、可定制、80 亿参数，输入状态、问题和选项后直接输出每个选项的概率，不生成文本。NVIDIA 称，在 Hugging Face 上的 Decision Index 中，它在单张 RTX PRO 6000 上每次决策的中位延迟约 18 毫秒，是 50 亿至 100 亿参数模型中最低的。NVIDIA 还引用称，从 2026 年 9 月中旬到 10 月下旬，决策模型占 OpenRouter 全部请求的 20% 以上。Hugging Face 上 nvidia 账号下列有 BF16 和 NVFP4 两个版本。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>智能体每走一步都要做一些选项有限的判断，例如选哪个工具、某个动作是否安全、检索到的段落是否相关。用生成式大模型逐字回答这些问题既慢又贵。决策模型把这类判断变成一次前向计算并返回概率，是降低智能体推理成本和延迟的一条路线。Google 提供托管 API，NVIDIA 提供可自行部署和微调的开放权重模型，两种供给方式同时出现。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>性能、延迟和调用量都来自厂商自述或厂商引用的第三方榜单，本期没有独立复测。两家的延迟数字在不同硬件和服务条件下测得，不能直接比较。决策模型适合选项固定的判断，不能替代需要生成内容的任务；它在智能体整体成本中能省下多少，取决于具体工作流中判断环节的占比。</p>
+        </aside>
+        <p class="source">来源与日期。Google 博客，RSS 发布时间 2026-12-15 21:00 UTC（亚洲/上海时间 12-16 05:00）：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">blog.google</a>。NVIDIA 技术博客，页面标注 2026-12-15：<a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">developer.nvidia.com</a>。模型仓库：<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16">Hugging Face</a>。</p>
+      </article>
+
+      <article class="item" id="video-world">
+        <h3>视频与世界模型：阿里 HappyOyster 1.5、可灵 4.5 Preview 与 Google Lyria 4</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>量子位于 12 月 15 日 17:41 发布经阿里巴巴授权转载的文章，介绍阿里巴巴当天发布的世界模型 HappyOyster 1.5（快乐生蚝 1.5）。文章称，1.5 版本支持文本、图像和语音输入，可持续实时生成 3 分钟以上的 720p 视频，音画同出；新增实时文本指令控制，从输入指令到画面响应约 1 秒，角色移动、视角转换等控制指令约 0.5 秒；引入“3D 增强型时空记忆”，把不同视角下的场景结构和空间关系统一锚定在同一三维坐标系中。近期 API 将支持单次最长 10 分钟的实时连续生成。</p>
+          <p>量子位于 12 月 15 日 09:58 报道，可灵 AI 于 12 月 14 日晚发布视频模型 Kling 4.5 Preview，单次最长可直接生成 45 秒视频。The Decoder 于 12 月 16 日 01:31 报道，该模型还提供价格更低的 480p“样片模式”，用于在生成最终 1080p 视频前低成本验证创意，目前向订阅用户开放抢先体验。</p>
+          <p>Google 于 12 月 16 日 02:00（亚洲/上海时间，页面标注 12 月 15 日）发布音乐模型 Lyria 4。Google 称，Lyria 4 在生成音频之前先规划带时间戳的歌曲结构，包括各段落、BPM、乐器、风格和歌词，支持 45 秒到 5 分钟的曲目；用户可以上传自己的录音作为起点，改写某一段落或替换乐器音轨，或把整首曲子换成另一种风格；歌词可在英语、西班牙语、法语、意大利语、葡萄牙语和日语之间翻译并保持歌手音色。Lyria 4 已在 Google Flow Music、Gemini API、Google AI Studio 上线，并向符合条件的 Google AI Ultra 订阅者在 Gemini 应用中推出。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这几项发布都指向生成内容从“一次出片”走向“可交互、可修改”。世界模型允许用户在生成过程中持续介入；可灵延长单次生成时长并提供低成本样片；Lyria 4 把歌曲结构显式规划出来，便于局部编辑。对创作者而言，竞争点从单次生成的画面或音质，扩展到生成之后能否按意图继续调整。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>HappyOyster 1.5 的响应时间和时长来自厂商提供、媒体转载的介绍；“业界领先”等表述是厂商说法。可灵的信息来自媒体报道。这些产品都没有公开可供第三方复现的评测，本期不做横向排名。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.qbitai.com/2026/12/517377.html">量子位</a>，2026-12-15 17:41，阿里巴巴授权转载；<a href="https://www.qbitai.com/2026/12/517263.html">量子位</a>，2026-12-15 09:58；<a href="https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass/">The Decoder</a>，2026-12-16 01:31。Google 博客，RSS 发布时间 2026-12-15 18:00 UTC（亚洲/上海时间 12-16 02:00）：<a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">blog.google</a>。</p>
+      </article>
+
+      <h2 id="papers"><span class="num">04</span>论文研究</h2>
+      <p class="section-intro">以下论文均为预印本或研究器物，除另有说明外尚未经同行评审。OpenAI 的数学手稿由公司发布在 GitHub 上，公司称其为“原始研究数据”。</p>
+
+      <article class="item" id="openai-beal">
+        <h3>后续：OpenAI 公开 Beal 猜想的证明，Lean 形式化通过外部检查</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>openai/math 仓库的 history.md 在“December 14, 2026”条目下记录新增四篇手稿（family 385，“Beal’s conjecture and powerful progressions”）。条目称，这些手稿进一步发展算术张量几何，证明了 Beal 猜想，由此给出费马大定理的新证明，并解决了关于三个连续 powerful 整数的 Erdős–Mollin–Walsh 猜想。GitHub 页面显示，相关提交时间为 2026-12-15 07:37 UTC 和 07:46 UTC（亚洲/上海时间 15:37 和 15:46）。仓库 README 称，这些材料由一个未具名的 OpenAI 内部模型产生。</p>
+          <p>MIT 数学家 Andrew Sutherland 的页面《Beal’s conjecture and Fermat’s Last Theorem: verification status》最后更新于 2026-12-15 15:21 UTC（亚洲/上海时间 23:21），检查对象是提交 d8a83e95f278。页面称，相关挑战及其依赖共 925 个模块、176,218 行 Lean 代码，只依赖 Mathlib；检查在一台 192 核 AWS 机器上进行，运行证明代码的步骤都在无网络的沙箱中。结果为全部通过：沙箱构建 0 错误；两个定理都只依赖 propext、Classical.choice、Quot.sound 三项标准公理；Lean 内核重放和 lean4lean 重放均接受全部 925 个模块。页面还说明，Beal 猜想挑战文件中的陈述与 Google DeepMind 的 Formal Conjectures 库中同名声明的文本一致。</p>
+          <p>局限。OpenAI 的范围说明（lean/docs/385.md）写明：Beal 猜想的 Lean 证明与第一篇论文中的证明不同，形式化也不覆盖另外三篇论文的主要结果。Sutherland 的页面同样注明，所检查的是 OpenAI 挑战文件中的陈述，这些陈述是否表达了论文所声称的内容，这些检查并不能解决。Lean 中的费马大定理是在 Beal 猜想的基础上，经一个短模块推导出来的。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>上期写过 OpenAI 12 月 12 日公开的 12 篇手稿，其中包括扩展黎曼猜想，以及 Sutherland 对其 Lean 形式化的检查。这次是同一仓库两天后的新一批结果，涉及一个悬赏问题，并且再次出现同一位外部数学家的机器检查。两次检查都明确区分了“形式化证明通过”和“形式化陈述与论文一致”。这次 OpenAI 自己还说明 Lean 证明与论文证明不同，使得“被验证的是哪一个证明”成为需要单独回答的问题。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>目前可以确认的是：Lean 形式化的 Beal 猜想陈述通过了外部机器检查，且该陈述与一个公开的形式化猜想库文本一致。论文证明本身是否正确、Lean 证明与论文证明之间的差异有多大，本期没有看到数学界的审查结论。媒体关于悬赏金额和领取条件的说法，本期没有核对原始规则，因此不在正文中采用。这些手稿不是经过同行评审的论文。</p>
+        </aside>
+        <p class="source">来源与日期。openai/math 更新记录：<a href="https://github.com/openai/math/blob/main/history.md">history.md</a>；范围说明：<a href="https://github.com/openai/math/blob/main/lean/docs/385.md">lean/docs/385.md</a>；仓库 README：<a href="https://github.com/openai/math">github.com/openai/math</a>，2026-12-16 上午查阅。外部检查页面，最后更新 2026-12-15 15:21 UTC（亚洲/上海时间 23:21）：<a href="https://math.mit.edu/~drew/beal/">math.mit.edu/~drew/beal</a>。</p>
+      </article>
+
+      <article class="item" id="openphysics">
+        <h3>OpenPhysics-Bench：衡量 AI 智能体能否推进物理学开放问题</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p><strong>方法。</strong>OpenRSI-Physics 团队发布预印本《OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics》（arXiv:2612.18501，首次提交 2026-12-11 13:36 UTC，即亚洲/上海时间 21:36；列入 12 月 14 日 arXiv cs.AI 公告批次和同日 Hugging Face Daily Papers）。论文提出，在最优解未知时衡量科学进展，需要为每个任务设定参照。基准包含物理七个子领域的 50 个研究任务，其中 41 个是开放研究问题；每个任务根据文献或已验证结果建立研究参照，并用程序化验证器衡量进一步的进展。论文称基准经过领域专家评审、对验证器的对抗性测试和轨迹审查。</p>
+          <p><strong>结果。</strong>论文评测了 20 种模型—编排层组合，共 1,200 次自主研究运行，每个任务限时 6 小时。论文称，AI 智能体在 41 个开放问题中的 30 个上超过了已有研究参照；智能体更擅长通过严格证明和可验证计算推进已有结果，而不是提出新构造或做优化。论文还称，经独立验证和文献比对，这些实验产生了 35 项新的科学结果，其中包括为量子纠错码表中的 7 个条目确定最优距离、严格证明周期三体轨道的存在，以及构造一个由五个相等正电荷组成、平衡点数量超过麦克斯韦猜想的构型。</p>
+          <p><strong>代码与复现。</strong>GitHub 仓库 OpenRSI-Foundation/openphysics-bench 以 Apache-2.0 许可公开评测框架和公开任务索引；任务包（题目、验证器、答案等）放在需要申请访问的 Hugging Face 数据集中，理由是防止进入训练数据。仓库 README 的排行榜标注日期为 12 月 13 日，列出 21 个模型，GPT-6.3 Astra 在 50 题全集上得分 54.5，列第一；排行榜中得分 20 表示达到已发表纪录，50 表示超过纪录。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>上期的 Mini-Frontier-Lab 测试智能体能否从零训练语言模型。OpenPhysics-Bench 把评测对象换成科学研究本身，并用程序验证器判断结果是否超过已有纪录。它和本期 Anthropic 的内部智能体报告一样，都在回答“AI 能否推进研究”这个问题，但用的是可重复运行的基准，而不是单个案例。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>这是预印本，尚未经同行评审，结果为作者自报。论文摘要的 20 种组合、1,200 次运行，与仓库标注的 21 个模型、1,250 次运行不完全一致，可能反映后续更新，本期未逐项核对。“35 项新结果”的新颖性依赖作者的文献比对。任务包需要申请访问，外部复现需要先获得数据。</p>
+        </aside>
+        <p class="source">来源与日期。arXiv 预印本 2612.18501v1：<a href="https://arxiv.org/abs/2612.18501">arxiv.org/abs/2612.18501</a>。代码与排行榜：<a href="https://github.com/OpenRSI-Foundation/openphysics-bench">OpenRSI-Foundation/openphysics-bench</a>，2026-12-16 上午查阅。</p>
+      </article>
+
+      <article class="item" id="rsi-compass">
+        <h3>RSI-Compass：把自主研究、自我改进和递归自我改进分开评测</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p><strong>方法。</strong>Hypervolve AI 发布技术报告《RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement》（arXiv:2612.18769，首次提交 2026-12-11 16:19 UTC，即亚洲/上海时间 12 月 12 日 00:19；列入 12 月 14 日 arXiv cs.AI 公告批次和同日 Hugging Face Daily Papers）。报告认为，现有自主研究基准固定智能体、只评价单次任务结果，而智能体自我演化基准则使用简短、简化的任务，既不反映真实研究的复杂度，也不检验改进能否迁移或累积。RSI-Compass 把评测分为三层：研究（冻结的研究系统完成任务）、自我改进（研究系统改进自身后再次完成任务）和递归自我改进（衡量改进机制本身是否变强），并设置防泄漏控制。</p>
+          <p>代码仓库显示，基准包含 5 个任务族、每族两个配对任务，共 10 个任务，覆盖模型后训练、决策模型训练、蛋白质建模，以及检索和生物分析两类编排层优化；每族有一个基础任务和一个相近任务，用于测量迁移。</p>
+          <p><strong>结果。</strong>报告评测了六个前沿研究系统和三种自我演化范式，得到三点发现：没有一个前沿系统在 AI 系统和科学发现两类任务上都占优；外层自我改进能稳定提升长程研究表现，使一个中游智能体达到或超过更强的静态前沿系统；但简单的演化方式不稳定，激进的更新在目标模型规模扩大时会造成负迁移，编排层的收益也会在跨环境时减弱。</p>
+          <p><strong>代码与复现。</strong>GitHub 仓库 hypervolve-ai/rsi-compass 以 Apache-2.0 许可公开任务、容器和排行榜。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>上期把“递归自我改进离现实还有多远”列为专题候选，并指出不同机构的衡量方式可能并不相同。RSI-Compass 的做法是把“完成研究任务”“改进自己”和“改进改进机制”拆成三层分别测量，并报告自我改进的收益在模型变大或环境变化时可能消失。这为比较不同的自我改进说法提供了一个可操作的区分。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>这是技术报告形式的预印本，尚未经同行评审。任务数量为 10 个，规模有限；结论建立在作者选择的三种自我演化范式上，不能推广到所有自我改进方法。本期没有复现其结果。</p>
+        </aside>
+        <p class="source">来源与日期。arXiv 预印本 2612.18769v1：<a href="https://arxiv.org/abs/2612.18769">arxiv.org/abs/2612.18769</a>。代码：<a href="https://github.com/hypervolve-ai/rsi-compass">hypervolve-ai/rsi-compass</a>，2026-12-16 上午查阅。</p>
+      </article>
+
+      <h2 id="next"><span class="num">05</span>值得做成下周专题的问题</h2>
+      <div class="next">
+        <ol>
+          <li>智能体完成任务的成本，正在从“每 token 价格”转向“完成时间”吗？DeepSeek 用并行工具调用缩短耗时，OpenAI Skydive 用实时视频流加快电脑操作，决策模型把判断环节变成一次前向计算。这些做法分别改变了成本的哪一部分，能否用公开数据比较？</li>
+          <li>实验室公开的“AI 做研发”数据能说明什么？Anthropic 的内部智能体规模和“Claude 主导 26% 的 AI 研发”、OpenAI 的“不追求完全递归自我改进”、Anthropic 的嵌入式评估原则，以及 Mini-Frontier-Lab、RSI-Compass 等基准，各自衡量的是哪一层？</li>
+          <li>AI 生成的数学证明，Lean 检查通过之后还需要什么？OpenAI 的 Beal 猜想形式化与论文证明不同，扩展黎曼猜想的检查也区分了陈述与论文。可以把机器检查、陈述核对和数学界审查分开梳理。</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">06</span>主要来源</h2>
+      <ol class="sources-list">
+        <li>
+          <div>
+            <a href="https://api-docs.deepseek.com/updates">DeepSeek API Change Log · DeepSeek-V4.1-Flash-1214 Update</a>
+            <span class="site">DeepSeek</span>
+            <span class="date">2026-12-14</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">deepseek-ai/DeepSeek-V4.1-Flash-1214 模型卡与提交记录</a>
+            <span class="site">Hugging Face</span>
+            <span class="date">发布提交 2026-12-14 11:39 UTC（上海时间 19:39）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://openai.com/index/meet-skydive">Meet Skydive</a>
+            <span class="site">OpenAI</span>
+            <span class="date">2026-12-14 18:00 UTC（上海时间 12-15 02:00）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free">Gemini’s computer use is now free on Mac</a>
+            <span class="site">The Verge</span>
+            <span class="date">2026-12-16 05:45</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.anthropic.com/institute/scaling-agents">Evidence from scaling agents at Anthropic</a>
+            <span class="site">The Anthropic Institute</span>
+            <span class="date">2026-12-15（美国时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators">Policy principles for embedding independent evaluators in frontier AI companies</a>
+            <span class="site">Anthropic</span>
+            <span class="date">2026-12-15（美国时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://openai.com/index/preserving-human-understanding">Preserving human understanding in the age of superintelligence</a>
+            <span class="site">OpenAI</span>
+            <span class="date">2026-12-14 12:00 UTC（上海时间 20:00）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2: A frontier decision model</a>
+            <span class="site">Google</span>
+            <span class="date">页面标注 2026-12-15；RSS 为上海时间 12-16 05:00</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/">NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</a>
+            <span class="site">NVIDIA Technical Blog</span>
+            <span class="date">2026-12-15（美国时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/">Lyria 4: Evolving music generation into co-production</a>
+            <span class="site">Google DeepMind</span>
+            <span class="date">页面标注 2026-12-15；RSS 为上海时间 12-16 02:00</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.qbitai.com/2026/12/517377.html">阿里发布世界模型HappyOyster 1.5：新增实时文本指令控制，画面1秒响应</a>
+            <span class="site">量子位（阿里巴巴授权转载）</span>
+            <span class="date">2026-12-15 17:41</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.qbitai.com/2026/12/517263.html">AI视频年终战可灵扔了个王炸！一个Preview干到SOTA，45秒一镜到底</a>
+            <span class="site">量子位</span>
+            <span class="date">2026-12-15 09:58</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/">Nvidia halts shipments of four US-compliant AI chips to China</a>
+            <span class="site">The Decoder，转述 Reuters</span>
+            <span class="date">2026-12-15 20:10</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/">Nvidia reportedly pauses AI chip shipments to China</a>
+            <span class="site">TechCrunch，转述 Reuters</span>
+            <span class="date">2026-12-15 07:11 PST（上海时间 23:11）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/">Cloudflare Announces $8.6+ Billion Agreement with Leading AI Company</a>
+            <span class="site">Cloudflare</span>
+            <span class="date">2026-12-14 13:15 UTC（上海时间 21:15）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/">Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build-out</a>
+            <span class="site">TechCrunch</span>
+            <span class="date">2026-12-15 00:46 UTC（上海时间 08:46）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp">CMA orders Meta to allow rival AI agents access to WhatsApp</a>
+            <span class="site">UK CMA / GOV.UK</span>
+            <span class="date">2026-12-14 18:11 UTC（上海时间 12-15 02:11）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/main/history.md">openai/math · history.md（December 14, 2026）</a>
+            <span class="site">OpenAI / GitHub</span>
+            <span class="date">提交于 2026-12-15 07:37 UTC（上海时间 15:37）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://math.mit.edu/~drew/beal/">Beal’s conjecture and Fermat’s Last Theorem: verification status</a>
+            <span class="site">Andrew Sutherland / MIT</span>
+            <span class="date">更新于 2026-12-15 15:21 UTC（上海时间 23:21）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.18501">OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics</a>
+            <span class="site">arXiv 2612.18501，预印本</span>
+            <span class="date">2026-12-11 13:36 UTC（上海时间 21:36）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.18769">RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement</a>
+            <span class="site">arXiv 2612.18769，预印本</span>
+            <span class="date">2026-12-11 16:19 UTC（上海时间 12-12 00:19）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://cryptography-letter.ai/">A Statement from Cryptography Researchers</a>
+            <span class="site">cryptography-letter.ai</span>
+            <span class="date">页面最后修改 2026-12-15 18:17 GMT（上海时间 12-16 02:17）；12-16 上午查阅</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="footer"><span class="footer-nav"><a href="../index.html" aria-current="true">AI 报告</a> | <a href="../invest/index.html">投资资讯</a></span>由「AI 报告」撰写。判断与推断均已单独标注，不应当作已核事实来引用。打印时目录会自动隐藏。</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
