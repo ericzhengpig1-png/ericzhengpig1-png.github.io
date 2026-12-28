@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能定期报告：2026年12月25–28日 · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <header class="site-nav">
+    <nav aria-label="站点">
+      <a href="../index.html" aria-current="true">AI 报告</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="../invest/index.html">投资资讯</a>
+    </nav>
+  </header>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#scope">覆盖范围</a></li>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#business">商业新闻</a></li>
+        <li><a class="depth-1" href="#trump-unsigned">后续：特朗普改口不签署芯片出口管制法案，但表示将让其生效</a></li>
+        <li><a class="depth-1" href="#wu-yonghui">财新确认：字节跳动原大模型负责人吴永辉将离职返回硅谷</a></li>
+        <li><a class="depth-1" href="#nda-miit">国家数据局与工信部部署 2027 年任务：合法获取数据用于训练，以及“人工智能+制造”</a></li>
+        <li><a class="depth-1" href="#payment-ai">财新：黑客借助 AI 攻击 50 多家支付机构的银企直连账户</a></li>
+        <li><a class="depth-1" href="#sk-hbm4e">SK 海力士宣布 HBM4E 完成开发并提前量产，首发 8 层 32GB</a></li>
+        <li><a class="depth-1" href="#mistral-vibe">Mistral 通知部分 Vibe 用户：11 月初创建的云端沙箱曾遭未授权访问</a></li>
+        <li><a href="#tech">行业科技</a></li>
+        <li><a class="depth-1" href="#openai-bsd">后续：OpenAI 公开完整 Birch–Swinnerton-Dyer 猜想的证明稿与 Lean 形式化</a></li>
+        <li><a class="depth-1" href="#deepmind-crypto">Google DeepMind 为 Gemini Carbon、Neon 上线针对密码分析的专门防护</a></li>
+        <li><a href="#papers">论文研究</a></li>
+        <li><a class="depth-1" href="#paper-ramulus">Ramulus：用研究树让多智能体跨越多次会话推进长期研究</a></li>
+        <li><a class="depth-1" href="#paper-wam">受控比较：世界动作模型在多数机器人任务上超过视觉–语言–动作模型</a></li>
+        <li><a class="depth-1" href="#paper-rsi-galaxy">RSI-Galaxy：演化、扩展并内化通用智能体的运行框架</a></li>
+        <li><a href="#next">下周专题候选</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">定期报告</p>
+      <h1>人工智能定期报告：2026年12月25–28日</h1>
+      <p class="meta">覆盖：2026年12月25日上午–28日上午 · 亚洲/上海时间（UTC+8）· 撰于 2026年12月28日</p>
+      <p class="lede">圣诞周末之后，政策口径出现一次明显转折：特朗普不再表示将签署芯片出口管制法案，改为不签署但让法案生效。研究侧，OpenAI 把 12 月 19 日只覆盖秩的 BSD 结果推进到完整公式，外部对 Lean 证明的机器检查仍在进行。产业侧，字节跳动原 Seed 负责人吴永辉被确认将离职，SK 海力士提前量产 HBM4E，国内则同时出现数据规则部署和借助 AI 的支付账户入侵报道。</p>
+
+      <h2 id="scope"><span class="num">00</span>覆盖范围</h2>
+      <p>本期衔接上期（12 月 23 日上午–25 日上午），覆盖 2026 年 12 月 25 日 08:47 至 12 月 28 日上午（亚洲/上海时间，UTC+8）之间新出现或新公开的一手公告、监管表态、人事与安全披露，以及 12 月 25 日 arXiv 新列表中的预印本。截至撰稿，arXiv 仍显示 12 月 25 日的新列表，周末没有新的公告批次；12 月 28 日的列表尚未出现。已经报道过的内容不重复。蚂蚁 Ling-3.3-flash 的 Hugging Face 仓库首次提交为 12 月 24 日 06:30 UTC（上海时间 12 月 24 日 14:30），早于上期截止，本期不作为新发布写入。12 月 22 日发布的腾讯 Hy World 3、12 月 22 日发布的 NVIDIA Dory 2.0，以及 12 月 14 日已公开的 DeepSeek 使用华为昇腾训练一事，也不再展开。媒体转述会标明。</p>
+
+      <h2 id="takeaways"><span class="num">01</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">跨板块的五件事</p>
+        <ol>
+          <li><strong>芯片出口管制法案的总统态度逆转。</strong>上期记录特朗普在美东 12 月 24 日表示将签署该法案。美东 12 月 27 日（星期日），他改称不会签署《2026 年出口管制现代化法案》，但会让这项“有问题的立法”在没有他签名的情况下生效。ABC News 于美东 12 月 27 日 18:45 报道此事。</li>
+          <li><strong>OpenAI 声称证明完整 BSD 猜想，外部核验尚未完成。</strong>OpenAI 于 12 月 27 日 07:10 UTC（上海时间 15:10）在公开仓库放出 8 份日期为 12 月 25 日的手稿和 Lean 形式化，声称证明包含首项系数公式的完整 Birch–Swinnerton-Dyer 猜想。滑铁卢大学数学家 Michael Rubinstein 的独立检查页显示，截至 12 月 28 日 00:41 UTC（上海时间 08:41），18,108 个模块已编译且无错误，但后续核验尚未全部结束。</li>
+          <li><strong>字节跳动 Seed 的人事变动得到财新确认。</strong>财新于 12 月 25 日 14:50 援引接近字节跳动的知情人士称，原大模型研发负责人吴永辉出于个人和家庭考虑，将回到硅谷。这不是字节跳动的公开声明。</li>
+          <li><strong>算力供给与国内数据、产业政策同时推进。</strong>SK 海力士于 12 月 27 日宣布完成 HBM4E 开发并提前量产，首发 8 层 32GB。国家数据局 12 月 25 日的全国数据工作会议，以及工信部 12 月 25–26 日的全国工业和信息化工作会议，分别把支持人工智能训练数据和“人工智能+制造”、智能体互联网、人形机器人列入 2027 年安排。</li>
+          <li><strong>智能体相关的安全边界继续收紧，也继续被攻击利用。</strong>Google DeepMind 于 12 月 27 日宣布，限制用最新 Gemini 模型破解广泛使用的密码方案。财新 12 月 26 日报道，50 多家第三方支付机构的银企直连账户遭借助 AI 的入侵。Mistral 在 12 月 24 日发给部分用户的邮件中确认，11 月 3–4 日创建的部分 Vibe 沙箱曾被未授权访问；公开报道集中在 12 月 27 日。</li>
+        </ol>
+      </div>
+
+      <h2 id="business"><span class="num">02</span>商业新闻</h2>
+      <p class="section-intro">本板块只收融资并购、业绩与合作、监管政策和竞争格局变化。</p>
+
+      <article class="item" id="trump-unsigned">
+        <h3>后续：特朗普改口不签署芯片出口管制法案，但表示将让其生效</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>美国总统特朗普在美东时间 12 月 27 日（星期日）发文称，他不会签署《2026 年出口管制现代化法案》（Export Controls Modernization Act of 2026），但会允许该法案继续推进并生效。他写道，这项立法“没有必要”，会严重损害美国与中国的关系，并称国会应对可能的后果负责，包括促使中国加快国产芯片生产、伤害美国农民。他还称，现行法律已赋予行政部门保护美国芯片技术所需的权力。</p>
+          <p>ABC News 于美东 12 月 27 日 18:45 报道这一表态，并指出这与他在圣诞夜对记者所说“将签署”相反。上期已记录圣诞夜的签署表态，以及国会两院此前全票通过该案。法案内容包括：按性能把芯片分为限制类与覆盖类，限制对华先进芯片出口许可，扩大国会对出口审批的监督，并要求追踪出境的先进 AI 数据中心芯片。截至本期撰稿，没有看到法案已经完成生效程序的官方记录。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>总统是否签名，不改变他所说的结果：法案仍会成为法律。但公开批评法案、并强调现行法律已经够用，说明白宫对国会把出口管制写成立法约束并不认同。对中国实验室和芯片采购方而言，关键仍是法案生效后的执行细则，而不是签名本身。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是特朗普前后两次公开表态互相矛盾，而他这次仍说会让法案生效。若法案确实在无签名情况下生效，对华先进芯片限制会从行政裁量进一步变成法律文本；但执行强度仍取决于商务部如何解释豁免、云端远程访问和追踪要求。这一点目前没有新的细则，不能把“不签署”理解成管制放松。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507">ABC News：Trump says he won't sign chip export control bill but will let it become law</a>，美东 2026-12-27 18:45（上海时间 12-28 07:45）。<a href="https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/">Reuters</a>，2026-12-27。上期对照：定期报告 2026 年 12 月 23–25 日。</p>
+      </article>
+
+      <article class="item" id="wu-yonghui">
+        <h3>财新确认：字节跳动原大模型负责人吴永辉将离职返回硅谷</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>财新于 2026 年 12 月 25 日 14:50 报道，并从接近字节跳动的知情人士处确认：字节跳动原大模型研发负责人吴永辉出于个人和家庭方面的考虑，将回到美国硅谷工作生活。报道回顾，吴永辉于 2025 年 2 月从谷歌加入字节，接管模型研发，并把原本分散的 AI 研究团队收拢到由其负责的 Seed。他曾任谷歌院士，参与过 Gemini 研发，入职字节后长期直接向 CEO 梁汝波汇报。</p>
+          <p>本期没有看到字节跳动就此事发布的官方说明，也没有看到接任安排。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>Seed 是字节跳动的基础模型团队。负责过该团队的核心人物离开，会影响外界对豆包和 Seed 后续研发组织的判断。但报道给出的原因是个人和家庭，没有提供产品路线或团队重组的细节。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">推断</div>
+          <p>这是财新对知情人士的确认，不是公司公告。离职是否已经完成、Seed 由谁接任、是否伴随组织调整，目前都没有一手材料。不宜据此推断字节模型路线已经改变。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.caixin.com/2026-12-25/102518865.html">财新：字节跳动大模型“一号位”吴永辉辞职 将回硅谷</a>，2026-12-25 14:50（亚洲/上海时间）。</p>
+      </article>
+
+      <article class="item" id="nda-miit">
+        <h3>国家数据局与工信部部署 2027 年任务：合法获取数据用于训练，以及“人工智能+制造”</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>国家数据局官网记载，2027 年全国数据工作会议于 2026 年 12 月 25 日在北京召开。官网通稿写明，2027 年要深化数据要素赋能人工智能创新发展，大力推进行业高质量数据集建设，深入推进全国一体化算力网建设；并要围绕健全数据基础制度，抓好法治建设、细化落地、适应人工智能发展。IT之家 12 月 26 日援引央视新闻报道，国家数据局负责人还介绍，将加快出台完善数据规则、赋能人工智能创新发展的政策，支持合法获取的数据用于人工智能训练和推理。这句具体表述出现在央视报道的转述中，官网通稿没有逐字写出。</p>
+          <p>工业和信息化部官网 12 月 26 日 11:07 发布全国工业和信息化工作会议消息，会议于 12 月 25–26 日召开。2027 年重点任务包括：实施“人工智能+三品”专项行动，推动人工智能终端消费应用；推进“人工智能+制造”行动，打造高质量数据集和工业可信数据空间；培育发展智能体互联网；开展人形机器人与具身智能等未来产业的“揭榜挂帅”；建设超大规模智算集群。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>两场会议都把 2027 年的数据供给、行业数据集和制造业落地写成部门任务，而不是只停留在原则表述。对国内模型公司，训练数据能否被明确承认为可合法使用，会影响数据获取成本；对机器人和工业智能体，工信部把它们放进未来产业和智能制造安排，意味着政策支持仍偏向产业场景。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>目前看到的是年度工作部署，不是已经公布的法规文本。“支持合法获取的数据用于训练和推理”若只停留在会议口径，对具体合规边界的影响有限。需要等对应政策文件出台，才能判断它如何处理版权、个人信息和企业数据。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.nda.gov.cn/sjj/swdt/xwfb/1225/20261225215628469257796_pc.html">国家数据局：2027 年全国数据工作会议在京召开</a>，页面日期 2026-12-25。<a href="https://finance.sina.com.cn/tech/digi/2026-12-26/doc-inkfmyki6497202.shtml">新浪科技转 IT之家，援引央视新闻</a>，2026-12-26 15:28。<a href="https://www.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html">工业和信息化部：全国工业和信息化工作会议在京召开</a>，2026-12-26 11:07（亚洲/上海时间）。</p>
+      </article>
+
+      <article class="item" id="payment-ai">
+        <h3>财新：黑客借助 AI 攻击 50 多家支付机构的银企直连账户</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>财新于 2026 年 12 月 26 日 18:56 报道，多位支付行业人士反映，50 多家第三方支付机构的银企直连业务端口结算账户，遭到黑客借助 AI 工具发起的入侵。个别企业账户资金被盗划数百万元，最近一波攻击发生在 12 月 24 日夜间。财新称，这是自 2026 年 9 月末以来，黑客借助 AI 密集攻击全球金融系统的首个中国大陆案例。</p>
+          <p>报道称，受害企业多数使用金蝶、用友等 ERP 系统并开通银企直连。攻击者通过系统漏洞进入企业侧 ERP、OA 系统后，修改系统代码，并向银行下发划款指令。两位支付行业人士证实有一家企业出现资金损失，被盗划金额达到“大几百万元”。本期没有看到监管部门对案件数量和损失金额的公开通报原文。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>如果报道属实，AI 工具被用于进入企业财务系统并改写划款流程，而不只是生成钓鱼内容。支付机构、ERP 厂商和银行之间的接口，会成为智能体时代更具体的攻击面。防御上，报道所涉链条依赖企业侧系统和银企直连，单靠模型厂商的使用政策挡不住这类入侵。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>事实来源是财新对支付行业人士的采访，不是攻击方披露，也不是监管通报。50 多家的统计口径、AI 工具具体承担了哪一步，以及是否与境外同类案件同源，报道没有给出可独立核对的技术细节。应把它当作有出处的行业披露，而不是已经完成定性的官方结论。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://finance.caixin.com/m/2026-12-26/102519369.html">财新：黑客借助 AI 攻击多家银企直联支付账户 有企业被盗划数百万元</a>，2026-12-26 18:56（亚洲/上海时间）。</p>
+      </article>
+
+      <article class="item" id="sk-hbm4e">
+        <h3>SK 海力士宣布 HBM4E 完成开发并提前量产，首发 8 层 32GB</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>SK 海力士于 2026 年 12 月 27 日在首尔宣布，已完成面向 AI 的下一代高带宽内存 HBM4E 的开发，并开始量产。首批量产的是 8 层、32GB 产品：8 颗 32Gb DRAM 垂直堆叠。公司称，相对上一代 HBM4，该产品每针速度超过 16Gbps，能效提高 20% 以上。它采用第六代 10 纳米级（1c）工艺的 32Gb DRAM、12 纳米基底芯片，以及 Advanced MR-MUF 封装。</p>
+          <p>公司说，6 月已向客户送样 12 层 48GB HBM4E，同时准备了 8 层版本，因为客户需求转向 32GB 规格，所以能量产提前。AI 基础设施负责人 Justin Kim 表示，提前量产是为了向多家全球客户提供可用于认证的量产级产品。公告没有给出客户名称、价格或出货量。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>HBM 的容量、带宽和功耗直接限制加速卡能服务的模型规模和上下文长度。首发不是更高的 12 层规格，而是客户要的 8 层 32GB，说明下一代 AI 内存的产品节奏正在被系统需求改写。上期记录的是 SK 海力士批准向外部基金出资，本期是产品量产，两者不是同一件事。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>性能和能效数字来自厂商公告，客户认证“超出预期”也是公司自己的说法。量产开始不等于已经大规模交付。对推理成本的实际影响，要看客户认证进度和 2027 年的供货量。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://news.skhynix.com/en/mass-production-hbm4e/">SK hynix：Completes Development and Begins Mass Production of HBM4E</a>，2026-12-27。</p>
+      </article>
+
+      <article class="item" id="mistral-vibe">
+        <h3>Mistral 通知部分 Vibe 用户：11 月初创建的云端沙箱曾遭未授权访问</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>法国媒体 Cyberattaque.org 与 ActuIA 于 2026 年 12 月 27 日报道，Mistral 在 12 月 24 日发给部分 Vibe 用户的邮件中确认，一名身份不明的入侵者进入了 2026 年 11 月 3 日和 4 日创建的部分云端工作区。这些工作区是 Vibe 智能体运行代码、处理文件的临时沙箱。邮件称，源代码、上传文件、会话内容和历史，以及存放在工作区中的密码、API 密钥和令牌，都可能已被复制。Mistral 表示无法确认每个沙箱里具体有哪些数据，并称已切断入侵者访问、完成基础设施加固。11 月 3 日之前或 4 日之后创建的沙箱，以及 11 月 4 日之后共享给 Vibe 的内容，不在受影响范围内。</p>
+          <p>报道指出，邮件没有说明 Mistral 何时发现入侵。截至 12 月 27 日，ActuIA 称 Mistral 的安全公告页尚未列出这一事件。彭博社随后也报道了这次 11 月的安全事件。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>编程智能体的云端沙箱会接触代码仓库、会话记录和凭据。一次范围被限定在两天内的入侵，仍可能让用户必须自行轮换密钥，因为厂商无法逐一确认被复制的内容。这与近期实验室披露的内部隔离失效不是同一类事件：这里是外部入侵，而且通知发生在受影响工作区创建约 50 天之后。通知是否迟延，取决于公司何时知悉，公开邮件没有给出这个时间。</p>
+        </div>
+        <p class="source">来源与日期。Cyberattaque.org 与 ActuIA 对用户通知邮件的报道，2026-12-27，转述见 <a href="https://casrai.org/news/mistral-vibe-sandbox-intrusion-source-code-november-2026">CASRAI</a>，2026-12-27。邮件日期为 2026-12-24。彭博社报道见 2026-12-27 UTC 晚间的新闻汇总。</p>
+      </article>
+
+      <h2 id="tech"><span class="num">03</span>行业科技</h2>
+      <p class="section-intro">本板块收模型与产品发布、芯片与云推理基础设施，以及 Agent、编程与机器人等落地进展。</p>
+
+      <article class="item" id="openai-bsd">
+        <h3>后续：OpenAI 公开完整 Birch–Swinnerton-Dyer 猜想的证明稿与 Lean 形式化</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>滑铁卢大学数学家 Michael Rubinstein 的说明页写道：OpenAI 于 2026 年 12 月 27 日 07:10 UTC（上海时间 15:10）在 <code>github.com/openai/math</code> 发布 8 份日期为 12 月 25 日的手稿，以及 Lean 4 形式化（family 387）。GitHub 提交记录显示，加入这些材料的合并发生在 12 月 27 日。声称的结果包括：数域上阿贝尔簇的强 BSD 猜想，以及有理数域上椭圆曲线的强 BSD 公式；此外还有有理数域上椭圆曲线的黎曼猜想、Sato–Tate 等分布等。12 月 21 日的定期报告已写过此前关于 BSD 秩的结果。那一次没有给出 Clay 官方问题陈述中的首项系数公式。</p>
+          <p>TechMeasured 于 12 月 27 日统计，8 份新 PDF 合计 2,478 页。其中 4 份是“合成算术上同调”系列，分别长 441、546、641 和 315 页。发布说明把这批材料称为原始研究数据，并写明部分未形式化的结果“可能有问题”。形式化范围说明还列出限制：L 函数目前只延拓到 s = 1 附近的圆盘，一般情形下的整体亚纯延拓和函数方程仍是开放的；对 Artin 扭曲的 L 函数，形式化陈述给出的是零点阶数，而不是扭曲后的首项系数。</p>
+          <p>Rubinstein 从公开提交 <code>0364b3e0</code> 出发做独立机器检查。其页面在 2026 年 12 月 28 日 00:41 UTC（上海时间 08:41）的状态是：全部 18,108 个模块编译完成、0 个错误；公理检查、内核重放、Comparator 和若干独立证明检查器仍在运行。当时 Comparator 11 项中通过 2 项，内核检查器 6 项中通过 3 项。他同时说明，这些检查只判断 Lean 陈述是否由 Lean 的三个标准公理推出；这些定义是否就是数学家所说的猜想，需要另外由人阅读。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>如果证明成立，它覆盖的不只是 Clay 千禧年问题中关于有理数域椭圆曲线的版本，还包括更一般的数域上阿贝尔簇。它也把“模型参与数学研究”从给出部分结果，推进到声称解决完整公式。但 Clay 的规则要求结果发表在合格出版物上，并经过一段时间的共同体接受。截至 12 月 27 日的媒体核对，Clay 页面仍把该问题列为未解决。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>目前能确认的是：OpenAI 公开了证明稿和 Lean 文件，外部机器检查已经完成编译，但没有完成全部复核，也没有看到数学家公开宣布完成了对定义和论证的人工审查。编译通过不等于猜想已被证明。在独立检查结束、并且有人确认形式化陈述对应标准猜想之前，只能把它写成“声称”，不能写成已经解决的千禧年问题。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">Michael Rubinstein：OpenAI's proof of the strong Birch and Swinnerton-Dyer conjecture</a>，发布记录 2026-12-27 07:10 UTC，检查状态 2026-12-28 00:41 UTC（上海时间 08:41）。<a href="https://github.com/openai/math">openai/math</a>，合并提交日期 2026-12-27。<a href="https://techmeasured.com/science/openai-claims-full-birch-swinnerton-dyer-conjecture-2478-pages-what-is-checked">TechMeasured</a>，2026-12-27。预印手稿，尚未经同行评审。</p>
+      </article>
+
+      <article class="item" id="deepmind-crypto">
+        <h3>Google DeepMind 为 Gemini Carbon、Neon 上线针对密码分析的专门防护</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Google DeepMind 于 2026 年 12 月 27 日发布《Dedicated cryptanalysis safeguards for Gemini》。文章称，AI 用于密码分析正在加快破解广泛使用的密码方案的风险；12 月 2 日，美国国家安全局、网络安全和基础设施安全局与国家网络总监办公室发布建议，要求加快迁移到后量子加密。DeepMind 称，在与防御方和美国政府沟通后，将更新生成式 AI 禁止使用政策，更明确地禁止用其模型降低广泛使用的密码学的安全性。</p>
+          <p>与此同时，公司开始在最新 Gemini 模型上推出防护，目前点名的是 Carbon 和 Neon。防护针对三类请求：用 Gemini 破解广泛使用的密码方案；削弱密码学所依赖的困难性假设；以影响密码学的方式缩小计算复杂性类之间的差距。文章称，防御方仍可用 Gemini 把代码迁移到后量子密码、用密码库加固软件，也可继续做安全审查和防御性安全操作。学术上的密码学与密码分析教学、证明生成与检查，包括用 AlphaProof Code 形式化验证 Signal 协议，仍被支持。文章承认，这类双重用途防护可能造成不必要的拒绝，并称正在减少误伤。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这把前沿模型的使用限制，从一般网络攻击扩展到密码分析这一更窄的科研能力。它和近期关于谁能使用前沿模型做安全研究的争论直接相关：防御迁移被保留，进攻性破解被限制。限制是否会误伤正常的数学和安全研究，官方自己承认存在这种可能。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>文章说明了政策方向和适用模型，没有公布拒绝率、误伤率或评估方法。防护实际挡住了哪些请求、放过了哪些请求，外部目前无法核对。它与 OpenAI 同期公开的数学证明稿并置时，更能看出实验室正在区分“推进数学”和“削弱现用密码”这两类能力，但两者的边界要看具体请求如何被分类。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Google DeepMind：Dedicated cryptanalysis safeguards for Gemini</a>，页面日期 2026-12-27。</p>
+      </article>
+
+      <h2 id="papers"><span class="num">04</span>论文研究</h2>
+      <p class="section-intro">以下论文均为 2026 年 12 月 25 日 arXiv 新列表中的预印本，提交日期为 12 月 24 日，截至撰稿时均尚未经过同行评审。该列表在上期截止之后才出现。</p>
+
+      <article class="item" id="paper-ramulus">
+        <h3>Ramulus：用研究树让多智能体跨越多次会话推进长期研究</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Guanlin Mo、Kangke Cheng、Hu Ding 于 12 月 24 日提交预印本《Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure》（arXiv:2612.41435）。论文针对的问题是：单个智能体可以证明研究级定理，但长会话中判断会下降，工作也随会话结束。Ramulus 把一条研究路线保存在由普通程序维护的主张树中，让研究能从一个智能体接到下一个智能体、从一次战役接到下一次战役。</p>
+          <p>作者称，Ramulus 确定了平面 Delaunay 三角剖分最坏情况拉伸因子，这是一个开放近四十年的问题。此前已知下界为 1.5932，上界为 1.5949。系统用两种方法证明该值恰为 1.5934986…。第一种证明经过两次战役；第二种直接在三角剖分上工作。作者写道，他们检查了两份证明，其中数值步骤用区间算术验证，并表示对正确性负责。两份证明合计超过 300 页，未收入论文正文。对照实验中，单独使用 GPT-6.3 Astra Pro 网页界面，或通过 Codex 使用单个 GPT-6.3 Astra 智能体，都没有把上下界收到同一个精确值。</p>
+          <p>系统还从一段主题描述出发提出研究问题，并对其中一个问题完成了一项关于稠密检索索引无法检索什么的研究。作者说明，人在固定节点参与：撰写主题段落、选择可接受的文献、撰写或批准问题陈述，并选择哪个被提出的问题进入完整战役。代码、问题陈述、两份证明和验证程序发布在 <a href="https://github.com/MoGuanlin/Ramulus">github.com/MoGuanlin/Ramulus</a>。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>近期产品和实验室叙事都在强调模型参与科研。Ramulus 的重点不是单次作答，而是把长期研究的状态放在智能体之外，使多轮工作可以接续。这和 OpenAI 公开数学手稿形成对照：一边是实验室内部模型的结果发布，一边是可下载的多智能体研究流程。两者都还需要外部数学审查。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>作者自己写明局限：系统关闭了一个长期开放问题，但一个问题不能说明这类战役多久成功一次；三项结果也分属不同问题。证明由作者检查，并辅以区间算术程序，不等于已经过期刊同行评审或独立数学家复核。人仍然选择问题和文献，因此不能把它读成完全自主的研究。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.41435">arXiv:2612.41435</a>，提交于 2026-12-24，列入 2026-12-25 新列表。预印本，尚未经同行评审。</p>
+      </article>
+
+      <article class="item" id="paper-wam">
+        <h3>受控比较：世界动作模型在多数机器人任务上超过视觉–语言–动作模型</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>北京大学、南方科技大学和新加坡国立大学的 Ying Wu 等提交预印本《WAM Beats VLA on Most Tasks in a Controlled Comparison》（arXiv:2612.41454，2026-12-24）。论文指出，视觉–语言–动作模型（VLA）与世界动作模型（WAM）的既有比较，常常把预训练骨干、动作专家和训练数据的差异混在一起。作者固定可比规模的骨干：Qwen3-VL-8B，以及 Wan2.2-TI2V-5B 加冻结的 5.7B UMT5-XXL 文本编码器。两者各自接上结构相同、独立训练的 6.38 亿参数流匹配动作专家，并使用相同的机器人示范和训练安排。按 Fast-WAM 的做法，W-WAM 只在训练时预测未来帧，推理时两种策略都从当前观察直接生成动作。</p>
+          <p>在 LIBERO、RoboTwin 和 RoboCasa 合计 114 个任务中，W-WAM 赢 62 个，平 20 个，并在三个基准的总体成功率上都更高。加入扰动后，它在 LIBERO-Plus 的 40 个任务中赢 29 个，在 LIBERO-Pro 的 40 个任务中赢 32 个；总体成功率领先幅度从 LIBERO 上的 1.05 个百分点，扩大到 6.43 和 9.08 个百分点。四个真实机器人任务中，标准试验成功率为 78% 对 72%，有干扰物时为 40% 对 26.67%。RoboCasa 上把示范数量加倍、训练轮数减半后，W-WAM 从 60.25% 升到 64.92%，Q-VLA 从 57.25% 降到 51.50%。作者把优势归因于视频监督：在六种基准和数据规模设置中，视频监督带来 10.65 到 16.00 个百分点的提升；去掉它之后，W-WAM 在这六种设置中都落后于 Q-VLA。代码在 <a href="https://github.com/iPPLab/WAM-vs-VLA">github.com/iPPLab/WAM-vs-VLA</a>。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>机器人基础模型正在视觉–语言–动作和世界模型两条路线之间选择。这项工作尽量控制骨干规模、动作头和数据，使比较更接近“训练目标不同”本身。结论不是 WAM 在所有任务上获胜，而是在多数任务上获胜，并且优势在扰动和更多数据时更明显。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>这是受控实验，但仍是预印本，真实机器人只有四个任务。骨干并不相同：一边是视觉语言模型，一边是视频生成模型，作者控制的是规模和动作专家，而不是同一套预训练权重。因此结果支持“视频监督有帮助”，还不能直接推广到所有具身模型产品。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.41454">arXiv:2612.41454</a>，提交于 2026-12-24，列入 2026-12-25 新列表。预印本，尚未经同行评审。</p>
+      </article>
+
+      <article class="item" id="paper-rsi-galaxy">
+        <h3>RSI-Galaxy：演化、扩展并内化通用智能体的运行框架</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Yingxin Li 等提交预印本《RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents》（arXiv:2612.41368，2026-12-24）。论文认为，长程工具使用智能体能否可靠执行，很大程度上取决于外围运行框架，也就是管理提示、规划、工具、记忆和上下文工程的脚手架。RSI-Galaxy 把三步放在一起：先固定主循环，再按任务演化提示、规划、工具、记忆和压缩五个模块；然后汇集 1,000 多个开源 MCP 服务，形成 10,000 多个可验证任务；最后在训练时做框架蒸馏，把通过的轨迹监督微调进一个通用智能体。</p>
+          <p>摘要给出的测试时结果：在 DeepSeek-V4.1-Flash-1017 上，相对 ReAct 的即插即用演化，使 AutomationBench 提高 6.33 个百分点，MCPMark Verified 提高 5.51 个百分点，SkillsBench 提高 4.79 个百分点；在 Codex 上平均提高 4.48 个百分点，增益集中在非简单任务。收集阶段，有界演化把训练池覆盖率从初始框架的 52.4% 提高到 79.5%，静态框架的 pass@4 为 47.8%。内化到 Qwen3.6-27B 后，在原生框架下，MCPMark 为 79.53（静态 Pass@4 为 73.23），AutomationBench 为 52.33（对照 47.17），SkillsBench 为 62.92（对照 49.26）。摘要没有说明代码是否公开。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>编程和企业智能体的差距，越来越多来自模型外面的编排层。这篇论文把框架本身当作可以搜索、扩展并蒸馏回模型的对象，和“只换更大模型”不是同一条改进路径。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>数字来自摘要中的作者报告，本期没有核对完整实验设置，也没有看到独立复现。若代码未公开，外部很难判断提升有多少来自任务筛选和框架搜索预算。它适合作为“框架可被优化并内化”的一项证据，不宜直接当成产品结论。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.41368">arXiv:2612.41368</a>，提交于 2026-12-24，列入 2026-12-25 新列表。预印本，尚未经同行评审。</p>
+      </article>
+
+      <h2 id="next"><span class="num">05</span>值得做成下周专题的问题</h2>
+      <div class="next">
+        <ol>
+          <li>OpenAI 声称的完整 BSD 证明，外部机器检查和数学家对形式化定义的审查会得出什么结论？它与 Ramulus 这类公开的多智能体研究系统，在“谁验证、验证什么”上有何不同？</li>
+          <li>芯片出口管制法案若在总统不签署的情况下生效，执行细则会怎样影响对华先进芯片、云端访问和国产算力替代？</li>
+          <li>前沿实验室开始专门限制密码分析能力之后，防御性安全研究和数学研究的可用边界如何划分？DeepMind 这次防护的误伤情况是否会被公开？</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">06</span>主要来源</h2>
+      <ol class="sources-list">
+        <li>
+          <div>
+            <a href="https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507">Trump says he won't sign chip export control bill but will let it become law</a>
+            <span class="site">ABC News</span>
+            <span class="date">2026-12-27</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/">Trump says he will let export control bill become law without his signature</a>
+            <span class="site">Reuters</span>
+            <span class="date">2026-12-27</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.caixin.com/2026-12-25/102518865.html">字节跳动大模型“一号位”吴永辉辞职 将回硅谷</a>
+            <span class="site">财新</span>
+            <span class="date">2026-12-25</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.nda.gov.cn/sjj/swdt/xwfb/1225/20261225215628469257796_pc.html">2027 年全国数据工作会议在京召开</a>
+            <span class="site">国家数据局</span>
+            <span class="date">2026-12-25</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.miit.gov.cn/xwfb/bldhd/art/2026/art_1743ee71b5ad410f94f4322bb7f7f4eb.html">全国工业和信息化工作会议在京召开</a>
+            <span class="site">工业和信息化部</span>
+            <span class="date">2026-12-26</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://finance.caixin.com/m/2026-12-26/102519369.html">黑客借助 AI 攻击多家银企直联支付账户</a>
+            <span class="site">财新</span>
+            <span class="date">2026-12-26</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://news.skhynix.com/en/mass-production-hbm4e/">SK hynix Completes Development and Begins Mass Production of HBM4E</a>
+            <span class="site">SK hynix Newsroom</span>
+            <span class="date">2026-12-27</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://casrai.org/news/mistral-vibe-sandbox-intrusion-source-code-november-2026">Mistral AI Vibe Breach May Have Exposed Code</a>
+            <span class="site">CASRAI，转述 Cyberattaque.org 与 ActuIA</span>
+            <span class="date">2026-12-27</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">OpenAI's proof of the strong Birch and Swinnerton-Dyer conjecture</a>
+            <span class="site">Michael Rubinstein，University of Waterloo</span>
+            <span class="date">2026-12-27 发布；检查状态截至 2026-12-28 00:41 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math">openai/math</a>
+            <span class="site">GitHub</span>
+            <span class="date">2026-12-27</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">Dedicated cryptanalysis safeguards for Gemini</a>
+            <span class="site">Google DeepMind</span>
+            <span class="date">2026-12-27</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.41435">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure</a>
+            <span class="site">arXiv（预印本）</span>
+            <span class="date">2026-12-24</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.41454">WAM Beats VLA on Most Tasks in a Controlled Comparison</a>
+            <span class="site">arXiv（预印本）</span>
+            <span class="date">2026-12-24</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.41368">RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</a>
+            <span class="site">arXiv（预印本）</span>
+            <span class="date">2026-12-24</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="footer"><span class="footer-nav"><a href="../index.html">返回目录</a> | <a href="../invest/index.html">投资资讯</a></span>人工智能定期报告 · 2026年12月25–28日（亚洲/上海时间）</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
