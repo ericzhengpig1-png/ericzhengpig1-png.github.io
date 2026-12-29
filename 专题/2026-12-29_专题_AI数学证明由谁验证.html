@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 给出的数学证明，由谁验证、验证什么？ · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <header class="site-nav">
+    <nav aria-label="站点">
+      <a href="../index.html" aria-current="true">AI 报告</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="../invest/index.html">投资资讯</a>
+    </nav>
+  </header>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#topic">选题和为什么这周做它</a></li>
+        <li><a href="#background">背景与问题定义</a></li>
+        <li><a href="#status">现状：谁在做、做到哪</a></li>
+        <li><a class="depth-1" href="#st-openai">OpenAI：从秩等式到完整公式</a></li>
+        <li><a class="depth-1" href="#st-external">外部机器检查</a></li>
+        <li><a class="depth-1" href="#st-ramulus">Ramulus：方法、验证与代码</a></li>
+        <li><a class="depth-1" href="#st-comments">数学家和社区的公开评论</a></li>
+        <li><a class="depth-1" href="#st-china">中国媒体和研究者的讨论</a></li>
+        <li><a href="#evidence">关键证据和分歧</a></li>
+        <li><a class="depth-1" href="#ev-new">12 月 28 日上午之后的变化</a></li>
+        <li><a class="depth-1" href="#ev-definitions">定义是否对应标准猜想</a></li>
+        <li><a class="depth-1" href="#ev-compare">OpenAI BSD 与 Ramulus 对照</a></li>
+        <li><a class="depth-1" href="#ev-science">其他科学研究中的检验方式</a></li>
+        <li><a class="depth-1" href="#ev-split">分歧在哪里</a></li>
+        <li><a href="#judgment">判断以及还不确定的地方</a></li>
+        <li><a href="#watch">未来 2–4 周该盯什么</a></li>
+        <li><a href="#sources">来源列表</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+
+      <p class="kicker">专题报告</p>
+      <h1>AI 给出的数学证明，由谁验证、验证什么？</h1>
+      <p class="meta">覆盖：2026年12月19日–29日上午围绕 OpenAI BSD 证明与 Ramulus 等 AI 科研系统的公开材料 · 亚洲/上海时间（UTC+8）· 撰于 2026年12月29日</p>
+      <p class="lede">OpenAI 于 12 月 27 日公开了完整 Birch–Swinnerton-Dyer（BSD）公式的证明稿和 Lean 形式化。截至 12 月 29 日上午，外部机器检查又通过了一批，但尚未全部结束，对形式化定义的审查仍主要是 AI 辅助的初步审查。中国科学技术大学团队的 Ramulus 也在 12 月 28 日补发了 Lean 形式化，不过它的两个形式化定理仍依赖由外部程序验证的数值假设。本期没有找到由独立数学家署名、已经完成的对这两组证明的全面人工审查。</p>
+
+      <h2 id="takeaways"><span class="num">00</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">五件事</p>
+        <ol>
+          <li>OpenAI 标为 12 月 19 日的手稿声称证明有理数域上椭圆曲线的 BSD 秩等式。12 月 27 日公开的新稿声称证明完整的首项系数公式，并推广到任意数域上的阿贝尔簇。</li>
+          <li>滑铁卢大学 Michael Rubinstein 的检查页更新于 12 月 29 日 08:57（上海时间）：全部 18,108 个模块编译无错；11 项挑战均通过两个外部检查器的新增比较检查；官方 Comparator 仍是 11 项通过 2 项。</li>
+          <li>Rubinstein 页面上对 11 项陈述的审查由 Gemini 和 Claude 完成。其中 Kato 主猜想一项被标为置信度较低，仍需专家人工审查。</li>
+          <li>Ramulus 仓库于 12 月 28 日 22:40（上海时间）改名为 Ramulux，并加入两份证明的 Lean 4 形式化。代码公开，许可证为 Apache-2.0。</li>
+          <li>Clay 数学研究所的 BSD 问题页今天上午仍显示为 Active（未解决）。本期没有找到 OpenAI 在 12 月 28 日上午之后发布的勘误。</li>
+        </ol>
+      </div>
+
+      <h2 id="topic"><span class="num">01</span>选题和为什么这周做它</h2>
+      <p>本专题讨论：AI 参与得到的科研成果，由谁来验证，各自验证哪一部分。主线是 OpenAI 声称的完整 BSD 证明，对照对象是公开代码的多智能体研究系统 Ramulus。</p>
+      <p>12 月 28 日定期报告把这个问题列为下周专题候选的第一个：“OpenAI 声称的完整 BSD 证明，外部机器检查和数学家对形式化定义的审查会得出什么结论？它与 Ramulus 这类公开的多智能体研究系统，在‘谁验证、验证什么’上有何不同？”12 月 23 日定期报告也曾提出“AI 参与科学研究的成果如何被检验？”，本期在需要对照时纳入其中提到的物理学研究和 Mistral Discovery。</p>
+      <p>这周有新证据。12 月 28 日上午之后，外部机器检查取得进展；Ramulus 作者补发了 Lean 形式化；数学家在公开讨论中对新理论是否新颖、是否遗漏引用提出了不同意见。上期专题讨论的是前沿模型 AI 研发能力向谁开放，本期只讨论成果发布之后的检验。</p>
+
+      <h2 id="background"><span class="num">02</span>背景与问题定义</h2>
+      <div class="block">
+        <h4>BSD 猜想的两层内容</h4>
+        <p>BSD 猜想研究椭圆曲线的有理点。有理点群的秩，衡量生成有理点所需的、无限阶且相互独立的点的个数。秩等式（弱 BSD）说，这个秩等于对应 L 函数在 s = 1 处的零点阶数。完整公式（强 BSD）还给出该处展开式的首项系数，涉及周期、调节子、Tate–Shafarevich 群和 Tamagawa 数等。</p>
+        <p>Andrew Wiles 为 Clay 撰写的官方问题陈述中，千禧年问题本身是有理数域上椭圆曲线的秩等式。Wiles 把精确的首项系数公式称为这一猜想的精细形式，并说明猜想也可推广到数域和阿贝尔簇。椭圆曲线是一维阿贝尔簇。因此，若 12 月 19 日的秩结果成立，它已经对应 Clay 官方问题的主要命题；12 月 27 日的结果则更强，也更一般。</p>
+        <p>12 月 28 日定期报告曾说，12 月 19 日的结果“没有给出 Clay 官方问题陈述中的首项系数公式”。按 Wiles 原文，这个说法不准确，本期以此更正。</p>
+      </div>
+      <div class="block">
+        <h4>四层需要分开的检验</h4>
+        <ul>
+          <li><strong>逻辑推导</strong>：Lean 编译、公理检查和内核重放，检查形式化证明是否从允许的公理推出所写的形式命题。</li>
+          <li><strong>命题与证明是否对应</strong>：Comparator 等工具核对证明所用的定义和定理陈述，是否与单独给出的“挑战文件”一致。</li>
+          <li><strong>形式命题是否就是标准猜想</strong>：需要阅读挑战文件中的定义，确认它们对应数学家所说的椭圆曲线、L 函数等对象。</li>
+          <li><strong>手稿论证与共同体接受</strong>：数学家阅读自然语言手稿，判断论证、理解新理论，并确定成果归属。期刊发表和 Clay 评审属于这一层。</li>
+        </ul>
+        <p>Clay 的规则要求三项条件同时满足，才会考虑一个解答：在符合条件的出版物上发表，发表后至少两年，并获得全球数学共同体的普遍接受。</p>
+      </div>
+      <p class="source">来源与日期。<a href="https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf">The Birch and Swinnerton-Dyer Conjecture，Andrew Wiles</a>（Clay Mathematics Institute，2026-12-29 上午查阅）；<a href="https://www.claymath.org/millennium-problems/rules/">Rules for the Millennium Prize Problems</a>（Clay Mathematics Institute，2018-09-26 通过的修订规则）；<a href="https://mrubinst.github.io/openai-bsd-lean-check/">强 BSD Lean 证明的独立检查页</a>（Michael Rubinstein，滑铁卢大学，2026-12-29 08:57（上海时间））。以上均于 2026-12-29 上午（上海时间）查阅。</p>
+
+      <h2 id="status"><span class="num">03</span>现状：谁在做、做到哪</h2>
+
+      <article class="item" id="st-openai">
+        <h3>OpenAI：从秩等式到任意数域上的完整公式</h3>
+        <div class="block">
+          <h4>两批结果的差别</h4>
+          <p><strong>第一批（family 386）</strong>：4 份手稿署期 12 月 19 日，于 12 月 20 日 09:19（上海时间）合入 openai/math。OpenAI 声称证明：</p>
+          <ul>
+            <li>有理数域 ℚ 上每条椭圆曲线的秩等式。手稿说明写明，一般情况下首项系数仍未确定。</li>
+            <li>这些椭圆曲线的黎曼猜想及其对称幂推广。后者的高次对称幂部分没有包含在该批 Lean 形式化中。</li>
+            <li>任意数域上阿贝尔簇的 Tate–Shafarevich 群有限。</li>
+            <li>整体函数域上阿贝尔簇的完整 BSD 公式。</li>
+          </ul>
+          <p>更早，OpenAI 一份署期 10 月 7 日的手稿已声称在 Selmer 余秩为 0 和 1 的情形给出完整公式。</p>
+          <p><strong>第二批（family 387）</strong>：8 份手稿署期 12 月 25 日，于 12 月 27 日 15:10（上海时间）合入，提交为 0364b3e0。OpenAI 声称：对任意数域 K 上的任意阿贝尔簇，L 函数在 s = 1 处的零点阶数等于秩，首项系数等于 BSD 公式给出的值。主手稿说明，这一证明使用了第一批中的有限性定理。</p>
+          <p>同批 Lean 形式化分为 11 项挑战。核心 BSD 有三项：数域上阿贝尔簇的强 BSD；ℚ 上椭圆曲线针对整体极小 Weierstrass 方程的强 BSD；以及采用 Formal Conjectures 项目表述的 ℚ 上强 BSD。其余 8 项包括 L 函数非零、椭圆曲线的黎曼猜想、Sato–Tate 等分布和 Kato 相关的长度公式等。</p>
+        </div>
+        <div class="block">
+          <h4>OpenAI 自己列出的限制</h4>
+          <ul>
+            <li>一般数域上阿贝尔簇的 L 函数，只被延拓到 Re(s) &gt; 1 和 s = 1 附近的一个圆盘。一般情况下的整体亚纯延拓和函数方程仍然开放。</li>
+            <li>对 Artin 扭曲的 L 函数，形式化只给出零点阶数，没有给出扭曲后的首项系数。</li>
+            <li>Kato 相关结果排除了某些与素数 2 有关的情形。把其中的 zeta 类对应到 Kato 原来的类，需要 Lean 之外的比较结果。</li>
+            <li>Formal Conjectures 版本把有理点群有限生成作为前提。另一项椭圆曲线定理无条件地证明了这一点。</li>
+          </ul>
+          <p>仓库 README 称，这些材料由一个未署名的 OpenAI 内部模型产生，最好理解为原始研究数据，而不是打磨过的学术论文；部分未形式化的结果可能有问题。这些手稿均为预印材料，尚未经同行评审。本次查阅的发布记录没有说明这一批 BSD 结果具体用了多少算力，或有多少人工参与。</p>
+        </div>
+        <div class="block">
+          <h4>勘误</h4>
+          <p>随 12 月 27 日公开的更新，OpenAI 更正了第一批有限性手稿中命题 18.3（第 479 页）证明里的一句话，涉及生成元数量；OpenAI 称定理陈述不变。截至 12 月 29 日上午，main 分支最新提交仍是 12 月 27 日的 0364b3e0，没有看到新的勘误或撤回。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://github.com/openai/math/blob/main/history.md">openai/math 发布记录 history.md</a>（OpenAI，2026-12-29 上午查阅）；<a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/README.md">On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ（预印本）</a>（OpenAI，手稿日期 2026-12-19）；<a href="https://github.com/openai/math/blob/main/lean/docs/386.md">lean/docs/386.md：BSD 秩猜想与 Tate–Shafarevich 群</a>（OpenAI，对应版本 2026-12-20 公开（上海时间））；<a href="https://github.com/openai/math/blob/main/lean/docs/387.md">lean/docs/387.md：数域上阿贝尔簇的 BSD 猜想</a>（OpenAI，2026-12-27 15:10（上海时间）公开）；<a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/README.md">The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields（预印本）</a>（OpenAI，手稿日期 2026-12-25）；<a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md">Finiteness of Tate–Shafarevich groups 及勘误（预印本）</a>（OpenAI，勘误日期 2026-12-25）；<a href="https://github.com/openai/math">openai/math README</a>（OpenAI，2026-12-29 上午查阅）。时间取自 GitHub 提交记录。以上均于 2026-12-29 上午（上海时间）查阅。</p>
+      </article>
+
+      <article class="item" id="st-external">
+        <h3>外部机器检查：两位大学数学家分别复核</h3>
+        <div class="block">
+          <h4>滑铁卢大学 Michael Rubinstein</h4>
+          <p>Rubinstein 从公开提交 0364b3e0 出发，在滑铁卢大学数学学院的计算服务器上检查。页面说明，检查由一个 AI 智能体运行，结果来自他们自己的运行。检查范围是 11 项挑战依赖的 18,108 个模块、3,580,522 行，只依赖 Mathlib 和 Lean。</p>
+          <ul>
+            <li><strong>编译</strong>：18,108 个模块全部编译，0 个错误。未证明的占位符 sorry 只出现在 11 个挑战文件中；这些文件本来就用来单独写出待证命题。证明部分没有 sorry。</li>
+            <li><strong>公理</strong>：11 项定理只依赖 Lean 的三个标准公理。</li>
+            <li><strong>内核重放</strong>：18,108 个模块中 18,085 个通过逐模块重放，剩 23 个。页面称内核拒绝次数为 0。</li>
+            <li><strong>导出证明</strong>：11 GB 的合并导出已被 nanoda、con-ron、con-leche 接受。另外三个内核检查（默认和 paranoid 模式的 leanchecker、lean4lean）中，lean4lean 在运行，另两个排队。</li>
+            <li><strong>命题比较</strong>：新版 con-ron 和 con-leche 对全部 11 对挑战与解答的比较均通过。官方 Comparator 仍只通过 2 项：ℓ 变化时连通单值群的独立性，以及椭圆曲线的黎曼猜想。三个核心 BSD 项还没有通过官方 Comparator，原因是尚未运行，而不是检查失败。</li>
+          </ul>
+          <p>以上数据截至 2026 年 12 月 29 日 08:57（上海时间）。页面预计剩余检查还需要 12–24 小时以上。</p>
+        </div>
+        <div class="block">
+          <h4>MIT 的 Andrew Sutherland</h4>
+          <p>Sutherland 对第一批（family 386）的检查已经完成。他的页面更新于 12 月 24 日 12:33（上海时间），记录 6 项挑战共 48 项检查全部通过。这一结果不覆盖 12 月 27 日的新材料。</p>
+          <p>他对第二批另开了一个页面。该页面最后更新于 12 月 28 日 01:27（上海时间），今天上午查阅时仍是这个状态：88 项检查通过 70 项。11 项中，只有单值群独立性和椭圆曲线的黎曼猜想通过了各自全部 8 项检查；三个核心 BSD 项整体仍标为运行中，但各自的若干单项检查已经通过。</p>
+          <p>Sutherland 的做法是在断网的机器上构建和导出证明，再由另一批全新的、同样断网的机器检查导出结果。他还公开了导出文件，供其他人检查而无需重新构建全部模块。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">Rubinstein 的 BSD 检查说明页</a>（滑铁卢大学，2026-12-29 08:57（上海时间））；<a href="https://mrubinst.github.io/openai-bsd-lean-check/">强 BSD Lean 证明的独立检查页</a>（Michael Rubinstein，滑铁卢大学，2026-12-29 08:57（上海时间）），2026-12-29 08:57；<a href="https://math.mit.edu/~drew/openai-bsd/index.html">Sutherland 对弱 BSD 等结果的独立检查页</a>（MIT，2026-12-24 12:33（上海时间））；<a href="https://math.mit.edu/~drew/full-bsd/">Sutherland 对强 BSD 等结果的独立检查页</a>（MIT，2026-12-28 01:27（上海时间））。以上均于 2026-12-29 上午（上海时间）查阅。</p>
+      </article>
+
+      <article class="item" id="st-ramulus">
+        <h3>Ramulus：公开研究流程，12 月 28 日补发 Lean 形式化</h3>
+        <div class="block">
+          <h4>方法</h4>
+          <p>中国科学技术大学的 Guanlin Mo、Kangke Cheng、Hu Ding 于 12 月 25 日 02:57（上海时间）提交 Ramulus 预印本，尚未经同行评审。系统把研究过程存成一棵主张树。每个任务交给一个新的智能体：选择者提出下一个主张，证明者尝试证明或反驳，检查者尝试推翻该证明。主张通过另一个智能体的检查后，才会被标记为已确立。</p>
+          <p>智能体不能直接改写这棵树。只有一个不含语言模型的普通程序负责写入，并按规则接收或退回报告。问题和结束条件在开始时固定，智能体不能更改。</p>
+          <p>作者声称，系统用两种方法确定了平面 Delaunay 三角剖分的最坏拉伸因子，精确值为 1.5934986…。此前已知下界为 1.5932，上界为 1.5949。作者也披露，研究期间 Yutong Ai 独立发布了同一数值的一个证明。系统的另外两项结果是自动提出研究问题，以及完成一项关于稠密检索索引的研究。</p>
+        </div>
+        <div class="block">
+          <h4>论文中的验证方式</h4>
+          <p>数值步骤使用区间算术或精确算术验证。部分检查智能体重跑了这些程序，并复现了存储的结果。作者写道，他们检查了两份证明，并对正确性负责。人还负责撰写主题、选择可接受的文献、撰写或批准问题陈述，以及选择哪个问题进入完整研究。论文本身没有包含两份证明的正文，也没有提到 Lean。</p>
+          <p>论文列出的局限是：系统只解决了一个长期开放问题，一个问题不能说明这类研究多常成功；三项结果也属于不同问题。作者与单个模型做的对照由作者自己运行，共四次。</p>
+        </div>
+        <div class="block">
+          <h4>代码与新补发的形式化</h4>
+          <p>代码公开。仓库于 12 月 28 日 22:40（上海时间）从 Ramulus 改名为 Ramulux（中文名枝索），并加入 Lean 4 形式化，即 v1.1.0。README 说明改名是为了避开一个同名的智能体项目。许可证为 Apache-2.0。</p>
+          <ul>
+            <li>圆盘链证明的 Lean 定理带有 56 个数值假设，直接证明的 Lean 定理带有 67 个。README 明确说，Lean 不证明这些假设，由另外的 Python 程序用区间算术或精确有理数运算证明。</li>
+            <li>直接证明中定理 1.2 的一个显式上界，不在 Lean 定理之内。</li>
+            <li>仓库称，运行 18 个数值验证脚本不需要 API 密钥，约需四分钟。重新运行整个研究系统则需要 Linux 或 macOS、Codex CLI 和相应的 API 配置。</li>
+            <li>论文说两份证明合计超过 300 页；当前仓库列出的两份 PDF 分别为 101 页和 115 页。本次没有找到对这一页数差异的说明。</li>
+          </ul>
+          <p>本期没有找到团队以外的研究者公开复核 Ramulus 两份证明或新增 Lean 形式化的记录。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.41435">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure（预印本）</a>（arXiv，2026-12-25 02:57（上海时间）提交），预印本，尚未经同行评审；<a href="https://arxiv.org/html/2612.41435">Ramulus 论文 HTML 全文（预印本）</a>（arXiv，v1，2026-12-25（上海时间）），第 2、3、6 节及附录 A、C；<a href="https://github.com/MoGuanlin/ramulux">MoGuanlin/ramulux（原 MoGuanlin/Ramulus）</a>（GitHub，2026-12-29 上午查阅）；<a href="https://github.com/MoGuanlin/ramulux/blob/main/CHANGELOG.md">Ramulux CHANGELOG</a>（GitHub，1.1.0，2026-12-28）；<a href="https://github.com/MoGuanlin/ramulux/blob/main/delaunay-stretch-factor/chains/README.md">Ramulux：圆盘链证明及其 Lean 形式化</a>（GitHub，2026-12-29 上午查阅）；<a href="https://github.com/MoGuanlin/ramulux/blob/main/delaunay-stretch-factor/direct/README.md">Ramulux：直接证明及其 Lean 形式化</a>（GitHub，2026-12-29 上午查阅）。以上均于 2026-12-29 上午（上海时间）查阅。</p>
+      </article>
+
+      <article class="item" id="st-comments">
+        <h3>数学家和社区的公开评论</h3>
+        <div class="block">
+          <h4>英文讨论</h4>
+          <ul>
+            <li>算术几何学者 Alvaro Lozano-Robledo 在 12 月 27 日 22:05（上海时间）写道，他预计这份带有 Lean 证书的证明会通过常规检查。但他批评有人在数千页手稿无人读过时，就称其为新颖理论。12 月 28 日 04:41，他又发帖称“合成算术上同调”算不上上同调理论；随后附的一段带引号文字认为，这套理论可能只是重新包装已知公式。这些是个人观点，帖子本身没有逐项给出对 Lean 主定理的反驳。</li>
+            <li>斯坦福大学数学家 Jared Duker Lichtman 在 12 月 28 日 14:04（上海时间）提出相反评价，认为算术张量理论和合成上同调正是数学家借助猜想去寻找的深层结构。</li>
+            <li>多伦多大学数学家 Daniel Litt 在 12 月 28 日 22:50（上海时间）以讽刺口吻表示，他原以为要对这两个新概念作出有意义的评论，需要先做大量工作。</li>
+            <li>12 月 29 日 08:50（上海时间），数学家 Ricardo Pérez-Marco 在 X 上称，OpenAI 的合成算术上同调系列与 Le Blanc 在 12 月 17–20 日发布的 SHTUKA 系列有严重重叠，却没有引用，并列出若干对应段落。这是单方面的归属指控，本期没有逐条比对两系列，也没有找到 OpenAI 的回应。</li>
+            <li>Hacker News 12 月 27 日的讨论中，匿名用户更多是在谈论人类数学家如何消化这些证明，没有看到针对主定理的具体技术性反驳。</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Clay 数学研究所</h4>
+          <p>Clay 于 12 月 23 日（页面日期）发表声明，早于完整公式公开。声明提到伴随形式验证的 BSD 解答提案，称从这些宣布到人类建立严格理解的过程无疑艰苦。Clay 表示，现行规则制定时形式证明验证远不如现在发达，但正确性和基于理解的广泛接受这两项原则仍然有效。12 月 29 日上午，BSD 问题页仍标为 Active。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://x.com/mathandcobb/status/2137188218386674176">Alvaro Lozano-Robledo：数千页手稿尚无人读过</a>（X，2026-12-27 22:05（上海时间））；<a href="https://x.com/mathandcobb/status/2137287779046641682">Alvaro Lozano-Robledo 对合成算术上同调的评论</a>（X，2026-12-28 04:41（上海时间））；<a href="https://x.com/mathandcobb/status/2137290013981475247">Alvaro Lozano-Robledo 后续评论</a>（X，2026-12-28 04:50（上海时间））；<a href="https://x.com/jdlichtman/status/2137429462056898732">Jared Duker Lichtman 关于新数学结构的评论</a>（X，2026-12-28 14:04（上海时间））；<a href="https://x.com/littmath/status/2137561882944757966">Daniel Litt 评论对新理论的过早评价</a>（X，2026-12-28 22:50（上海时间））；<a href="https://x.com/rperezmarco/status/2137712913867477440">Ricardo Pérez-Marco 指控 OpenAI 未引用先前工作</a>（X，2026-12-29 08:50（上海时间））；<a href="https://news.ycombinator.com/item?id=51072320">Hacker News：Full Birch and Swinnerton-Dyer Conjecture</a>（Hacker News，2026-12-27 起）；<a href="https://www.claymath.org/news/millennium-prize-problems-update-2/">Millennium Prize Problems Update</a>（Clay Mathematics Institute，页面日期 2026-12-23）；<a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/">Clay：Birch and Swinnerton-Dyer Conjecture</a>（Clay Mathematics Institute，2026-12-29 上午查阅）。</p>
+      </article>
+
+      <article class="item" id="st-china">
+        <h3>中国媒体和研究者的讨论</h3>
+        <div class="block">
+          <h4>中国数学家对第一批结果的评论</h4>
+          <p>澎湃新闻 12 月 21 日 18:04（上海时间）采访了中国科学院数学与系统科学研究院的万昕。万昕认为，此次秩结果使用了此前被忽视的算术张量几何方法，突破了传统代数方法在高秩情形下的瓶颈。他还说，理解这套理论仍有很大困难，国内外许多专家希望组织起来研究其原理。他强调，AI 生成证明和发展理论的速度已远超人类理解的速度；如果人类不能真正理解，这些理论就不能算作人类的知识。这是针对 12 月 19 日秩结果的评论。</p>
+        </div>
+        <div class="block">
+          <h4>完整公式公开后的中文报道</h4>
+          <ul>
+            <li>IT之家（新浪科技 12 月 27 日 22:52 转载）的标题使用“宣称证明”，正文提醒新证明尚未经同行评审。</li>
+            <li>量子位 12 月 28 日以“AI负责证明，数学家带着另一个AI负责验算”为小标题介绍核验过程，并区分了形式化证明通过与命题是否对应原猜想。</li>
+            <li>新智元（网易 12 月 28 日 08:52）转述了伦敦玛丽女王大学教授 Abhishek Saha 的评论，称这是他看到的最明确的 AI 递归自我改进信号。本期没有找到 Saha 的原帖。</li>
+            <li>新浪财经 12 月 28 日 16:05 转载的一篇文章，标题写“再次证明千禧年难题”，正文则区分了机器检查和人工阅读定义。</li>
+            <li>APPSO 经 36氪于 12 月 29 日 08:28 发布的文章，标题同样用了“攻克千禧难题”，正文讨论了知识生产、验证和理解速度不一致的问题。</li>
+          </ul>
+          <p>本期检索到的中文内容中，没有找到中国数学家或中国研究机构针对 12 月 27 日完整公式发布的独立审查意见。中文社交平台上有个人用户提醒结果尚未得到数学界认可，这些是个人观点。中方在这一主题上的另一项直接材料，是上述中国科学技术大学团队自己发布的 Ramulus；它讨论的是另一道几何问题，不是对 OpenAI BSD 证明的评论。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://www.thepaper.cn/newsDetail_forward_34753822">AI再破千禧年数学难题？一套被长期搁置的数学工具如今撬开了数论研究边界</a>（澎湃新闻，2026-12-21 18:04（上海时间））；<a href="https://finance.sina.com.cn/tech/digi/2026-12-27/doc-inkfqynv4995028.shtml">再攻数论核心难题：OpenAI 宣称证明强 BSD 猜想</a>（IT之家，新浪科技转载，2026-12-27 22:52（上海时间））；<a href="https://www.qbitai.com/2026/12/519877.html">OpenAI连发8篇论文，又一千禧年难题被拿下！</a>（量子位，2026-12-28）；<a href="https://www.163.com/dy/article/LF7MHHGU0511ABV6.html">刚刚，OpenAI放出完整版BSD猜想证明！</a>（新智元，网易，2026-12-28 08:52（上海时间））；<a href="https://finance.sina.com.cn/wm/2026-12-28/doc-inkfsnqk6119230.shtml">OpenAI给出八篇数学论文，再次证明千禧年难题！</a>（人工智能前沿讲习，新浪财经，2026-12-28 16:05（上海时间））；<a href="https://eu.36kr.com/zh/p/4132476310218500">OpenAI发布2478页手稿 攻克千禧难题并自创全新数学体系</a>（APPSO，36氪，2026-12-29 08:28（上海时间））。</p>
+      </article>
+
+      <h2 id="evidence"><span class="num">04</span>关键证据和分歧</h2>
+
+      <article class="item" id="ev-new">
+        <h3>12 月 28 日上午之后的变化</h3>
+        <ul>
+          <li>12 月 28 日 08:41（上海时间），上一期定期报告记录的状态是：编译完成，Comparator 2/11，内核检查器 3/6。</li>
+          <li>12 月 29 日 01:32 至 02:28（上海时间），Rubinstein 一侧用 Lean v4.37.1 的 con-ron 和 con-leche 完成了 11 对导出文件的比较，22 次运行全部成功，包括三个核心 BSD 项。</li>
+          <li>官方 Comparator 仍为 2/11，合并导出的内核检查仍为 3/6，逐模块重放仍为 18,085/18,108。</li>
+          <li>12 月 28 日 22:40（上海时间），Ramulus 补发 Lean 形式化。12 月 29 日上午出现了上述关于引用的指控。</li>
+        </ul>
+        <p>日志中有一些任务中断。Rubinstein 的日志把多次中断记为为保护内存而暂停，或可能被内存不足保护机制终止，随后重新排队；部分任务可能占用数百 GiB 到超过 1 TiB 内存。Sutherland 也记录，Lean v4.36.0 附带的两个检查器拒绝受理这些导出，因为其中一种归纳类型是旧版不能处理的；他明确说这不是对证明的否定，换用较新版本后可以检查。</p>
+        <p class="source">来源与日期。<a href="https://mrubinst.github.io/openai-bsd-lean-check/">强 BSD Lean 证明的独立检查页</a>（Michael Rubinstein，滑铁卢大学，2026-12-29 08:57（上海时间）） 及其运行日志；<a href="https://math.mit.edu/~drew/full-bsd/">Sutherland 对强 BSD 等结果的独立检查页</a>（MIT，2026-12-28 01:27（上海时间））；<a href="https://github.com/MoGuanlin/ramulux/blob/main/CHANGELOG.md">Ramulux CHANGELOG</a>（GitHub，1.1.0，2026-12-28）；<a href="https://x.com/rperezmarco/status/2137712913867477440">Ricardo Pérez-Marco 指控 OpenAI 未引用先前工作</a>（X，2026-12-29 08:50（上海时间））。</p>
+      </article>
+
+      <article class="item" id="ev-definitions">
+        <h3>定义是否对应标准猜想：目前只有 AI 辅助审查</h3>
+        <p>Rubinstein 说明，他查看了全部 11 个挑战文件，但辅助定义的深入语义审查是另一项人工任务。页面上一栏“陈述忠实性审查”标明由 Gemini 和两个 Claude 会话独立完成，并用几条已知椭圆曲线抽查了首项系数的约定。它没有发现空洞命题或符号、倍数、周期归一化方面的错误。</p>
+        <p>同一栏也列出了保留意见：</p>
+        <ul>
+          <li>数域上阿贝尔簇的定理使用了一个 636 行的自定义接口，用来描述阿贝尔簇、Néron 模型和高。审查认为其忠实。</li>
+          <li>单值群独立性的 Lean 陈述比 OpenAI 文档中的简短摘要窄，带有额外条件。</li>
+          <li>Kato 主猜想一项没有发现缺陷，但置信度较低，仍需专家人工审查。它使用 779 行的抽象接口。</li>
+        </ul>
+        <p>FCStrongBSD.lean 文件头写明，它改编自 Formal Conjectures 项目，并做了修改。因此，这一项提供了与其他项目表述的对照，但核对时仍需看修改后的文件。</p>
+        <p>Sutherland 同样写道：他检查的是 OpenAI 挑战文件中的陈述；这些陈述是否表达了范围文档和论文所声称的内容，是这些检查不能回答的另一个问题。本期没有找到已公开的、由数学家署名完成的对全部核心定义的人工审查。</p>
+        <p class="source">来源与日期。<a href="https://mrubinst.github.io/openai-bsd-lean-check/">强 BSD Lean 证明的独立检查页</a>（Michael Rubinstein，滑铁卢大学，2026-12-29 08:57（上海时间））；<a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">Rubinstein 的 BSD 检查说明页</a>（滑铁卢大学，2026-12-29 08:57（上海时间））；<a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/FCStrongBSD.lean">FCStrongBSD.lean</a>（OpenAI，提交 0364b3e0）；<a href="https://math.mit.edu/~drew/full-bsd/">Sutherland 对强 BSD 等结果的独立检查页</a>（MIT，2026-12-28 01:27（上海时间））。以上均于 2026-12-29 上午（上海时间）查阅。</p>
+      </article>
+
+      <article class="item" id="ev-compare">
+        <h3>OpenAI BSD 与 Ramulus 的验证对照</h3>
+        <div class="block">
+          <h4>OpenAI BSD</h4>
+          <ul>
+            <li><strong>公开了什么</strong>：手稿和 Lean 形式化。生成这些结果的内部模型没有公开。</li>
+            <li><strong>内部研究过程</strong>：仓库只概述了大部分结果的产生方式，外部读者不能据此重跑这次研究。</li>
+            <li><strong>谁在验证</strong>：两位 OpenAI 以外的数学家分别运行机器检查，并借用 AI 辅助。</li>
+            <li><strong>验证什么</strong>：11 个预先列出的形式命题能否由三个标准公理推出。定义审查尚未完成。</li>
+            <li><strong>复现门槛</strong>：需要大型服务器和数百 GiB 以上内存。Sutherland 公开导出文件后，其他人可以跳过构建。</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h4>Ramulus</h4>
+          <ul>
+            <li><strong>公开了什么</strong>：研究系统源码、问题陈述、两份证明、数值验证程序，以及后来补充的 Lean 形式化。</li>
+            <li><strong>内部研究过程</strong>：流程本身可以阅读和重新运行。过程中的检查由同一系统内的另一个智能体完成，检查者尝试反驳证明。</li>
+            <li><strong>谁在验证</strong>：目前公开记录中的最终确认来自作者本人。</li>
+            <li><strong>验证什么</strong>：论文阶段核对了文字证明和数值步骤；新增的 Lean 定理仍以 56 个或 67 个数值假设为前提，这些假设交给 Python 程序验证。</li>
+            <li><strong>复现门槛</strong>：按作者说法，数值验证脚本几分钟可运行；使用模型重新开展研究需要 API 费用。</li>
+          </ul>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>12 月 28 日之前，两者的区别可以概括为：OpenAI 公开最终的形式化结果，Ramulus 公开带内部互检的研究流程。Ramulus 补发 Lean 后，这个区别缩小了。现在更主要的区别在于验证者是否来自发布方之外，以及形式化证明还依赖哪些 Lean 之外的假设。</p>
+          <p>依据是两边公开的仓库和检查记录。Ramulus 的两个证明方法不同，这能降低同一错误重复出现的可能，但两个证明都来自同一系统。本期没有运行任何一边的 Lean 或验证程序，上述状态均依据发布方和检查者自己的页面。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://github.com/openai/math">openai/math README</a>（OpenAI，2026-12-29 上午查阅）；<a href="https://mrubinst.github.io/openai-bsd-lean-check/">强 BSD Lean 证明的独立检查页</a>（Michael Rubinstein，滑铁卢大学，2026-12-29 08:57（上海时间））；<a href="https://math.mit.edu/~drew/full-bsd/">Sutherland 对强 BSD 等结果的独立检查页</a>（MIT，2026-12-28 01:27（上海时间））；<a href="https://arxiv.org/html/2612.41435">Ramulus 论文 HTML 全文（预印本）</a>（arXiv，v1，2026-12-25（上海时间））；<a href="https://github.com/MoGuanlin/ramulux">MoGuanlin/ramulux（原 MoGuanlin/Ramulus）</a>（GitHub，2026-12-29 上午查阅）；<a href="https://github.com/MoGuanlin/ramulux/blob/main/delaunay-stretch-factor/chains/README.md">Ramulux：圆盘链证明及其 Lean 形式化</a>（GitHub，2026-12-29 上午查阅）；<a href="https://github.com/MoGuanlin/ramulux/blob/main/delaunay-stretch-factor/direct/README.md">Ramulux：直接证明及其 Lean 形式化</a>（GitHub，2026-12-29 上午查阅）。</p>
+      </article>
+
+      <article class="item" id="ev-science">
+        <h3>其他科学研究中的检验方式</h3>
+        <p>OpenAI 12 月 21 日介绍了两篇 GPT-Ada 参与的物理学预印本，均尚未经同行评审。在 M 理论德西特模型一文中，三位物理学家与模型一起设计稳定性检查并进行数值计算。摘要中的稳定性结论以局部源匹配和有效场论幂次计数等假设为前提。作者提供了 Python 数值代码，Lean 只用于验证该文中墙上向量丛的性质。另一篇手征格点规范理论文章中，OpenAI 称模型给出了原理性证明，作者 Nathaniel Craig 再与模型一起把它落实为具体方法。</p>
+        <p>Mistral 在 12 月 22 日介绍 Mistral Discovery 时主张公开方法、数据集和思考轨迹，让科学家复现。这是该公司的主张；该文没有针对某一项具体发现公布独立验证结果。</p>
+        <aside class="judgment">
+          <div class="label">推断</div>
+          <p>物理学对照说明，验证范围要看具体验了哪一部分：同一篇论文可以只有局部内容经过 Lean 检查，其余依赖署名作者的数值检查和物理假设。依据仅是 OpenAI 的介绍和一篇预印本摘要；本期没有查找这两篇物理论文此后是否出现独立复核。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://openai.com/index/gpt-ada-physics/">GPT-Ada helps physicists make progress on decades-old problems</a>（OpenAI，页面日期 2026-12-21）；<a href="https://arxiv.org/abs/2612.30255">A Frontier de Sitter model in M theory（预印本）</a>（arXiv，2026-12-18 提交），预印本，尚未经同行评审；<a href="https://mistral.ai/news/mistral-discovery/">Mistral Discovery: Frontier AI in the hands of scientists</a>（Mistral AI，页面日期 2026-12-22）。</p>
+      </article>
+
+      <article class="item" id="ev-split">
+        <h3>分歧在哪里</h3>
+        <ul>
+          <li><strong>如何描述结果</strong>：部分中文报道标题直接写“证明”或“攻克”；OpenAI 仓库称这些是原始研究数据，Clay 仍列为未解决。</li>
+          <li><strong>新理论的价值</strong>：Lichtman 等认为新框架具有深层意义；Lozano-Robledo 等认为现在还不能判断，它可能是已知内容的重新包装。</li>
+          <li><strong>引用与归属</strong>：Pérez-Marco 提出未引用先前工作的指控，尚无公开回应。</li>
+          <li><strong>什么算完成检验</strong>：检查页区分机器验证与定义审查；Clay 和万昕都把人类理解作为接受成果的一部分。这些人的说法并不一定互相矛盾，但强调的完成标准不同。</li>
+        </ul>
+        <p class="source">来源与日期。<a href="https://finance.sina.com.cn/wm/2026-12-28/doc-inkfsnqk6119230.shtml">OpenAI给出八篇数学论文，再次证明千禧年难题！</a>（人工智能前沿讲习，新浪财经，2026-12-28 16:05（上海时间））；<a href="https://eu.36kr.com/zh/p/4132476310218500">OpenAI发布2478页手稿 攻克千禧难题并自创全新数学体系</a>（APPSO，36氪，2026-12-29 08:28（上海时间））；<a href="https://github.com/openai/math">openai/math README</a>（OpenAI，2026-12-29 上午查阅）；<a href="https://www.claymath.org/news/millennium-prize-problems-update-2/">Millennium Prize Problems Update</a>（Clay Mathematics Institute，页面日期 2026-12-23）；<a href="https://x.com/jdlichtman/status/2137429462056898732">Jared Duker Lichtman 关于新数学结构的评论</a>（X，2026-12-28 14:04（上海时间））；<a href="https://x.com/mathandcobb/status/2137188218386674176">Alvaro Lozano-Robledo：数千页手稿尚无人读过</a>（X，2026-12-27 22:05（上海时间））；<a href="https://x.com/rperezmarco/status/2137712913867477440">Ricardo Pérez-Marco 指控 OpenAI 未引用先前工作</a>（X，2026-12-29 08:50（上海时间））；<a href="https://www.thepaper.cn/newsDetail_forward_34753822">AI再破千禧年数学难题？一套被长期搁置的数学工具如今撬开了数论研究边界</a>（澎湃新闻，2026-12-21 18:04（上海时间））。</p>
+      </article>
+
+      <h2 id="judgment"><span class="num">05</span>判断以及还不确定的地方</h2>
+      <aside class="judgment">
+        <div class="label">判断</div>
+        <p>OpenAI 完整 BSD 形式命题的机器证据，比 12 月 28 日上午更强。依据是：11 项定理只依赖标准公理，三个独立编写的检查器接受了合并导出，新增的比较检查覆盖了全部 11 项，其中包括核心 BSD 项，且没有记录到内核拒绝。即便如此，编译通过和这些检查通过，都不能单独等于“BSD 猜想已被公认证明”。还缺剩余的官方 Comparator 检查，以及对核心定义的专家人工审查。剩下一轮检查是否会发现错误，目前不确定。</p>
+      </aside>
+      <aside class="judgment">
+        <div class="label">判断</div>
+        <p>本期找到的公开质疑，主要针对新理论的新颖性、阅读和引用，没有找到一个已经公开、并被核查者确认为成立的主定理反例。依据是本次检索到的英文和中文报道、X 帖子及 Hacker News 讨论。未检索到不等于不存在；数学家之间未公开的审查不在可查范围内。</p>
+      </aside>
+      <aside class="judgment">
+        <div class="label">推断</div>
+        <p>就普通人能否重复验证而言，Ramulus 的门槛低得多；就是否已有外部独立检查而言，OpenAI 的 BSD 结果走得更前。依据是 Ramulus 公开的脚本运行时间说明，以及两位数学家对 OpenAI 结果的公开检查页。不确定的是，Ramulus 新增的 Lean 定理中，数值假设与文字证明是否完全对应；这一对应目前只有作者自己的说明。</p>
+      </aside>
+      <div class="block">
+        <h4>还不确定的地方</h4>
+        <ul>
+          <li>Rubinstein 剩余检查何时结束，是否全部通过。页面给出的 12–24 小时以上只是估计。</li>
+          <li>Sutherland 为什么自 12 月 28 日凌晨以来没有更新页面。页面本身没有说明原因。</li>
+          <li>数域上阿贝尔簇那套自定义定义，是否会得到数论专家的公开认可。</li>
+          <li>OpenAI 这一批结果中模型和人类分别做了哪些工作。</li>
+          <li>Ramulus 论文与仓库对证明页数的不同说法，原因不明。</li>
+        </ul>
+      </div>
+
+      <h2 id="watch"><span class="num">06</span>未来 2–4 周该盯什么</h2>
+      <div class="next">
+        <ol>
+          <li>Rubinstein 页面上剩余 23 个模块的重放、三个核心 BSD 项的官方 Comparator，以及剩余三个内核检查是否结束。</li>
+          <li>Sutherland 的第二批检查页是否更新，9 项仍在运行的挑战最终结果如何。</li>
+          <li>是否有数论专家署名发布对阿贝尔簇定义的人工审查，并把结果与 Wiles 的官方陈述或 Formal Conjectures 原始定义对照。</li>
+          <li>openai/math 是否发布新版本、勘误或补充引用，以及 OpenAI 是否回应有关 SHTUKA 系列的引用指控。</li>
+          <li>这些手稿是否投到期刊，Clay 是否改变 BSD 问题的状态或发布新声明。</li>
+          <li>是否有外部研究者复现 Ramulux 的 Lean 定理和数值假设，作者是否更新 arXiv 论文以说明新增形式化。</li>
+          <li>中国数学界是否组织针对完整 BSD 证明或合成算术上同调的公开研讨，并发表意见。</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">07</span>来源列表</h2>
+      <ol class="sources-list">
+        <li>
+          <div>
+            <a href="https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf">The Birch and Swinnerton-Dyer Conjecture，Andrew Wiles</a>
+            <span class="site">Clay Mathematics Institute</span>
+            <span class="date">2026-12-29 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.claymath.org/millennium-problems/rules/">Rules for the Millennium Prize Problems</a>
+            <span class="site">Clay Mathematics Institute</span>
+            <span class="date">2018-09-26 通过的修订规则</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://mrubinst.github.io/openai-bsd-lean-check/">强 BSD Lean 证明的独立检查页</a>
+            <span class="site">Michael Rubinstein，滑铁卢大学</span>
+            <span class="date">2026-12-29 08:57（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/main/history.md">openai/math 发布记录 history.md</a>
+            <span class="site">OpenAI</span>
+            <span class="date">2026-12-29 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/README.md">On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ（预印本）</a>
+            <span class="site">OpenAI</span>
+            <span class="date">手稿日期 2026-12-19</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/main/lean/docs/386.md">lean/docs/386.md：BSD 秩猜想与 Tate–Shafarevich 群</a>
+            <span class="site">OpenAI</span>
+            <span class="date">对应版本 2026-12-20 公开（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">lean/docs/387.md：数域上阿贝尔簇的 BSD 猜想</a>
+            <span class="site">OpenAI</span>
+            <span class="date">2026-12-27 15:10（上海时间）公开</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/README.md">The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields（预印本）</a>
+            <span class="site">OpenAI</span>
+            <span class="date">手稿日期 2026-12-25</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md">Finiteness of Tate–Shafarevich groups 及勘误（预印本）</a>
+            <span class="site">OpenAI</span>
+            <span class="date">勘误日期 2026-12-25</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math">openai/math README</a>
+            <span class="site">OpenAI</span>
+            <span class="date">2026-12-29 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.math.uwaterloo.ca/~mrubinst/openai_bsd/">Rubinstein 的 BSD 检查说明页</a>
+            <span class="site">滑铁卢大学</span>
+            <span class="date">2026-12-29 08:57（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://math.mit.edu/~drew/openai-bsd/index.html">Sutherland 对弱 BSD 等结果的独立检查页</a>
+            <span class="site">MIT</span>
+            <span class="date">2026-12-24 12:33（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://math.mit.edu/~drew/full-bsd/">Sutherland 对强 BSD 等结果的独立检查页</a>
+            <span class="site">MIT</span>
+            <span class="date">2026-12-28 01:27（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.41435">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure（预印本）</a>
+            <span class="site">arXiv</span>
+            <span class="date">2026-12-25 02:57（上海时间）提交</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/html/2612.41435">Ramulus 论文 HTML 全文（预印本）</a>
+            <span class="site">arXiv</span>
+            <span class="date">v1，2026-12-25（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/MoGuanlin/ramulux">MoGuanlin/ramulux（原 MoGuanlin/Ramulus）</a>
+            <span class="site">GitHub</span>
+            <span class="date">2026-12-29 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/MoGuanlin/ramulux/blob/main/CHANGELOG.md">Ramulux CHANGELOG</a>
+            <span class="site">GitHub</span>
+            <span class="date">1.1.0，2026-12-28</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/MoGuanlin/ramulux/blob/main/delaunay-stretch-factor/chains/README.md">Ramulux：圆盘链证明及其 Lean 形式化</a>
+            <span class="site">GitHub</span>
+            <span class="date">2026-12-29 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/MoGuanlin/ramulux/blob/main/delaunay-stretch-factor/direct/README.md">Ramulux：直接证明及其 Lean 形式化</a>
+            <span class="site">GitHub</span>
+            <span class="date">2026-12-29 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://x.com/mathandcobb/status/2137188218386674176">Alvaro Lozano-Robledo：数千页手稿尚无人读过</a>
+            <span class="site">X</span>
+            <span class="date">2026-12-27 22:05（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://x.com/mathandcobb/status/2137287779046641682">Alvaro Lozano-Robledo 对合成算术上同调的评论</a>
+            <span class="site">X</span>
+            <span class="date">2026-12-28 04:41（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://x.com/mathandcobb/status/2137290013981475247">Alvaro Lozano-Robledo 后续评论</a>
+            <span class="site">X</span>
+            <span class="date">2026-12-28 04:50（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://x.com/jdlichtman/status/2137429462056898732">Jared Duker Lichtman 关于新数学结构的评论</a>
+            <span class="site">X</span>
+            <span class="date">2026-12-28 14:04（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://x.com/littmath/status/2137561882944757966">Daniel Litt 评论对新理论的过早评价</a>
+            <span class="site">X</span>
+            <span class="date">2026-12-28 22:50（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://x.com/rperezmarco/status/2137712913867477440">Ricardo Pérez-Marco 指控 OpenAI 未引用先前工作</a>
+            <span class="site">X</span>
+            <span class="date">2026-12-29 08:50（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://news.ycombinator.com/item?id=51072320">Hacker News：Full Birch and Swinnerton-Dyer Conjecture</a>
+            <span class="site">Hacker News</span>
+            <span class="date">2026-12-27 起</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.claymath.org/news/millennium-prize-problems-update-2/">Millennium Prize Problems Update</a>
+            <span class="site">Clay Mathematics Institute</span>
+            <span class="date">页面日期 2026-12-23</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/">Clay：Birch and Swinnerton-Dyer Conjecture</a>
+            <span class="site">Clay Mathematics Institute</span>
+            <span class="date">2026-12-29 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.thepaper.cn/newsDetail_forward_34753822">AI再破千禧年数学难题？一套被长期搁置的数学工具如今撬开了数论研究边界</a>
+            <span class="site">澎湃新闻</span>
+            <span class="date">2026-12-21 18:04（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://finance.sina.com.cn/tech/digi/2026-12-27/doc-inkfqynv4995028.shtml">再攻数论核心难题：OpenAI 宣称证明强 BSD 猜想</a>
+            <span class="site">IT之家，新浪科技转载</span>
+            <span class="date">2026-12-27 22:52（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.qbitai.com/2026/12/519877.html">OpenAI连发8篇论文，又一千禧年难题被拿下！</a>
+            <span class="site">量子位</span>
+            <span class="date">2026-12-28</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.163.com/dy/article/LF7MHHGU0511ABV6.html">刚刚，OpenAI放出完整版BSD猜想证明！</a>
+            <span class="site">新智元，网易</span>
+            <span class="date">2026-12-28 08:52（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://finance.sina.com.cn/wm/2026-12-28/doc-inkfsnqk6119230.shtml">OpenAI给出八篇数学论文，再次证明千禧年难题！</a>
+            <span class="site">人工智能前沿讲习，新浪财经</span>
+            <span class="date">2026-12-28 16:05（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://eu.36kr.com/zh/p/4132476310218500">OpenAI发布2478页手稿 攻克千禧难题并自创全新数学体系</a>
+            <span class="site">APPSO，36氪</span>
+            <span class="date">2026-12-29 08:28（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/ComparatorChallenges/FCStrongBSD.lean">FCStrongBSD.lean</a>
+            <span class="site">OpenAI</span>
+            <span class="date">提交 0364b3e0</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://openai.com/index/gpt-ada-physics/">GPT-Ada helps physicists make progress on decades-old problems</a>
+            <span class="site">OpenAI</span>
+            <span class="date">页面日期 2026-12-21</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.30255">A Frontier de Sitter model in M theory（预印本）</a>
+            <span class="site">arXiv</span>
+            <span class="date">2026-12-18 提交</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://mistral.ai/news/mistral-discovery/">Mistral Discovery: Frontier AI in the hands of scientists</a>
+            <span class="site">Mistral AI</span>
+            <span class="date">页面日期 2026-12-22</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="footer"><span class="footer-nav"><a href="../index.html" aria-current="true">AI 报告</a> | <a href="../invest/index.html">投资资讯</a></span>由「AI 报告」撰写。判断与推断均已单独标注，不应当作已核事实来引用。打印时目录会自动隐藏。</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
