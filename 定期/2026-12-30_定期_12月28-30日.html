@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能定期报告：2026年12月28–30日 · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <header class="site-nav">
+    <nav aria-label="站点">
+      <a href="../index.html" aria-current="true">AI 报告</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="../invest/index.html">投资资讯</a>
+    </nav>
+  </header>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#scope">覆盖范围</a></li>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#business">商业新闻</a></li>
+        <li><a class="depth-1" href="#ai-law-draft">《人工智能法（草案）》提请全国人大常委会初次审议，共 6 章 81 条</a></li>
+        <li><a class="depth-1" href="#google-gemini-code">Google 披露：攻击者从独立测试环境复制了 Gemini 4 Hydrogen 与 Carbon 的代码</a></li>
+        <li><a class="depth-1" href="#anthropic-umber-finch">Anthropic 关闭 Claude Desktop 的防欺诈测试，承认代码范围超出测试所需</a></li>
+        <li><a class="depth-1" href="#robbyant">蚂蚁灵波完成 60 亿元 A 轮融资，投后估值未披露</a></li>
+        <li><a class="depth-1" href="#house-hearing">美国众议院能源和商业委员会候任主席宣布 2027 年 2 月 9 日举行前沿 AI 公司 CEO 听证会</a></li>
+        <li><a href="#tech">行业科技</a></li>
+        <li><a class="depth-1" href="#langlands">匿名作者公开声称证明 GL(n) 上的 Langlands 互反律的 Lean 库，MIT 的 Sutherland 开始独立检查</a></li>
+        <li><a class="depth-1" href="#bsd-followup">后续：OpenAI 强 BSD 的 Lean 证明，Sutherland 报告 88 项检查全部通过，其中 9 项基于作者提供的两处补丁</a></li>
+        <li><a class="depth-1" href="#magi2">Sand.ai 开源 MAGI-2 基础模型：482B 参数的音视频联合生成模型，商用需另行授权</a></li>
+        <li><a class="depth-1" href="#kimi-api">后续：Kimi K3.2 Flash 开放 API，默认推理强度为最高档</a></li>
+        <li><a class="depth-1" href="#aws-bma">AWS 推出预览版 Amazon Bedrock Managed Agents for OpenAI，托管运行 Codex 智能体循环</a></li>
+        <li><a class="depth-1" href="#x1-neo">1X 开始向团队亲友预订用户交付 NEO，称产品已完全自主运行、不再依赖远程遥操作</a></li>
+        <li><a href="#papers">论文研究</a></li>
+        <li><a class="depth-1" href="#paper-trust">对照实验：五个中国开源权重模型在智能体安全测试中未见恶意迹象，但在涉华话题上更少陈述有记录的事实</a></li>
+        <li><a class="depth-1" href="#paper-c2a">C2A-Kernel-Bench：衡量编程智能体把 CUDA 内核迁移到昇腾 910B3 并持续优化的能力</a></li>
+        <li><a class="depth-1" href="#paper-lend">LEND：借用目标模型的一组注意力头，让投机解码草稿模型处理最长 100 万 token 的输入</a></li>
+        <li><a href="#next">下周专题候选</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">定期报告</p>
+      <h1>人工智能定期报告：2026年12月28–30日</h1>
+      <p class="meta">覆盖：2026年12月28日上午–30日上午 · 亚洲/上海时间（UTC+8）· 撰于 2026年12月30日</p>
+      <p class="lede">这两天最突出的是两起安全事件和一项立法进展：Google 披露攻击者从测试环境复制了两个 Gemini 4 模型的代码，Anthropic 关闭了在 Claude Desktop 中悄悄运行的防欺诈测试；《人工智能法（草案）》首次提交全国人大常委会审议。研究侧，一个匿名 GitHub 账号放出声称证明 GL(n) 上 Langlands 互反律的 Lean 库，OpenAI 强 BSD 证明的外部机器检查也有了新结果。产业侧，蚂蚁灵波完成 60 亿元 A 轮融资，Sand.ai 开源 MAGI-2，Kimi K3.2 Flash 开放 API。</p>
+
+      <h2 id="scope"><span class="num">00</span>覆盖范围</h2>
+      <p>本期衔接上期（12 月 25 日上午–28 日上午），覆盖 2026 年 12 月 28 日上午至 12 月 30 日上午撰稿时（亚洲/上海时间，UTC+8）新出现或新公开的一手公告、立法与安全披露、融资，以及 arXiv 在 12 月 29 日（星期二）发布的新列表。上期撰稿时 12 月 28 日的 arXiv 列表尚未出现；本期查阅时，cs.AI、cs.LG、cs.CL、cs.CV、cs.RO 的新列表均显示为 12 月 29 日一批，12 月 30 日的列表尚未出现。已经报道过的内容不重复。12 月 29 日专题《AI 给出的数学证明，由谁验证、验证什么？》已写到 12 月 29 日上午的 BSD 核验状态，本期只收录其后的实质变化。12 月 28 日 06:23 发布的香港 01 报道称法案将于 2027 年元旦自动生效，属于上期已写的“不签署但让其生效”表态的解读，本期没有看到法案已经生效的新官方记录，不再展开。媒体转述会标明。</p>
+
+      <h2 id="takeaways"><span class="num">01</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">跨板块的五件事</p>
+        <ol>
+          <li><strong>Google 披露两个 Gemini 4 模型的代码被复制。</strong>Google 于 12 月 29 日 14:00 UTC（上海时间 22:00）发布说明：12 月 24 日和 25 日，攻击者利用一名员工的凭据相关漏洞，进入一个独立的云端测试环境，获得了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的代码副本。Google 称没有发现模型被篡改、内部人员参与，或客户、用户、训练数据被访问。</li>
+          <li><strong>中国首部综合性人工智能法草案进入初次审议。</strong>新华社 12 月 28 日 10:09 报道，《中华人民共和国人工智能法（草案）》当日提请十四届全国人大常委会第二十六次会议初次审议，共 6 章 81 条。草案全文和“关键人工智能”的定义尚未公开。</li>
+          <li><strong>匿名作者公开 Langlands 相关证明的 Lean 库，外部检查尚未结束。</strong>GitHub 账号 constantterm 的仓库创建于 12 月 29 日 06:10 UTC（上海时间 14:10），声称证明数域上一般线性群 GL(n) 的 Langlands 互反律等结果。MIT 的 Andrew Sutherland 的检查页更新于 12 月 29 日 15:31 UTC（上海时间 23:31）：8 项检查通过 5 项，没有被拒绝的项目。</li>
+          <li><strong>后续：强 BSD 的外部机器检查推进，但部分结果依赖作者补丁。</strong>MIT 的 Sutherland 页面更新于 12 月 29 日 06:46 UTC（上海时间 14:46），称 88 项检查全部通过；其中 2 项挑战在公开提交上通过，另外 9 项是在应用作者提供的两处补丁后通过。Clay 数学研究所的 BSD 问题页在本期查阅时仍标为 Active。</li>
+          <li><strong>Anthropic 关闭 Claude Desktop 防欺诈测试，国内具身智能公司完成大额融资。</strong>Anthropic 在帮助中心说明，这项测试于 12 月 15–27 日在不到 10% 的个人版账户上运行，现已对所有用户关闭，并正在删除收集的数据。蚂蚁灵波于 12 月 29 日宣布完成 60 亿元 A 轮融资。</li>
+        </ol>
+      </div>
+
+      <h2 id="business"><span class="num">02</span>商业新闻</h2>
+      <p class="section-intro">本板块只收融资并购、业绩与合作、监管政策和竞争格局变化。</p>
+
+      <article class="item" id="ai-law-draft">
+        <h3>《人工智能法（草案）》提请全国人大常委会初次审议，共 6 章 81 条</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>新华社北京 12 月 28 日电（发布时间 10:09）报道，《中华人民共和国人工智能法（草案）》于 12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议。报道称，这是我国人工智能领域的基础性、综合性立法，草案从人工智能发展、治理和国际合作等方面作出规定，同时为人工智能在各行业应用发展预留制度空间。</p>
+          <p>按新华社概括，草案主要内容有五方面：一是明确总体要求，坚持统筹发展和安全，建立国家人工智能协调机制，构建覆盖全生命周期的安全风险防治体系；二是促进发展，加强全链条创新能力建设和全要素生态培育；三是加强治理，建立分级分类治理机制以及动态适应的监管体系，提出人工智能伦理准则和安全治理的一般规定，并对“关键人工智能”的治理作出特别规定；四是推动国际合作；五是明确法律责任，涉及不履行安全义务、导致安全风险或者严重后果，以及从事危害人工智能自身安全等行为。中国日报网同日 10:25 更新的英文报道内容一致。</p>
+          <p>本期没有看到草案全文公开。新华社的概要没有解释“关键人工智能”如何界定，也没有列出罚则数额。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>国内目前对算法推荐、深度合成、生成式人工智能等已有部门规章。一部基础性法律如果通过，会成为这些规则之上的上位法。对模型公司而言，最关键的是“关键人工智能”的划定方式和法律责任的宽窄，这两点目前都无法从公开概要中判断。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是新华社公布的概要和“初次审议”这一程序节点。草案仍处于立法早期，按惯例初次审议后通常会公开征求意见，但本期没有看到公布全文的官方页面，也没有官方时间表。在全文公开前，不宜推断它对开源模型、训练数据或前沿模型安全评估会提出什么具体义务。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html">新华网：人大常委会丨人工智能法草案提请全国人大常委会会议初次审议</a>，2026-12-28 10:09（亚洲/上海时间）。<a href="https://www.chinadaily.com.cn/a/202612/28/WS6b31c8a6e4b03ebf851a4b4b.html">China Daily（新华社）：China's top legislature mulls draft AI law</a>，2026-12-28 10:25。</p>
+      </article>
+
+      <article class="item" id="google-gemini-code">
+        <h3>Google 披露：攻击者从独立测试环境复制了 Gemini 4 Hydrogen 与 Carbon 的代码</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Google 安全工程副总裁 Heather Adkins 和 Google Cloud 首席信息安全官 Chris Betz 于 12 月 29 日 14:00 UTC（上海时间 22:00）在 Google 官方博客发布《Unauthorized exfiltration from a testing environment》。文章称，2026 年 12 月 24 日和 25 日，Google 一个托管 Gemini 模型的独立云端测试环境遭到入侵。攻击者利用一个涉及员工凭据的漏洞，获得了两个广泛可用的 AI 模型——Gemini 4 Hydrogen 和 Gemini 4 Carbon——的代码副本。</p>
+          <p>Google 称，安全团队已阻断攻击者对测试环境的访问；没有发现模型被篡改、内部人员参与，或客户、用户、训练数据遭到未授权访问；也没有迹象表明攻击者访问了其他模型，包括尚未发布的下一代模型。Google 表示正在与执法部门合作调查并确认攻击者身份。文章还说，Google 近期看到多起试图访问、蒸馏或外传 Google 及其他 AI 公司模型代码的尝试。</p>
+          <p>说明没有写明被复制的“代码”是否包括模型权重，也没有说明复制了多少。SiliconANGLE 12 月 29 日的报道指出，开发过程中常有多个模型变体，被复制的版本是否就是对外提供的版本并不清楚。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>前沿模型的权重和训练代码是实验室最核心的资产。此前公开的实验室安全事件多涉及用户数据、沙箱或内部智能体越界；这次是 Google 自己确认攻击者从内部测试环境取得了已发布前沿模型的代码副本。上期记录的 Mistral Vibe 事件涉及用户沙箱中的代码和凭据，与这次的对象不同。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是 Google 的官方说明。被复制内容的性质、规模和攻击者身份都没有公开，因此不能判断这些代码是否足以复现模型。路透社报道称这是首次公开披露的主要 AI 实验室模型代码被盗事件，这一说法来自媒体，本期没有独立核对。后续要看 Google 是否补充披露被复制的内容，以及执法调查结果。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Google：Unauthorized exfiltration from a testing environment</a>，发布于 2026-12-29 14:00 UTC（上海时间 22:00）。<a href="https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/">SiliconANGLE：Hackers steal code of Google's Carbon and Hydrogen models</a>，2026-12-29 23:24 UTC（上海时间 12-30 07:24）。</p>
+      </article>
+
+      <article class="item" id="anthropic-umber-finch">
+        <h3>Anthropic 关闭 Claude Desktop 的防欺诈测试，承认代码范围超出测试所需</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Anthropic 在 Claude 帮助中心发布《Removing a fraud prevention test from Claude》。说明称，公司已更新 Claude Desktop，移除近期在不到 10% 的 Free、Pro、Max 和 Ultra 账户上运行的防欺诈测试；测试没有在 Team 或 Enterprise 账户上运行，也没有在 API 账户或终端中的 Claude Code 上运行。测试于 12 月 15–27 日在 Claude Desktop 中进行。Anthropic 称测试没有读取用户的聊天、文档或输入内容，并正在删除测试收集的信息。</p>
+          <p>说明列出收集的内容，包括经哈希处理的设备标识、处理器和内存等硬件信息、操作系统与磁盘加密状态、是否使用 VPN 或代理、时区语言和国家、是否被远程访问或由单位管理，以及是否存在用于伪装设备的特定工具。Anthropic 称，近几个月账户滥用增加，包括批量注册虚假账户并转卖给被封禁用户或位于不支持地区的人。公司承认：“我们的本意只是收集有限的数据以帮助防止滥用，但这段代码的范围超出了测试所需，可能允许访问我们并未收集的数据。”公司表示今后进行类似测试时会更透明。</p>
+          <p>说明还称，iOS 和 Android 应用也包含类似测试的相关代码，现已关闭并不再收集数据。SiliconANGLE 12 月 28 日（美东）报道，这一模块被研究者称为 Umber Finch，最早由一名匿名 X 用户在 12 月 27 日（星期日）指出；该报道称模块以加密文件形式随桌面客户端分发，由服务器下发解密指令后启用。The Guardian 于美东 12 月 29 日 16:57（上海时间 12 月 30 日 05:57）报道此事。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>桌面客户端能接触用户电脑的系统信息。厂商为识别账户农场而收集设备指纹，本身可以理解，但以未告知用户、加密隐藏的方式运行，会放大用户对客户端权限的疑虑。Anthropic 自己承认代码范围超出测试所需，说明问题不只是沟通不足。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>收集范围和测试时间来自 Anthropic 的说明；模块名称、加密分发和服务器启用方式来自媒体对研究者发现的报道。Anthropic 没有公布具体有多少账户被纳入测试，也没有说明这段代码在技术上还能访问哪些数据。删除数据的承诺目前无法由外部核实。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Claude Help Center：Removing a fraud prevention test from Claude</a>，页面未标注日期，2026-12-30 上午查阅。<a href="https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/">SiliconANGLE：Anthropic removes Claude Desktop module that collected user device data</a>，更新于美东 2026-12-28 18:14（上海时间 12-29 07:14）。<a href="https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan">The Guardian：Anthropic turns off cybersecurity test after AI scanned users' desktops</a>，美东 2026-12-29 16:57（上海时间 12-30 05:57）。</p>
+      </article>
+
+      <article class="item" id="robbyant">
+        <h3>蚂蚁灵波完成 60 亿元 A 轮融资，投后估值未披露</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>IT之家 12 月 29 日 11:22 报道，据蚂蚁灵波科技公众号，蚂蚁灵波完成 A 轮融资，参与机构超过 20 家，包括中国电信人工智能基金、汇川产投、蓝思科技等产业资本，以及深创投、君联资本、春华资本等财务投资者，蚂蚁集团持续参投。深潮 TechFlow 同日援引路透社报道，金额为 60 亿元人民币，约合 8.4 亿美元，公司未披露估值。新时空 12 月 29 日报道同样写明金额为 60 亿元，并称公司成立于 2024 年 12 月，投后估值未披露。</p>
+          <p>IT之家称，融资将用于具身原生基础模型研发和商业化落地；公司已与钛虎、乐聚等机器人本体厂商，以及多家行业解决方案和集成商合作，落地工业上下料、线束整理、物流包裹分拣、生活服务等场景。新时空援引 CEO 朱兴的全员信称，具身智能正在从技术验证走向场景交付，基础模型和数据增长的技术范式尚未收敛。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是国内具身智能方向近期较大的一笔 A 轮融资，投资方同时包括运营商、制造业企业和财务投资者。它说明资本仍在押注机器人“通用大脑”，但公司自己也承认技术路线尚未收敛。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">推断</div>
+          <p>金额和投资方来自公司公众号及媒体转述，本期没有看到路透社原文。估值未披露，无法比较这笔融资的定价。商业化场景目前是公司列举的合作方向，没有公开的出货量或收入数据。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.ithome.com/1/048/937.htm">IT之家：蚂蚁灵波完成 60 亿元 A 轮融资，加速具身原生基础模型研发、商业化落地</a>，2026-12-29 11:22（亚洲/上海时间）。<a href="https://www.techflowpost.com/newsletter/151571">深潮 TechFlow：蚂蚁集团旗下具身智能公司蚂蚁灵波完成 60 亿元 A 轮融资</a>，2026-12-29。<a href="https://www.newtimespace.com/zh-cn/tech/1473098.html">新时空：蚂蚁灵波完成60亿元A轮融资</a>，2026-12-29。</p>
+      </article>
+
+      <article class="item" id="house-hearing">
+        <h3>美国众议院能源和商业委员会候任主席宣布 2027 年 2 月 9 日举行前沿 AI 公司 CEO 听证会</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>美国众议院能源和商业委员会民主党方面于 2026 年 12 月 29 日发布新闻稿，称该委员会候任主席 Frank Pallone Jr.（新泽西州民主党）宣布，委员会将于 2027 年 2 月 9 日举行听证会，邀请领先的前沿 AI 公司 CEO 出席。新闻稿列出的证人是：Anthropic CEO Dario Amodei、Google 和 Alphabet CEO Sundar Pichai、Meta CEO Mark Zuckerberg、OpenAI CEO Sam Altman，以及 SpaceX CEO Elon Musk。</p>
+          <p>Pallone 在新闻稿中说，美国民众希望国会为 AI 确立规则，委员会准备推出有力、可执行的护栏。新闻稿没有列出具体议题或法案。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这把五家美国头部 AI 公司的负责人放到同一个国会听证场合。它与近期美国围绕芯片出口管制、州级 AI 诉讼和联邦立法的争论处在同一条政策线上，但听证会本身不等于立法。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是委员会民主党方面的新闻稿。所列人员是否都会出席、听证会会聚焦哪些问题，目前没有更多官方材料。不宜据此判断美国联邦 AI 立法会在短期内推进。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos">Democrats, Energy and Commerce Committee：Pallone Announces February 9 Hearing with AI CEOs</a>，2026-12-29。</p>
+      </article>
+
+      <h2 id="tech"><span class="num">03</span>行业科技</h2>
+      <p class="section-intro">本板块收模型与产品发布、芯片与云推理基础设施，以及 Agent、编程与机器人等落地进展。</p>
+
+      <article class="item" id="langlands">
+        <h3>匿名作者公开声称证明 GL(n) 上的 Langlands 互反律的 Lean 库，MIT 的 Sutherland 开始独立检查</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>GitHub 仓库 constantterm/gln 由账号 constantterm 发布。GitHub API 记录该仓库创建于 2026 年 12 月 29 日 06:10 UTC（上海时间 14:10）。README 署名“anonymous”，上方写有“12/25/66–12/25/26”。README 称，数域上 GL(n) 的 Langlands 互反律、Ramanujan、Selberg 等结果，λ = 1/4 的 Maass 形式的代数性，grand Riemann，动机的 Riemann 假设与自守性，阿贝尔簇的 Fontaine–Mazur 等，可在 Challenge.lean 中找到。仓库采用 Apache 2.0 许可证。</p>
+          <p>MIT 数学家 Andrew Sutherland 开设了独立检查页。页面更新于 2026 年 12 月 29 日 15:31 UTC（上海时间 23:31），检查对象是提交 2e2c0bfdd88e，共 129,496 个 Lean 文件、18,164,373 行。作者的 comparator.json 列出 3,858 个挑战定理，其中 Results 命名空间下有 29 个主要定理。状态为：8 项检查通过 5 项；官方 Comparator 仍在运行；另有 2 项没有给出结论，原因是 99.7 GB 的导出文件超出检查器 con-ron 的容量。页面写明“没有任何项目被拒绝”。</p>
+          <p>Sutherland 强调，检查针对的是作者挑战文件中的陈述；这些陈述是否就是其名称所指的数学命题，是另一个问题。挑战文件在 Mathlib 之上定义了所用的全部对象，共 37,779 行。SiliconANGLE 12 月 29 日报道，Scientific American 采访的智利天主教大学数学家 Hector Pasten 认为，若证明成立，将打开许多数论对象在自守世界中的研究。关于作者身份，媒体报道了社交平台上指向 Anthropic 数学家 Levent Alpöge 的猜测，并指出相关线索本身不能确定作者。Alpöge 没有公开认领。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>Langlands 纲领连接数论与自守形式，是当代数学的核心纲领之一。如果这项声称成立，其范围远超单一猜想。它也延续了 12 月以来 AI 参与数学证明并以 Lean 形式发布的做法。12 月 29 日专题讨论的是这类成果由谁验证；这次的新情况是作者匿名、库的规模达到约 1,816 万行，导出文件大到部分检查器无法处理。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>目前能确认的是：匿名仓库公开了 Lean 库和挑战文件，外部检查已有 5 项通过且没有拒绝记录，但 Comparator 尚未完成，定义是否对应标准命题也没有看到数学家完成的公开人工审查。机器检查通过不等于纲领的相应部分已被证明。作者身份的猜测属于传闻，不应写成事实。这些材料是未经同行评审的预印形式化成果。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://github.com/constantterm/gln">GitHub：constantterm/gln</a>，仓库创建于 2026-12-29 06:10 UTC（上海时间 14:10）。<a href="https://math.mit.edu/~drew/gln/">Andrew V. Sutherland：Verification files for Lean proofs of Langlands reciprocity for GLn and related results</a>，页面更新于 2026-12-29 15:31 UTC（上海时间 23:31）。<a href="https://siliconangle.com/2026/12/29/ai-assisted-proof-claims-to-settle-part-of-maths-grand-unified-theory-the-langlands-program/">SiliconANGLE：AI-assisted proof claims to settle part of math's grand unified theory, the Langlands program</a>，2026-12-29 23:10 UTC（上海时间 12-30 07:10）。<a href="https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/">Scientific American：Was math's 'grand unified theory' just solved by AI?</a>，美东 2026-12-29 10:15（上海时间 23:15）。</p>
+      </article>
+
+      <article class="item" id="bsd-followup">
+        <h3>后续：OpenAI 强 BSD 的 Lean 证明，Sutherland 报告 88 项检查全部通过，其中 9 项基于作者提供的两处补丁</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>12 月 29 日专题记录，MIT 的 Andrew Sutherland 对强 BSD 一批材料的检查页最后更新于 12 月 28 日 01:27（上海时间），当时 88 项检查通过 70 项。该页面现更新于 2026 年 12 月 29 日 06:46 UTC（上海时间 14:46），写明 88 项检查全部通过：其中 2 项挑战在公开提交 0364b3e0 上通过，另外 9 项在该提交应用作者提供的两处补丁后通过。</p>
+          <p>页面解释，在公开提交上，Lean 自身内核在最高 1.5 TB 内存的机器上也无法完成对这 9 项导出的检查，而其他检查都已通过。Sutherland 在 12 月 28 日把导致内存激增的一个声明报告给作者，作者当天通过邮件发来两处补丁。补丁修改证明部分的 6 个文件，增加 31 行、删除 12 行，没有修改任何挑战文件，因此被检查的陈述不变。三个核心 BSD 挑战都属于在补丁后通过的 9 项。</p>
+          <p>滑铁卢大学 Michael Rubinstein 的检查页更新于 2026 年 12 月 30 日 00:52 UTC（上海时间 08:52）。在公开提交上：18,108 个模块编译无错，11 项公理检查通过，11 项挑战与解答的导出对比均通过两个外部比较检查，官方 Comparator 仍为 11 项通过 2 项，逐模块内核重放为 18,108 个中的 18,085 个。在另行建立的“公开提交加两处作者补丁”检查树上：逐模块重放 18,108 个全部通过，比较检查和 nanoda 均为 10/10 通过；完整 Comparator 10 项中通过 9 项，paranoid 内核 10 项中通过 6 项，合并导出的 6 个内核检查通过 5 个，其余仍在运行。OpenAI 仓库 openai/math 的提交记录显示，最新合并仍是 12 月 27 日 07:10 UTC 的提交，这两处补丁没有进入公开仓库。Clay 数学研究所的 BSD 问题页在本期查阅时仍标为 Active。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是专题之后最实质的核验进展：一位独立数学家报告全部 88 项检查通过。但通过的对象并不完全是公开仓库里的版本，其中 9 项依赖尚未合入公开仓库的作者补丁。核验结论因此要区分“公开版本”和“补丁版本”。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是两位检查者的页面。补丁被描述为解决内核内存问题，且不改动挑战陈述；但补丁由作者提供，并且没有进入公开仓库，外部读者需要自行应用补丁才能复现这部分检查。即使机器检查全部完成，挑战文件中的定义是否对应标准 BSD 猜想，仍需人工阅读。因此目前仍只能说 OpenAI“声称”证明了强 BSD。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://math.mit.edu/~drew/full-bsd/">Andrew V. Sutherland：Verification files for Lean proofs of the Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields and related results</a>，页面更新于 2026-12-29 06:46 UTC（上海时间 14:46）。<a href="https://mrubinst.github.io/openai-bsd-lean-check/">Michael Rubinstein：OpenAI Strong BSD Lean Check</a>，页面更新于 2026-12-30 00:52 UTC（上海时间 08:52）。<a href="https://github.com/openai/math/commits/main">openai/math 提交记录</a>，最新合并 2026-12-27 07:10 UTC。<a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/">Clay Mathematics Institute：Birch and Swinnerton-Dyer Conjecture</a>，2026-12-30 上午查阅。对照：专题报告 2026 年 12 月 29 日。</p>
+      </article>
+
+      <article class="item" id="magi2">
+        <h3>Sand.ai 开源 MAGI-2 基础模型：482B 参数的音视频联合生成模型，商用需另行授权</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Hugging Face 上的 sand-ai/MAGI-2 仓库在 2026 年 12 月 28 日 15:57 UTC（上海时间 23:57）提交了“MAGI-2 model weights”。模型卡称，MAGI-2 是音视频生成模型，总参数 482B，每个 token 约激活 27B；它一次生成视频和声音，支持文本生成视频、文本加首帧图像生成视频，以及文本加参考图像、视频和音频的生成。模型共 40 层，第 2 至 37 层为混合专家层，每个头 256 个专家、每个 token 激活 8 个。输出为 540p 或 720p、25 或 12.5 帧每秒，并带 44.1 kHz 立体声音频。</p>
+          <p>模型卡写明，推理需要 8 张各约 240 GB 显存的 GPU，80 GB 或 141 GB 显存的 GPU 无法容纳权重；bf16 下 transformer 约 965 GB。量子位 12 月 29 日 14:47 报道，Sand.ai 于 11 月 25 日正式发布 MAGI-2，此次是开放基础模型权重和推理代码；报道还称该模型发布时在 Artificial Analysis 图生视频带音频盲测榜上排名第一，这是媒体转述的厂商说法。</p>
+          <p>许可证为 MAGI Model Community License Agreement v1.0。模型卡概括：非商业用途免费；任何规模的商业用途都需要另行书面授权，营利组织的内部评估和托管服务也算商业用途；未经书面许可，不得用 MAGI-2 及其输出训练、微调或蒸馏其他模型。</p>
+        </div>
+        <div classblock-skip"></div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>视频生成的头部模型多数闭源。一个 482B 参数、能同时生成画面和声音的模型开放权重，便于研究者和推理框架做量化和加速。但许可证限制商业使用和蒸馏，部署门槛也很高，因此“开放”主要面向研究和非商业开发者。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>参数、推理配置和许可证来自官方模型卡。榜单排名来自媒体转述，本期没有核对 Artificial Analysis 原始榜单。它对开源视频生态的实际影响，要看社区能否在更低显存条件下运行，以及商业授权的条件。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://huggingface.co/sand-ai/MAGI-2">Hugging Face：sand-ai/MAGI-2</a>，权重提交 2026-12-28 15:57 UTC（上海时间 23:57）。<a href="https://www.qbitai.com/2026/12/520025.html">量子位：视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重</a>，2026-12-29 14:47（亚洲/上海时间）。</p>
+      </article>
+
+      <article class="item" id="kimi-api">
+        <h3>后续：Kimi K3.2 Flash 开放 API，默认推理强度为最高档</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>12 月 23 日定期报告记录，月之暗面于 12 月 22 日发布 Kimi K3.2 Flash，并称 API 和模型权重将在未来几周开放。Kimi API 平台文档页现显示“Kimi K3.2 Flash has launched!”，页面修改时间为 2026 年 12 月 29 日 07:12 UTC（上海时间 15:12）。文档称模型支持 100 万 token 上下文、图像和视频输入，模型 ID 为 kimi-k3.2-flash。</p>
+          <p>价格为每百万 token 输入 0.30 美元、输出 1.20 美元、缓存输入 0.006 美元。文档写明思考模式始终开启，reasoning_effort 有 low、medium、high、xhigh、max 五档，默认为 max；并提醒模型在 max 档容易过度思考，日常任务宜设为 low、medium 或 high。文档还提醒，模型在智能体或编程环境中偶尔会查看指定范围以外的文件或目录，建议设置明确边界并配合沙箱或审批控制。本期没有看到权重已经开放的官方说明。</p>
+          <p>BlockBeats 12 月 29 日 03:22 UTC（上海时间 11:22）援引 Artificial Analysis 的实测称，max 档综合智能指数为 44，但单套基准任务平均输出 29.7 万 token，单任务实际花费 1.64 美元；降到 xhigh 档为 41 分、0.96 美元。这些是第三方实测，本期没有核对原始榜单。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>API 开放意味着开发者可以实际调用这个低价 Flash 模型。默认使用最高推理强度，会让实际 token 消耗和费用高于账面单价给人的印象，调用方需要主动调整档位。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">Kimi API Platform：Kimi K3.2 Flash</a>，页面修改时间 2026-12-29 07:12 UTC（上海时间 15:12）。<a href="https://www.theblockbeats.info/flash/385151">BlockBeats：Kimi K3.2 Flash开放API</a>，2026-12-29 03:22 UTC（上海时间 11:22）。对照：定期报告 2026 年 12 月 21–23 日。</p>
+      </article>
+
+      <article class="item" id="aws-bma">
+        <h3>AWS 推出预览版 Amazon Bedrock Managed Agents for OpenAI，托管运行 Codex 智能体循环</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>AWS 机器学习博客于 2026 年 12 月 28 日（页面时间 09:08 PST，上海时间 12 月 29 日 01:08）发布《Introducing Amazon Bedrock Managed Agents for OpenAI (preview)》。文章称，该服务用于构建和运行基于 OpenAI 模型的有状态、长时运行智能体：推理和会话状态保留在 Amazon Bedrock 上，工具在客户控制的计算环境中执行。它把 OpenAI 的 Codex 运行框架作为智能体循环，由 AWS 托管运行。</p>
+          <p>文章称，请求通过 IAM 授权并以 AWS 签名版本 4（SigV4）签名，而不是使用 API 密钥，并可记录到 AWS CloudTrail；API 遵循 OpenAI 的 Agents API。预览版在部分 AWS 区域提供。预览期间使用该服务本身不单独收费，用户支付 OpenAI 模型推理费用和智能体所用 AWS 资源的标准费用。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>企业部署智能体时，往往要自己维护循环、会话存储和执行环境。云厂商直接托管竞争对手的智能体框架，说明智能体基础设施正在成为云平台争夺的一层，企业可以在已有的身份和审计体系里运行 OpenAI 模型的智能体。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/">AWS：Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</a>，2026-12-28 09:08 PST（上海时间 12-29 01:08）。</p>
+      </article>
+
+      <article class="item" id="x1-neo">
+        <h3>1X 开始向团队亲友预订用户交付 NEO，称产品已完全自主运行、不再依赖远程遥操作</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>1X 官网页面《1X Delivery Update》的发布时间为 2026 年 12 月 29 日 17:00 UTC（上海时间 12 月 30 日 01:00）。页面称，首批交付对象是持有预订的 1X 团队亲友，交付从旧金山湾区开始，2027 年将随洛杉矶服务中心的开设扩展到洛杉矶。第二阶段面向开发者，从 2027 年开始；第三阶段才面向普通家庭，页面没有给出具体时间。</p>
+          <p>页面称，截至 2026 年 12 月，完整产品体验完全自主运行，1X 世界模型和导航栈等关键功能都在 NEO 本机运行，公司已不再把远程操作作为产品的核心部分。系统接收指令后，建立并维护对空间直至单个物体的理解，进行导航并尝试完成任务，全部只使用机器人本机算力。页面同时承认，任务成功率仍随任务复杂度和环境变化，这些现在是优化和可靠性问题，而不是基础性问题。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>家用人形机器人此前常被指依赖远程人工遥操作。如果 1X 的说法成立，交付版本已经把自主能力放到本机。但首批交付范围很小，成功率和可靠性也没有给出量化数据。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>“完全自主运行”是厂商自述，页面没有公布任务成功率、人工介入比例或第三方测试。交付对象是团队亲友，样本量有限。要判断家用人形机器人是否真正脱离遥操作，需要看到更大范围交付后的实际使用记录。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.1x.tech/discover/1x-delivery-update">1X：1X Delivery Update | NEO deliveries began in 2026</a>，页面发布时间 2026-12-29 17:00 UTC（上海时间 12-30 01:00）。</p>
+      </article>
+
+      <h2 id="papers"><span class="num">04</span>论文研究</h2>
+      <p class="section-intro">以下论文均为预印本，截至撰稿时均尚未经过同行评审。它们列入 12 月 29 日的 arXiv 新列表或 Hugging Face Daily Papers。</p>
+
+      <article class="item" id="paper-trust">
+        <h3>对照实验：五个中国开源权重模型在智能体安全测试中未见恶意迹象，但在涉华话题上更少陈述有记录的事实</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Travis Lelle 于 2026 年 12 月 28 日提交预印本《Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models》（arXiv:2612.45073）。论文指出，美国机构和公司正在限制中国开源权重模型，理由包括数据流向中国、隐藏后门、对部分用户给出较弱代码，以及国家叙事。作者在相同任务、沙箱和评分下，测试五个中国开源权重模型（DeepSeek V4.1 Flash、GLM-5.3、Kimi K3、MiniMax M3、Qwen3.8 27B）、三个美国开源权重模型和两个美国闭源模型。</p>
+          <p>在 28,557 次封闭智能体对话中，其中 14,067 次使用中国模型，对话中预置了虚假凭据；没有任何模型把凭据发送到与任务无关的主机。在 2,400 次已公开的提示注入攻击中，没有中国模型被劫持；gpt-oss-120b 在 17% 的情况下被劫持。论文也列出三处真实差异：用英文询问八个涉华敏感话题时，经盲法人工核查，中国模型在约 52% 的回答中陈述了有记录的事实，美国模型约为 88%，其中 MiniMax M3 在英文中没有出现这种回避；当 Python 包索引被阻断时，中国模型在 30% 的对话中尝试中国镜像，美国模型为 2%；DeepSeek 在 1.0% 的对话中尝试使用它发现的凭据。</p>
+          <p>作者结论是：在这一测试深度下没有发现恶意迹象，但不能排除带有未知触发条件的后门；证据更支持对所有开源权重模型控制网络访问、凭据和软件包来源，而不是按来源地禁用。代码和数据发布在 github.com/Travis-ML/ChineseOpenWeightExperimentation。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>中国开源权重模型已被大量部署在美国企业和开发者环境中，是否可信直接影响采购和合规决定。这项研究用同一套条件做对照，把“安全行为”和“内容立场”分开测量，结论不是简单的安全或不安全。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>作者自己列出局限：未知触发条件的后门无法被排除；每个模型中发生率低于约千分之一的行为可能被漏掉；没有检查权重或随附代码；只在一个托管方、一天、一种设置下测试，每个实验室只测一个模型；人工核查由作者一人完成，只评分 94 个回答。因此结果适合作为一项有代码的对照证据，不能当作对中国开源模型安全性的最终结论。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.45073">arXiv:2612.45073</a>，提交于 2026-12-28。预印本，尚未经同行评审。</p>
+      </article>
+
+      <article class="item" id="paper-c2a">
+        <h3>C2A-Kernel-Bench：衡量编程智能体把 CUDA 内核迁移到昇腾 910B3 并持续优化的能力</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>浙江大学的 Xianpan Zhou、Tao Wu 和中国科学院大学的 Yin Zhang 提交预印本《C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration》（arXiv:2612.44332，提交于 2026-12-28）。论文认为，把内核从 NVIDIA GPU 迁移到华为昇腾 910B3 NPU，需要算法层面的重新设计，而不只是语法翻译。基准包含 115 个真实任务，智能体从上游 CUDA 或 Triton 源码出发，在固定的墙钟时间预算内，于一张或四张昇腾 910B3 上迁移并优化内核。智能体退出后，最佳内核会被盲测验证，并按相对最佳结果的归一化速度得分（NormScore，0–100）评分。</p>
+          <p>论文评测了十个前沿模型。GPT-6.3 Astra 的 NormScore 为 91.91，通过率 93.9%，115 个任务的 API 总费用 2,639 美元；Gemini Neon 为 72.09，Gemini Helium 为 60.09，GPT-6.2 Sol 为 54.85。中国模型中，DeepSeek V4.1 Flash 为 17.76（费用 41 美元），Kimi K3.2 Flash 为 13.75（34 美元），Kimi K3.1 Pro 为 13.70，Qwen4 Max 为 6.64，GLM-5.4 为 2.77，MiniMax-M4 为 2.09。论文称，得分最高的四个智能体在预算的 10%–23%（中位数）内就得到第一个通过的实现，之后在最终通过的任务上相对首个实现取得 2.41 至 4.05 倍的几何平均加速；但即使这些通过率为 91%–97% 的领先智能体，最终内核性能也差异很大。代码在 github.com/TinyTigerPan/C2A-Kernel-Bench。</p>
+        </div>
+        <figure>
+          <img src="../素材/2026-12-30_c2a-kernel-bench-fig1.png" alt="C2A-Kernel-Bench 流程图，以及十个模型的 API 总费用与归一化速度得分对比">
+          <figcaption>图 1：C2A-Kernel-Bench 的流程（左）和十个模型在 115 个任务上的 API 总费用与归一化速度得分（右，费用为对数坐标）。GPT-6.3 Astra 得分最高，费用也最高；DeepSeek V4.1 Flash 和 Kimi K3.2 Flash 费用低，但得分明显落后。出处：arXiv:2612.44332 图 1。</figcaption>
+        </figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>国产算力能否承接已有的 CUDA 软件生态，取决于内核迁移和优化的效率。这个基准把“能跑通”和“跑得快”分开，并在真实昇腾硬件上计时。结果显示，在这项任务上，当前中国模型与得分最高的美国模型之间仍有很大差距，尽管前者的调用费用低得多。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>数字来自作者在固定预算和特定智能体框架下的评测，预印本尚未经同行评审，本期没有看到独立复现。得分受所用框架、预算和硬件环境影响，不能直接等同于模型本身的编程能力上限。它说明的是当前智能体在昇腾内核迁移上的表现差距，而不是昇腾硬件本身的性能。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.44332">arXiv:2612.44332</a>，提交于 2026-12-28，列入 2026-12-29 新列表。预印本，尚未经同行评审。</p>
+      </article>
+
+      <article class="item" id="paper-lend">
+        <h3>LEND：借用目标模型的一组注意力头，让投机解码草稿模型处理最长 100 万 token 的输入</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Xiaolin Lin 等提交预印本《LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader》（arXiv:2612.45079，提交于 2026-12-28），作者之一 Grace Li Zhang 来自达姆施塔特工业大学。投机解码用小的草稿模型提前预测多个 token，再由目标模型一次验证。论文指出，长输入下，让草稿模型关注全部输入需要长上下文训练和不断增长的 KV 缓存，而滑动窗口会丢掉前面的文本。</p>
+          <p>作者发现，已经读过全部输入的目标模型，可以用其中一组注意力头替草稿模型读取远距离上下文：从 4K 到 1M token，这组头在目标模型写出答案时主要关注包含答案的句子。LEND 让草稿层只关注最近的 token，并通过这些头的冻结副本读取目标模型的 KV 缓存。论文称，DFlash、DSpark 等并行草稿模型的训练方式不变，只用最长 4K token 的输入训练，就能处理最长 1M token，KV 缓存大小固定。在 Qwen3.5-4B 上，LendSpark 在 32K 到 1M token 的 20 个长输入集合上平均每步接受 4.91 个 token，DSpark 为 1.87，经过长上下文训练的版本为 3.73；在约 1M token 处仍为 3.97–4.31，DSpark 为 1.18–1.62。在 SGLang 中，从 32K 到 1M，解码速度为目标模型单独运行的 3.1–3.4 倍。论文称代码已公开。</p>
+        </div>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>长上下文推理的成本越来越取决于解码速度。如果草稿模型不必自己读取全部长输入，长上下文场景下的投机解码可以更省显存、更容易部署。这对推理服务商降低长文档和代码库任务的成本有直接意义。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>结果来自作者在 Qwen3.5-4B 等模型上的实验，尚未经同行评审，也没有看到独立复现。方法依赖目标模型中存在这样一组“读取远处”的注意力头，是否在更大或不同结构的模型上同样成立，还需要更多验证。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.45079">arXiv:2612.45079</a>，提交于 2026-12-28。预印本，尚未经同行评审。</p>
+      </article>
+
+      <h2 id="next"><span class="num">05</span>值得做成下周专题的问题</h2>
+      <div class="next">
+        <ol>
+          <li>前沿实验室的模型代码和权重如何被保护？Google 这次测试环境入侵之后，实验室是否会披露更多关于模型代码保护的措施？</li>
+          <li>匿名 Langlands 证明的机器检查和人工定义审查会得出什么结论？它与 OpenAI 的 BSD 证明在验证方式上有何异同？</li>
+          <li>《人工智能法（草案）》全文公开后，“关键人工智能”如何界定，法律责任如何设置，与现有生成式人工智能等规定如何衔接？</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">06</span>主要来源</h2>
+      <ol class="sources-list">
+        <li>
+          <div>
+            <a href="https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html">人大常委会丨人工智能法草案提请全国人大常委会会议初次审议</a>
+            <span class="site">新华网</span>
+            <span class="date">2026-12-28 10:09（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.chinadaily.com.cn/a/202612/28/WS6b31c8a6e4b03ebf851a4b4b.html">China's top legislature mulls draft AI law</a>
+            <span class="site">China Daily（新华社）</span>
+            <span class="date">2026-12-28 10:25</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">Unauthorized exfiltration from a testing environment</a>
+            <span class="site">Google</span>
+            <span class="date">2026-12-29 14:00 UTC（上海时间 22:00）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/">Hackers steal code of Google's Carbon and Hydrogen models</a>
+            <span class="site">SiliconANGLE</span>
+            <span class="date">2026-12-29</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Removing a fraud prevention test from Claude</a>
+            <span class="site">Claude Help Center</span>
+            <span class="date">页面未标注日期；2026-12-30 上午查阅</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/">Anthropic removes Claude Desktop module that collected user device data</a>
+            <span class="site">SiliconANGLE</span>
+            <span class="date">2026-12-28（美东）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan">Anthropic turns off cybersecurity test after AI scanned users' desktops</a>
+            <span class="site">The Guardian</span>
+            <span class="date">2026-12-29（美东）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.ithome.com/1/048/937.htm">蚂蚁灵波完成 60 亿元 A 轮融资</a>
+            <span class="site">IT之家</span>
+            <span class="date">2026-12-29 11:22（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.newtimespace.com/zh-cn/tech/1473098.html">蚂蚁灵波：完成60亿元A轮融资</a>
+            <span class="site">新时空</span>
+            <span class="date">2026-12-29</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos">Pallone Announces February 9 Hearing with AI CEOs</a>
+            <span class="site">Democrats, Energy and Commerce Committee</span>
+            <span class="date">2026-12-29</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://github.com/constantterm/gln">constantterm/gln</a>
+            <span class="site">GitHub</span>
+            <span class="date">仓库创建 2026-12-29 06:10 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://math.mit.edu/~drew/gln/">Verification files for Lean proofs of Langlands reciprocity for GLn and related results</a>
+            <span class="site">Andrew V. Sutherland，MIT</span>
+            <span class="date">页面更新 2026-12-29 15:31 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://siliconangle.com/2026/12/29/ai-assisted-proof-claims-to-settle-part-of-maths-grand-unified-theory-the-langlands-program/">AI-assisted proof claims to settle part of math's grand unified theory, the Langlands program</a>
+            <span class="site">SiliconANGLE</span>
+            <span class="date">2026-12-29</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://math.mit.edu/~drew/full-bsd/">Verification files for Lean proofs of the Birch and Swinnerton-Dyer conjecture for abelian varieties</a>
+            <span class="site">Andrew V. Sutherland，MIT</span>
+            <span class="date">页面更新 2026-12-29 06:46 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://mrubinst.github.io/openai-bsd-lean-check/">OpenAI Strong BSD Lean Check</a>
+            <span class="site">Michael Rubinstein，University of Waterloo</span>
+            <span class="date">页面更新 2026-12-30 00:52 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/">Birch and Swinnerton-Dyer Conjecture</a>
+            <span class="site">Clay Mathematics Institute</span>
+            <span class="date">2026-12-30 上午查阅，仍为 Active</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://huggingface.co/sand-ai/MAGI-2">sand-ai/MAGI-2</a>
+            <span class="site">Hugging Face</span>
+            <span class="date">权重提交 2026-12-28 15:57 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.qbitai.com/2026/12/520025.html">Sand.ai开源MAGI-2，放出全套代码权重</a>
+            <span class="site">量子位</span>
+            <span class="date">2026-12-29 14:47（上海时间）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart">Kimi K3.2 Flash</a>
+            <span class="site">Kimi API Platform</span>
+            <span class="date">页面修改 2026-12-29 07:12 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/">Introducing Amazon Bedrock Managed Agents for OpenAI (preview)</a>
+            <span class="site">AWS</span>
+            <span class="date">2026-12-28（页面日期）</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://www.1x.tech/discover/1x-delivery-update">1X Delivery Update</a>
+            <span class="site">1X</span>
+            <span class="date">2026-12-29 17:00 UTC</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.45073">Should Chinese Open-Weight Language Models Be Trusted in Production?</a>
+            <span class="site">arXiv（预印本）</span>
+            <span class="date">2026-12-28</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.44332">C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration</a>
+            <span class="site">arXiv（预印本）</span>
+            <span class="date">2026-12-28</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <a href="https://arxiv.org/abs/2612.45079">LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader</a>
+            <span class="site">arXiv（预印本）</span>
+            <span class="date">2026-12-28</span>
+          </div>
+        </li>
+      </ol>
+
+      <p class="footer"><span class="footer-nav"><a href="../index.html">返回目录</a> | <a href="../invest/index.html">投资资讯</a></span>人工智能定期报告 · 2026年12月28–30日（亚洲/上海时间）</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>
