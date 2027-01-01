@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="468" viewBox="0 0 820 468" role="img" aria-label="OpenRouter：智能体、开源权重与缓存的占比变化">
+<title>OpenRouter：智能体、开源权重与缓存的占比变化</title>
+<rect width="820" height="468" fill="#fffcf7"/>
+<g font-family="Noto Sans CJK SC, Source Han Sans SC, Microsoft YaHei, sans-serif" fill="#1c1917">
+<text x="32" y="43" font-size="23" font-weight="700">OpenRouter：智能体、开源权重与缓存的占比变化</text>
+<text x="32" y="70" font-size="14" fill="#57534e">灰色为较早时期，橙色为 2026 年 11 月</text>
+<text x="32" y="117" font-size="17" font-weight="600">智能体 API key 占 token 比例</text>
+<text x="32" y="146" font-size="14" fill="#57534e">2025 年 12 月</text>
+<rect x="222" y="129" width="114" height="23" rx="3" fill="#a8a29e"/>
+<text x="346" y="146" font-size="15" font-weight="600">19%</text>
+<text x="32" y="178" font-size="14" fill="#57534e">2026 年 11 月</text>
+<rect x="222" y="161" width="474" height="23" rx="3" fill="#9a3412"/>
+<text x="706" y="178" font-size="15" font-weight="600">79%</text>
+<text x="32" y="229" font-size="17" font-weight="600">开源权重模型占 token 比例</text>
+<text x="32" y="258" font-size="14" fill="#57534e">2025-12-01 当周</text>
+<rect x="222" y="241" width="186" height="23" rx="3" fill="#a8a29e"/>
+<text x="418" y="258" font-size="15" font-weight="600">31%</text>
+<text x="32" y="290" font-size="14" fill="#57534e">2026-11-23 当周</text>
+<rect x="222" y="273" width="468" height="23" rx="3" fill="#9a3412"/>
+<text x="700" y="290" font-size="15" font-weight="600">78%</text>
+<text x="32" y="341" font-size="17" font-weight="600">付费输入 token 中缓存提供的比例</text>
+<text x="32" y="370" font-size="14" fill="#57534e">2026 年 1 月首个完整周</text>
+<rect x="222" y="353" width="168" height="23" rx="3" fill="#a8a29e"/>
+<text x="400" y="370" font-size="15" font-weight="600">28%</text>
+<text x="32" y="402" font-size="14" fill="#57534e">2026-11-23 当周</text>
+<rect x="222" y="385" width="510" height="23" rx="3" fill="#9a3412"/>
+<text x="742" y="402" font-size="15" font-weight="600">85%</text>
+<text x="32" y="448" font-size="13" fill="#57534e">仅统计 OpenRouter 平台；各项统计起点不同。数据不含 2026 年 12 月。</text>
+</g>
+</svg>
