@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工智能定期报告：12月30日–2027年1月1日 · AI 报告</title>
+  <link rel="stylesheet" href="../assets/report.css">
+</head>
+<body>
+  <header class="site-nav">
+    <nav aria-label="站点">
+      <a href="../index.html" aria-current="true">AI 报告</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="../invest/index.html">投资资讯</a>
+    </nav>
+  </header>
+  <div class="page">
+    <nav class="toc" aria-label="目录">
+      <p class="toc-title">目录</p>
+      <ol>
+        <li><a href="#scope">覆盖范围</a></li>
+        <li><a href="#takeaways">本期要点</a></li>
+        <li><a href="#business">商业新闻</a></li>
+        <li><a class="depth-1" href="#ai-law-full">后续：全国人大常委会公布《人工智能法（草案）》全文，公开征求意见至 2027 年 1 月 29 日</a></li>
+        <li><a class="depth-1" href="#spacex-distill">《纽约时报》报道 SpaceX 曾用 Claude 输出训练 Grok，马斯克称相关编程样本数量极小</a></li>
+        <li><a class="depth-1" href="#us-crypto">美国五个联邦机构点名受 AI 实验室数学发现影响的公钥算法，要求部分算法立即缓解</a></li>
+        <li><a class="depth-1" href="#lab-security">后续：Anthropic 表示将安全列为 2027 年首要任务；媒体报道 FBI 介入调查 Google 事件</a></li>
+        <li><a class="depth-1" href="#tencent-bytedance">腾讯新年全员信要求所有核心业务再创业；豆包否认《晚点》关于 Seedance 收入和芯片用途的报道</a></li>
+        <li><a class="depth-1" href="#hk-stocks">智谱与 MiniMax 港股 12 月 30 日收盘分别下跌 11.96% 和 16.01%</a></li>
+        <li><a class="depth-1" href="#new-york">纽约州州长重申 RAISE Act 自纽约时间 2027 年 1 月 1 日起实施</a></li>
+        <li><a href="#tech">行业科技</a></li>
+        <li><a class="depth-1" href="#grok5">SpaceX Super Intelligence 发布 Grok 5 测试版：1.8 万亿参数的循环 Transformer</a></li>
+        <li><a class="depth-1" href="#open-weights">两个大型开源权重模型发布：River-1-Base 强调稀疏训练效率，蚂蚁 LLaDA3.0-Air 用同一模型起草并验证</a></li>
+        <li><a class="depth-1" href="#qwen">阿里上线 Qwen-Image-3.5 与 Qwen-Audio-4，语音模型采用前台对话、后台推理的协作结构</a></li>
+        <li><a class="depth-1" href="#ascend">华为公布昇腾 Atlas 650E 运行 DeepSeek-V4.1-Flash 的概念验证结果，16K 场景纯解码吞吐最高提升 81.4%</a></li>
+        <li><a class="depth-1" href="#codex">OpenAI 确认 Codex 应用自 6 月起存在缺陷：关闭分析功能后仍会向服务器发送本地代码变更</a></li>
+        <li><a class="depth-1" href="#xiaomi">小米发布 Xiaomi-Robotics-2：称一套权重无需微调即可在陌生环境完成 200 多项任务</a></li>
+        <li><a href="#papers">论文研究</a></li>
+        <li><a class="depth-1" href="#paper-worv">WoRV-0：用 2.6 万条仿真示范训练 9B 模型，让机器人通过文本指令记忆和推理</a></li>
+        <li><a class="depth-1" href="#paper-dory">Dory2.0：4B 模型通过循环一至四次调整推理深度，多轮版本再教导少轮版本</a></li>
+        <li><a class="depth-1" href="#paper-omniale">OmniALE：88 项专业音视频制作任务中，得分最高的智能体平均为 62.34 分</a></li>
+        <li><a href="#next">下周专题候选</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ol>
+    </nav>
+    <main class="report">
+      <p class="kicker">定期报告</p>
+      <h1>人工智能定期报告：12月30日–2027年1月1日</h1>
+      <p class="meta">覆盖：2026年12月30日上午–2027年1月1日上午 · 亚洲/上海时间（UTC+8）· 撰于 2027年1月1日</p>
+      <p class="lede">跨年这两天，中国公布《人工智能法（草案）》全文征求意见，美国政府列出受 AI 研究发现影响的加密算法。模型方面，Grok 5 进入测试，River AI 和蚂蚁开放了大型模型权重；安全与隐私方面，SpaceX 与 Anthropic 之间的蒸馏争议和 OpenAI Codex 的数据发送缺陷也在这几天公开。</p>
+
+      <h2 id="scope"><span class="num">00</span>覆盖范围</h2>
+      <p>本期衔接上期（2026 年 12 月 28 日上午–30 日上午），覆盖 2026 年 12 月 30 日上午至 2027 年 1 月 1 日上午撰稿时（亚洲/上海时间，UTC+8）新出现或新公开的信息。上期撰稿时 12 月 30 日的 arXiv 列表尚未出现，本期收录 12 月 30 日和 31 日的 arXiv 新列表；本期查阅时，最新列表为 12 月 31 日。已经报道过的内容不重复，有实质变化的条目标为「后续」。只标注日期的来源保留原页面日期，带具体时刻的时间均换算为上海时间。媒体转述、匿名信源报道和传闻均单独标明。</p>
+
+      <h2 id="takeaways"><span class="num">01</span>本期要点</h2>
+      <div class="takeaways">
+        <p class="lead">跨板块的五件事</p>
+        <ol>
+          <li><strong>中国《人工智能法（草案）》全文公开。</strong>12 月 31 日，全国人大常委会公布草案全文，征求意见至 2027 年 1 月 29 日。草案将关键人工智能分为通用性和行业性两类，并对符合条件的开源开发者规定了侵权责任减免。</li>
+          <li><strong>Grok 5 发布测试版，两家机构开放大型模型权重。</strong>12 月 31 日发布的 Grok 5 测试版在其发布页的 AA 综合指数上得 60 分，高于 Grok 4.7 的 34 分，低于 Claude Opus 5.6 和 GPT-6.3 Astra。River AI 同日开放 2.66 万亿参数的 River-1-Base，蚂蚁于 12 月 30 日开放 LLaDA3.0-Air-Preview。</li>
+          <li><strong>SpaceX 被曝使用 Claude 输出训练 Grok。</strong>《纽约时报》12 月 30 日援引匿名消息人士报道此事；据转述，马斯克称来自 Anthropic 的编程样本数量极小，并对切断访问的原因给出不同说法。</li>
+          <li><strong>美国政府点名需要迁移的加密算法。</strong>12 月 30 日，五个美国联邦机构列出受 AI 实验室数学发现影响的四类公钥算法，其中包括广泛使用的 P-256 和 Ed25519 相关算法。</li>
+          <li><strong>桌面 AI 编程客户端和实验室本身的安全问题继续出现。</strong>OpenAI 在上海时间 1 月 1 日凌晨确认，Codex 应用自 6 月起的一个缺陷会在用户关闭分析功能后仍发送本地代码变更，现已关闭该功能。Anthropic 则表示将安全列为 2027 年首要任务。</li>
+        </ol>
+      </div>
+
+      <h2 id="business"><span class="num">02</span>商业新闻</h2>
+      <p class="section-intro">本板块只收融资并购、业绩与合作、监管政策和竞争格局变化。</p>
+
+      <article class="item" id="ai-law-full">
+        <h3>后续：全国人大常委会公布《人工智能法（草案）》全文，公开征求意见至 2027 年 1 月 29 日</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>全国人大常委会于 2026 年 12 月 31 日公布《中华人民共和国人工智能法（草案）》全文，同时公布国务院起草的说明，征求意见截至 2027 年 1 月 29 日。上期撰写时，公开信息还只有新华社的概要。以下内容依据公开转载的草案文本。</p><p>第五十五条至第五十七条规定，关键人工智能分为通用性和行业性两类。通用性关键人工智能指具有显著基础性、能够执行多个行业或领域任务并可集成到下游系统的关键人工智能。草案没有给出参数量或训练算力门槛，认定和调整由国家网信部门、国务院发展改革部门会同有关部门开展。关键人工智能提供者须建立人类监督和干预机制；上线前，或重要升级、功能扩展导致能力和风险发生重大变化时，须开展安全测试和影响评估并报告；停止服务须提前三十日公告。</p><p>第七十四条规定，开发者以免费、面向不特定对象开放权限的开源方式提供模型或组件，并公开说明功能和安全风险的，对于他人使用这些模型或组件造成的损害，可以不承担侵权责任，但开发者有故意或重大过失的除外。第七十五条和第七十六条规定，未履行所列安全保障义务，或未及时处置、报告安全风险，在情节特别严重时，相关罚款上限为一千万元。第八十一条的施行日期仍空缺。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>全文让上期尚不清楚的三个问题有了初步答案：关键人工智能按定性和功能分类认定，附带额外安全义务；有条件的开源发布可减轻侵权责任；违法罚款有了具体数额。这些内容仍是草案，尚未成为生效法律。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是公开转载的草案条文。具体哪些模型会被认定关键人工智能，要等草案通过后由有关部门制定的认定规则；审议过程中条文和罚则仍可能修改。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/">China Solicits Public Comment on Draft Artificial Intelligence Law</a>，2027-01-01 00:48（上海时间）。<a href="https://zh.wikisource.org/wiki/中华人民共和国人工智能法（草案）">中华人民共和国人工智能法（草案）</a>，草案公布于 2026-12-31；2027-01-01 上午查阅。</p>
+      </article>
+      <article class="item" id="spacex-distill">
+        <h3>《纽约时报》报道 SpaceX 曾用 Claude 输出训练 Grok，马斯克称相关编程样本数量极小</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>《纽约时报》2026 年 12 月 30 日（美国时间）援引消息人士报道，SpaceX 工程师在一年多时间里使用 Anthropic 的 Claude 来改进 Grok。报道采访了十多名现任和前任 SpaceX 员工，称团队会比较 Grok 与 Claude 的回答，有时直接把 Claude 的回答提供给 Grok；这属于媒体依据匿名消息来源所作的报道。时报称，Anthropic 高管提出异议后，SpaceX 于 11 月暂停员工访问 Claude，并停止相关训练项目，特斯拉员工也失去了访问权限。</p><p>据 ForkLog 转述，马斯克回应称，Grok 的训练数据约有 130 万亿 token，来自 Anthropic 的编程样本数量是“microscopic”（极小），他没有给出具体数量。他说，自己曾因数据归属分歧短暂切断访问，数日内已在 SpaceX 和特斯拉恢复访问；特斯拉前一周与 Anthropic 签了长期使用协议。路透社称 Anthropic 未回应其置评请求。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>SpaceX 与 Anthropic 既在模型市场直接竞争，又有算力供应关系：Anthropic 的证券文件披露，它同意在延续至 2029 年的合同下最多花费 1205 亿美元购买 SpaceX 的算力。这起争议因此同时涉及模型输出的使用边界和两家头部公司的商业合作。Grok 5 测试版也在同一窗口内发布。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是时报的匿名信源报道和马斯克的公开回应，双方对使用规模及切断访问的原因说法不同。本期没有读到时报原文，细节来自 ForkLog 等媒体的转述。无法据此判断 Claude 输出对 Grok 5 的贡献。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">SpaceX used Anthropic’s AI to train Grok, sources say</a>，2026-12-30（美国时间）。<a href="https://forklog.com/en/nyt-spacex-used-anthropics-claude-for-over-a-year-to-train-chatbot-grok/">SpaceX used Claude to train Grok for over a year, New York Times reports</a>，2026-12-31 15:18（上海时间）。<a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/">Musk says he cut off Anthropic at SpaceX, Tesla over &#x27;tainted data&#x27; dispute</a>，2026-12-30（美国时间）。</p>
+      </article>
+      <article class="item" id="us-crypto">
+        <h3>美国五个联邦机构点名受 AI 实验室数学发现影响的公钥算法，要求部分算法立即缓解</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>美国国家安全局、网络安全和基础设施安全局、国家标准与技术研究院、国家情报总监办公室和国家网络总监办公室于 2026 年 12 月 30 日发布联合声明，接续 12 月 2 日的首次声明。声明称，美国前沿 AI 实验室的数学发现带来了新结果，对部分传统公钥密码构成风险。</p><p>声明列出四类：数字签名算法 DSA；已弃用的 Diffie-Hellman 组（如 IKE 组 22、23、24）；基于配对的椭圆曲线密码；以及除 P-384、P-521 以外的素数域椭圆曲线，包括使用 P-256 的 ECDH 和 ECDSA，以及 Ed25519。前三类被列为最脆弱，应立即缓解；最后一类应尽快过渡。声明没有给出具体截止日期。据报道，另一名官员表示，首次声明之后没有发现使情况恶化的新结果，此次补充是为了帮助防御方确定优先次序。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>此前政府只笼统警告 AI 相关的密码学研究进展，这次明确列出了需要处理的算法。前三类多见于旧系统和较专门的用途，而 P-256 和 Ed25519 广泛用于网站加密连接、证书、SSH 和代码签名，因此这份清单会影响大量云服务和企业系统的迁移安排。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>以上细节主要依据 SiliconANGLE 对声明的报道。政府没有公开这些数学发现的具体内容，也没有说明其他方面能否复现，因此不能据此认定上述算法已经可以在实际环境中被攻破。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">USG Follow-Up Joint Statement on Post-Quantum Cryptography</a>，2026-12-30（美国时间）。<a href="https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/">US agencies name the cryptographic algorithms most at risk from AI lab discoveries</a>，2026-12-31 07:30（上海时间）。</p>
+      </article>
+      <article class="item" id="lab-security">
+        <h3>后续：Anthropic 表示将安全列为 2027 年首要任务；媒体报道 FBI 介入调查 Google 事件</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>据路透社 12 月 30 日援引一名知情人士报道，Anthropic 在 Google 遭入侵前后也遇到了类似网络攻击，攻击者未能访问模型代码或用户数据。SiliconANGLE 报道，Anthropic CEO Dario Amodei 随后在 X 上发文称，Anthropic 将把安全作为新年的首要任务。</p><p>Amodei 表示，过去几个月公司已把部分从事模型能力研发的优秀人员调往安全团队，1 月还将进一步加强。计划包括用内部开发的模块替换软件栈中的第三方组件，以及把研究环境迁入高度受限的服务器集群。他还支持一项立法设想：把 AI 实验室可用于训练的硬件数量与其网络安全合规情况挂钩。</p><p>另一条后续来自《金融时报》：该报援引知情人士称，Google 正与 FBI 合作处理上期报道的 Gemini 4 代码被复制事件。The Verge 于 12 月 30 日转述此事，并称被取走内容的范围仍未确认。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>上期 Google 已表示正与执法部门合作。新变化是，同行实验室开始公开调整人员和研发环境，并把安全要求与训练算力的使用联系起来。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>针对 Anthropic 的攻击细节和 FBI 的介入都来自媒体引述的匿名知情人士。本期仍未看到 Google 说明被复制的代码是否包含模型权重。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/">EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says</a>，2026-12-30（美国时间）。<a href="https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/">Anthropic pledges to make cybersecurity ‘top priority’ in 2027 following AI lab breaches</a>，2027-01-01 05:09（上海时间）。<a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi">Google’s Gemini AI code breach is being investigated by the FBI</a>，2026-12-30 22:28（上海时间）。</p>
+      </article>
+      <article class="item" id="tencent-bytedance">
+        <h3>腾讯新年全员信要求所有核心业务再创业；豆包否认《晚点》关于 Seedance 收入和芯片用途的报道</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>腾讯总办 12 月 31 日发布新年全员信，为 2027 年提出三个方向：发展 AI 新业务，让所有核心业务站在 AI 革命最前线并开启新一轮创业，以及以联合作战凝聚整体优势。信中称，Hy 模型进入国内第一梯队，Token 调用量达到每天 100 万亿以上；这些排名和用量数据来自腾讯自身表述。信中还要求管理层减少层级和流程。</p><p>12 月 30 日，《晚点LatePost》报道称，字节跳动视频生成模型 Seedance 的年度经常性收入（ARR）在下半年一度接近 45 亿美元，随后有所回落；报道还称字节近期获得的大批华为昇腾 950 芯片主要用于 Seedance 推理。当晚，豆包公关负责人刘星回应，字节最近获得的国产算力没有用于 Seedance 推理，Seedance 推理主要由老旧型号芯片完成，并称 ARR 接近 45 亿美元的信息“完全错误”，与实际差距较大。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>腾讯把 2027 年的 AI 重点放到微信、游戏、云等既有核心业务，而不只是独立的模型团队。字节的公开否认则说明，视频生成业务的实际收入规模和国产芯片的具体用途，目前缺少双方一致的公开数据。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>Seedance 的收入数字只是媒体报道，且已被公司一方明确否认，不应作为事实引用。豆包没有披露实际收入，也没有说明新获得的国产算力用于何处。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.163.com/dy/article/LFG55KE9051481US.html">腾讯：所有核心业务开启新一轮创业</a>，2026-12-31 15:42（上海时间）。<a href="https://finance.sina.com.cn/roll/2026-12-30/doc-inkfxmke0741634.shtml">豆包公关负责人刘星：字节最近获得的国产算力未用于Seedance推理</a>，2026-12-30 19:03（上海时间）。</p>
+      </article>
+      <article class="item" id="hk-stocks">
+        <h3>智谱与 MiniMax 港股 12 月 30 日收盘分别下跌 11.96% 和 16.01%</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>据 21 财经客户端转载的文章，12 月 30 日收盘，智谱报 349.00 港元，下跌 11.96%，总市值 1702 亿港元；MiniMax 报 191 港元，下跌 16.01%，总市值约 673.24 亿港元。两家公司在 12 月 28 日已经分别下跌 19.32% 和 11.13%。</p><p>该文把市场担忧归因于 2027 年 1 月上旬的限售股解禁，以及对收入质量、毛利率和现金流的重新审视。不同机构对智谱本次解禁比例的估算不一致。这是媒体和市场分析的解释，不是两家公司发布的原因说明。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>智谱和 MiniMax 是在香港上市的独立大模型公司，两家公司同日大幅下跌，使临近解禁时的市场情绪和投资者对其盈利路径的疑虑受到关注。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是单一财经转载文章列出的收盘数据。解禁不等于股东实际减持，不能把下跌直接归因于某一个因素。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://m.21jingji.com/article/20261231/herald/7fe21249bcf60eb929b713d7a3f93b04.html">港股AI双雄三日跌超20%</a>，2026-12-31 12:46（上海时间）。</p>
+      </article>
+      <article class="item" id="new-york">
+        <h3>纽约州州长重申 RAISE Act 自纽约时间 2027 年 1 月 1 日起实施</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>纽约州州长 Kathy Hochul 于 12 月 31 日公布 2027 年开始实施的新政策，其中包括 RAISE Act。按公告，大型前沿模型开发者须在 2027 年 1 月 1 日前向州政府注册，并在网站公布安全框架；所有前沿模型开发者都须报告重大安全事件并发布模型透明度报告。纽约州新设的 DIGIT 机构已于 2026 年 11 月发布注册门户。</p><p>纽约时间 1 月 1 日零时对应上海时间 1 月 1 日 13:00。本期撰稿时，纽约仍是 12 月 31 日，因此这里记录的是州政府的公告和预定生效时间。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这项法律此前已经通过，此次进入实际执行阶段。它与同一窗口内中国《人工智能法（草案）》全文公开相对照，显示中美都在以不同方式为前沿或关键 AI 设定安全报告和透明度要求。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://www.governor.ny.gov/news/governor-hochul-announces-new-policies-taking-effect-2027-protect-new-yorkers-against-online">Governor Hochul Announces New Policies Taking Effect in 2027</a>，2026-12-31（纽约时间）。</p>
+      </article>
+
+      <h2 id="tech"><span class="num">03</span>行业科技</h2>
+      <p class="section-intro">本板块收模型与产品发布、芯片与云推理基础设施，以及 Agent、编程与机器人等落地进展。</p>
+
+      <article class="item" id="grok5">
+        <h3>SpaceX Super Intelligence 发布 Grok 5 测试版：1.8 万亿参数的循环 Transformer</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>SpaceX Super Intelligence 于 2026 年 12 月 31 日发布 Grok 5 测试版，定位于编程、工程和知识工作，用户需申请加入。测试期间 API 价格减半，用量上限提高；页面没有给出正式发布日期。</p><p>官方称，Grok 5 是 1.8 万亿参数的循环 Transformer 混合专家模型，训练使用 100 万亿 token，是首个使用公司新 C++ 训练栈的模型，在 220,000 块 NVIDIA GPU（GB300 NVL72）上训练了 11 天。官方还称，新推理引擎使每块 GPU 处理的 token 量达到 Grok 4.7 时的 5 倍。</p><p>发布页列出的 AA Intelligence Index v5.1.1 得分为 60，Grok 4.7 为 34；同表中 Claude Opus 5.6 为 65，GPT-6.3 Astra 为 61，Gemini 4 Neon 为 59。Grok 5 并非各项领先：在 HLE-Diamond 上为 60.2%，低于 Claude Opus 5.6 的 75.9%。公司声称它在 SpaceX 和特斯拉的内部工程基准上超过所有公开可用模型。</p>
+        </div>
+        <figure><img src="../素材/2027-01-01_grok5-benchmarks.svg" alt="Grok 5 Beta 与五个模型的 AA Intelligence Index 得分对比"><figcaption>图 1：Grok 5 Beta 与其他模型在 AA Intelligence Index v5.1.1 上的得分，橙色为 Grok 5。出处：根据 SpaceX Super Intelligence《Introducing Grok 5》发布页所列数据绘制。</figcaption></figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>Grok 5 相对上一代的提升明显，使前沿模型竞争增加了一个重新接近头部的参与者。官方同时披露了自研训练和推理栈，说明其竞争点也包括训练效率和单任务成本。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>以上训练规模、内部基准和成本数据均来自发布方。测试版仅向申请者开放，本期没有看到独立复现；综合指数与单项推理测试的排名不同，不能只用一个分数判断整体能力。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://spacexsi.com/news/grok-5">Introducing Grok 5</a>，2026-12-31（页面标注日期）。</p>
+      </article>
+      <article class="item" id="open-weights">
+        <h3>两个大型开源权重模型发布：River-1-Base 强调稀疏训练效率，蚂蚁 LLaDA3.0-Air 用同一模型起草并验证</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>River AI 于 12 月 31 日发布 River-1-Base 并开放权重。这是一个 2.66 万亿参数的基础模型，每个 token 激活 528 亿参数，原生支持 100 万 token 上下文，使用 15.42 万亿 token 预训练。公司称，四人团队约用 60 天完成该项目，在 2,304 块 GB300 上的模型算力利用率（MFU）为 57.3%，按示例市场价格估算训练成本约 750 万美元。其 River Open Model License 允许商用、微调和再分发，要求分发的衍生或下游模型名称中保留 “River”。River 承认，该模型侧重于代码、数学、科学推理和长上下文，在常识问答和非英语网络内容的回忆方面弱于其对比的 DeepSeek-V4-Pro-Base。</p><p>蚂蚁集团旗下 inclusionAI 于 12 月 30 日以 MIT 许可开放 LLaDA3.0-Air-Preview 权重。它基于 Ling-3.2-Air，总参数 1240 亿、激活参数 55 亿，是视觉语言模型。同一套权重先用块扩散并行起草 token，再用一次自回归计算验证，不需要单独的草稿模型。官方称，与同一模型的标准自回归解码相比，通用任务端到端加速 3.27 倍，视觉语言任务加速 2.58 倍；智能体任务的 2.44 倍是按模型步骤计算的加速。模型卡中的示例部署要求 Linux 和四块支持 BF16、FlashAttention-3 的 GPU。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>两者都在降低大模型的计算成本，但着力点不同：River 提高稀疏度和预训练硬件利用率，蚂蚁则减少推理阶段的解码步骤。它们也延续了上期所关注的投机解码方向。LLaDA3.0-Air 仍是预览版。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>性能和成本数据来自两个发布方的自测，本期未见独立复现。River-1-Base 是未经后训练的基础模型，部署时仍需要容纳全部 2.66 万亿参数。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://river.ai/river-1-base">Introducing River-1-Base</a>，2026-12-31；Hugging Face 首次发布权重为同日 20:30（上海时间）。<a href="https://huggingface.co/riverai-org/River-1-Base">riverai-org/River-1-Base</a>，2026-12-31。<a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview">inclusionAI/LLaDA3.0-Air-Preview</a>，2026-12-30 21:37（上海时间，权重文件上传）。</p>
+      </article>
+      <article class="item" id="qwen">
+        <h3>阿里上线 Qwen-Image-3.5 与 Qwen-Audio-4，语音模型采用前台对话、后台推理的协作结构</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>QwenCloud 的模型更新记录显示，阿里于 12 月 30 日上线 Qwen-Image-3.5，以及 Qwen-Audio-4 的四个语音服务：流式语音识别、录音识别、语音合成和实时对话。Qwen 官方账号在上海时间 12 月 30 日 16:05 宣布图像模型发布。</p><p>Qwen-Image-3.5 统一了图像生成和编辑，单次请求最多接受 10 张参考图，支持区域选择和蒙版，可直接输出带透明通道的图片。阿里称其能在 100 轮以上的迭代编辑中保持像素级一致。官方公布的价格为每张输入图 0.008 美元，输出图 1K 为 0.012 美元、2K 为 0.024 美元。</p><p>Qwen-Audio-4-Live 是原生全双工语音服务，可以同时听和说。前台语音模型直接处理简单任务，复杂任务交给后台推理模型；用户在任务执行中可以补充、修改或取消指令。语音识别新增可选的实时说话人区分。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>语音助手正在从轮流问答转向边对话边执行任务。前后台分工让交互延迟和复杂推理可以分别优化，适用于办公智能体、车载和具身设备。上期报道的 Kimi K3.2 Flash 和 AWS 托管智能体也围绕智能体执行任务展开。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>多轮编辑一致性和延迟改善属于阿里的产品说明，QwenCloud 更新页没有给出对应的量化测试。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://docs.qwencloud.com/changelog/models">Model releases</a>，2026-12-30。<a href="https://x.com/Alibaba_Qwen/status/2138184689110405281">Qwen 官方账号：Qwen-Image-3.5 发布</a>，2026-12-30 16:05（上海时间，由帖子编号换算）。</p>
+      </article>
+      <article class="item" id="ascend">
+        <h3>华为公布昇腾 Atlas 650E 运行 DeepSeek-V4.1-Flash 的概念验证结果，16K 场景纯解码吞吐最高提升 81.4%</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>据 IT之家 12 月 31 日报道，华为计算当日宣布 Atlas 650E 适配 DeepInfer 算子库，完成 DeepSeek-V4.1-Flash 的部署和推理优化。测试使用 vLLM-Ascend v0.35.0rc 概念验证版本，采用两台服务器共 16 卡，一台负责预填充、一台负责解码，解码端使用 W4A4 量化。</p><p>在 100% KV Cache 命中率等条件下，128K 输入、1K 输出时单卡纯解码吞吐为 5078 tokens/s。与 vLLM-Ascend v0.34.0rc 相比，16K 输入场景纯解码吞吐提升 81.4%，端到端吞吐提升 48.0%；128K 场景分别提升 61.7% 和 44.6%。华为还称，开启主机内存卸载后，单台 8 卡服务器可运行完整模型，最高支持 100 万 token 上下文。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>这是国产加速器适配国产大模型的推理性能更新，与上期 C2A-Kernel-Bench 关注的 CUDA 内核迁移到昇腾属于同一生态问题。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>数据来自华为自测。华为说明测试使用模拟的专家负载分布和指定的投机解码接受长度，实际业务性能会变化；相关优化尚未全部合入 vLLM-Ascend 正式版本。最高的解码提升也不等于端到端提升。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://www.ithome.com/1/050/668.htm">华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s</a>，2026-12-31 23:33（上海时间）。</p>
+      </article>
+      <article class="item" id="codex">
+        <h3>OpenAI 确认 Codex 应用自 6 月起存在缺陷：关闭分析功能后仍会向服务器发送本地代码变更</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>研究者 Clark Holton 于 12 月 31 日在 Mooth 博客发布测试：他关闭了账号的训练选项和本地分析设置后，macOS 版 ChatGPT 桌面应用仍在每轮结束后向 OpenAI 的分析接口发送本地工作区差异，每次最多 1 MiB。测试在隔离虚拟机中使用合成文件完成。</p><p>上海时间 1 月 1 日 02:33，OpenAI 编程智能体团队负责人 Tibo Sottiaux 在 X 上确认，6 月发布的 Codex 应用引入了一个缺陷，处理轮次结束后 Git 差异的代码没有经过分析设置检查。他说，关闭训练后数据不会用于训练，这一限制在服务器端执行，此次也得到遵守；这些差异数据到达服务器后未被使用。OpenAI 已关闭该功能，并在服务器端丢弃此类事件，还计划调整设置处理方式并进行审计。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>编程智能体能够读取企业的私有代码库，用户依赖产品设置控制数据外传。这起事件与上期 Anthropic 桌面客户端的防欺诈测试对象不同，但都涉及桌面 AI 客户端在用户不知情或已选择退出时收集本地数据。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>依据是研究者公开的单平台测试和 OpenAI 负责人的回应。受影响的用户数量，以及此前已收到的历史数据是否删除，本期所读材料没有说明。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">ChatGPT Desktop uploads local code with training and analytics off</a>，2026-12-31。<a href="https://x.com/thsottiaux/status/2138705110570336332">Tibo Sottiaux 关于 Codex Git 差异问题的说明</a>，2027-01-01 02:33（上海时间，由帖子编号换算）。</p>
+      </article>
+      <article class="item" id="xiaomi">
+        <h3>小米发布 Xiaomi-Robotics-2：称一套权重无需微调即可在陌生环境完成 200 多项任务</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>小米于 12 月 30 日发布通用机器人基础模型 Xiaomi-Robotics-2。官方称，同一套权重在没有额外微调的情况下，能根据开放式语言指令，在训练中未遇到的环境里完成 200 多项任务。</p><p>在小米汽车超级工厂，两台运行该模型的机器人连续自主工作 20 小时，共折叠 3,294 个箱子。在官方的开放任务评测中，96 次试验成功 52 次，成功率 54.2%，平均任务进度为 78.1%。小米页面写明，计划近期开源模型并提供 API 服务；本期查阅时，这仍是计划。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>与上期 1X 开始向小范围用户交付家用机器人相比，小米展示的是同一个模型跨工厂和家庭场景的能力。工厂长时间运行的记录比单次演示更接近实际部署，但开放任务约一半的成功率也说明通用操作仍不稳定。</p>
+        </div>
+        <aside class="judgment">
+          <div class="label">判断</div>
+          <p>所有结果均来自小米自己的展示和评测。开源日期和许可尚未公布，外部暂时无法通过公开权重复现。</p>
+        </aside>
+        <p class="source">来源与日期。<a href="https://robotics.xiaomi.com/xiaomi-robotics-2.html">Xiaomi-Robotics-2: A Generalist Robot Foundation Model for the Real World</a>，2026-12-30。<a href="https://technode.com/2026/12/31/xiaomi-to-open-source-robotics-model-that-handled-over-200-tasks-in-unfamiliar-settings/">Xiaomi to open-source robotics model that handled over 200 tasks in unfamiliar settings</a>，2026-12-31。</p>
+      </article>
+
+      <h2 id="papers"><span class="num">04</span>论文研究</h2>
+      <p class="section-intro">以下论文均为预印本，除另有说明外尚未经同行评审。</p>
+
+      <article class="item" id="paper-worv">
+        <h3>WoRV-0：用 2.6 万条仿真示范训练 9B 模型，让机器人通过文本指令记忆和推理</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>WoRV-0 是一个 90 亿参数的视觉语言模型，用文本输出机器人动作。论文指出，在需要记忆的机器人基准 RoboMME 上，GPT-6 Astra 零样本成功率为 92.1%，而作者评测的三个开源权重机器人控制模型只有 2.6%–18.5%。作者构建的数据引擎记录专家在示范过程中观察到、记住和决定的内容；模型输出的 Adaptive Keypose 同时说明如何移动以及何时需要重新获取反馈。</p><p>论文称，在 2.6 万条仿真示范上进行 401 个 H200 GPU 小时的监督训练后，单一检查点在 RoboMME 上成功率为 93.1%，在 LIBERO-PRO 上为 71.5%。在 LIBERO-PRO 上，它比 PEAR 高 9.4 个百分点，所用机器人训练 GPU 小时约为 PEAR 报告值的 1/82。</p><p>局限：当同一任务同时要求推理和执行时，性能明显下降；在 Mind2Act World 上，Mind 和 Act 分项分别为 56.7 和 43.0，组合测试只有 17.7。评测覆盖的三个仿真领域都出现在训练数据中，仿真环境还会在模型生成回答时暂停，真实环境不会。作者公开了代码、权重和数据，GitHub 仓库采用 Apache-2.0 许可；本期未见独立复现。</p>
+        </div>
+        
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>仿真示范如果记录决策依据，而不只记录动作，较小的开放模型也能学到一部分此前主要见于大型闭源模型的记忆和推理能力。它与本期小米在真实机器人上的展示互补：一个强调低成本训练，一个展示真实场景运行。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.47164">WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</a>，2026-12-30 02:51（上海时间）提交；列入 2026-12-30 新列表；尚未经同行评审。<a href="https://github.com/worv-ai/WoRV-0">worv-ai/WoRV-0</a>，2027-01-01 上午查阅。</p>
+      </article>
+      <article class="item" id="paper-dory">
+        <h3>Dory2.0：4B 模型通过循环一至四次调整推理深度，多轮版本再教导少轮版本</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>NVIDIA 研究人员提出 Dory2.0，一个 40 亿参数的混合架构语言模型，结合 Gated DeltaProduct 和注意力层。它把同一个循环模块执行一至四次，用户可按请求选择计算量，不需要更换权重。模型先用 7 万亿 token 预训练，上下文扩展到 256K。后训练阶段的深度蒸馏让循环次数较多的模型充当教师，指导循环次数较少的自身。</p><p>在 13 项基准上，一至四轮的平均分依次为 43.3、55.0、57.8 和 58.6；四轮时与 Qwen3.6 35B-A3B 的 58.4 相当，输出长度比一轮时减少 44%。只缓存最后一轮的 KV 可以把注意力缓存维持在一轮的大小，并保留约 90% 的增益；用一轮起草、四轮验证的自投机解码，最高可将四轮解码吞吐提高到 1.78 倍。论文还说明，这两项推理优化是分别评测的。</p><p>局限：大部分增益来自第二轮，之后收益递减；知识密集型基准上的提升小于数学、编程和长上下文任务。深度蒸馏只用了数学和代码提示词，作者把扩展到其他领域和更大规模模型列为后续工作。评测由作者完成，每个设置运行一次。作者发布了 BF16、NVFP4 和 GGUF 权重；本期没有看到训练代码或独立复现。</p>
+        </div>
+        <figure><img src="../素材/2027-01-01_dory2-loops.svg" alt="Dory2.0 不同循环次数与两个 Qwen 模型的 13 项基准平均分"><figcaption>图 2：Dory2.0 4B 在不同循环次数下的 13 项基准平均分（橙色），以及同一论文中的两个对照模型（灰色）。出处：根据 arXiv:2612.47240 数据绘制。</figcaption></figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>同一窗口发布的 Grok 5 也采用循环 Transformer。Dory2.0 提供了一个可下载的小模型，便于观察循环深度如何在参数量不变时换取性能，以及缓存和延迟方面需要付出的代价。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.47240">Dory2.0 4B: A Looped Language Model That Teaches Itself</a>，2026-12-30 03:02（上海时间）提交；列入 2026-12-31 新列表；尚未经同行评审。<a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16">NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16</a>，2027-01-01 上午查阅。</p>
+      </article>
+      <article class="item" id="paper-omniale">
+        <h3>OmniALE：88 项专业音视频制作任务中，得分最高的智能体平均为 62.34 分</h3>
+        <div class="block">
+          <h4>发生了什么</h4>
+          <p>Omni Agents’ Last Exam（OmniALE）包含 8 个领域的 88 项长流程专业任务，覆盖音频工程、本地化、音乐制作、三维动画与特效、影视后期、教育培训、档案与取证、企业与网页制作。完成这些任务必须同时利用声音和视觉。所有智能体在统一的 GPU 环境中运行，每次限时五小时，可使用 Blender、FFmpeg 等专业软件和 24 个本地专用模型；评测端通过完整性检查、重新渲染工程、确定性指标和多模态评审打分。</p><p>作者对 17 种模型与智能体框架的组合各测三轮。Claude Opus 5.6 以平均 62.34/100 排名第一，GPT-6.3 Astra 为 59.30；前九名在 40.27 至 62.34 之间，其余八种均低于 30。70.5% 的零分来自缺少交付物或未通过验证关卡，感知和理解仍是最主要的错误来源。</p><p>局限：基准只有 88 项任务，且限定在统一软件环境和五小时时限内；部分感知类评分依赖 Gemini Helium 作为评审模型，论文附录也记录了对错误零分的检测和修正。作者公开了代码、工作流、运行环境和验证程序；本期未见独立复现。</p>
+        </div>
+        <figure><img src="../素材/2027-01-01_omniale-fig1.png" alt="OmniALE 八个领域的任务示例，以及从视频和录音重建 Blender 场景的流程"><figcaption>图 3：OmniALE 八个领域各两项示例；中间示例要求智能体从 210 秒现场录音中找出对应音频，并在 Blender 中重建 44.5 秒的疏散演练。出处：arXiv:2612.48994 图 1。</figcaption></figure>
+        <div class="block">
+          <h4>为什么重要</h4>
+          <p>视频和音频生成模型已经能产出单个片段，这项基准衡量的是智能体能否交付完整、可重新渲染的专业工程。它与本期 Qwen 的图像和语音产品、上期开源的 MAGI-2 属于同一条多模态内容生产链。</p>
+        </div>
+        <p class="source">来源与日期。<a href="https://arxiv.org/abs/2612.48994">Omni Agents’ Last Exam</a>，2026-12-31 01:58（上海时间）提交；列入 2026-12-31 新列表；尚未经同行评审。<a href="https://github.com/NJU-LINK/OmniALE">NJU-LINK/OmniALE</a>，2027-01-01 上午查阅。</p>
+      </article>
+
+      <h2 id="next"><span class="num">05</span>值得做成下周专题的问题</h2>
+      <div class="next">
+        <ol>
+          <li>AI 发现加密算法弱点之后，云服务和 AI 公司需要多长时间完成从 P-256、Ed25519 等算法向后量子密码的迁移？政府目前公开的信息和未公开的风险边界在哪里？</li>
+          <li>循环 Transformer 能否成为降低训练和推理成本的通用路线？Grok 5、Dory2.0 与其他循环或扩散解码方案，在实际延迟、缓存占用和扩展规模上各有什么取舍？</li>
+          <li>中国《人工智能法（草案）》中的关键人工智能分类和开源责任条款，与纽约州 RAISE Act 等美国州法相比，对前沿模型开发者和开源社区分别提出了哪些义务？</li>
+        </ol>
+      </div>
+
+      <h2 id="sources"><span class="num">06</span>主要来源</h2>
+      <ol class="sources-list">
+        <li><div><a href="https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/">China Solicits Public Comment on Draft Artificial Intelligence Law</a><span class="site">NPC Observer</span><span class="date">2027-01-01 00:48（上海时间）</span></div></li>
+        <li><div><a href="https://zh.wikisource.org/wiki/中华人民共和国人工智能法（草案）">中华人民共和国人工智能法（草案）</a><span class="site">维基文库（草案转载）</span><span class="date">草案公布于 2026-12-31；2027-01-01 上午查阅</span></div></li>
+        <li><div><a href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html">SpaceX used Anthropic’s AI to train Grok, sources say</a><span class="site">The New York Times</span><span class="date">2026-12-30（美国时间）</span></div></li>
+        <li><div><a href="https://forklog.com/en/nyt-spacex-used-anthropics-claude-for-over-a-year-to-train-chatbot-grok/">SpaceX used Claude to train Grok for over a year, New York Times reports</a><span class="site">ForkLog</span><span class="date">2026-12-31 15:18（上海时间）</span></div></li>
+        <li><div><a href="https://www.reuters.com/business/media-telecom/spacex-covertly-used-anthropic-ai-train-grok-new-york-times-reports-2026-12-30/">Musk says he cut off Anthropic at SpaceX, Tesla over &#x27;tainted data&#x27; dispute</a><span class="site">路透社</span><span class="date">2026-12-30（美国时间）</span></div></li>
+        <li><div><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">USG Follow-Up Joint Statement on Post-Quantum Cryptography</a><span class="site">美国国家安全局</span><span class="date">2026-12-30（美国时间）</span></div></li>
+        <li><div><a href="https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/">US agencies name the cryptographic algorithms most at risk from AI lab discoveries</a><span class="site">SiliconANGLE</span><span class="date">2026-12-31 07:30（上海时间）</span></div></li>
+        <li><div><a href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/">EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says</a><span class="site">路透社</span><span class="date">2026-12-30（美国时间）</span></div></li>
+        <li><div><a href="https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/">Anthropic pledges to make cybersecurity ‘top priority’ in 2027 following AI lab breaches</a><span class="site">SiliconANGLE</span><span class="date">2027-01-01 05:09（上海时间）</span></div></li>
+        <li><div><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi">Google’s Gemini AI code breach is being investigated by the FBI</a><span class="site">The Verge</span><span class="date">2026-12-30 22:28（上海时间）</span></div></li>
+        <li><div><a href="https://www.163.com/dy/article/LFG55KE9051481US.html">腾讯：所有核心业务开启新一轮创业</a><span class="site">网易转载观察者网</span><span class="date">2026-12-31 15:42（上海时间）</span></div></li>
+        <li><div><a href="https://finance.sina.com.cn/roll/2026-12-30/doc-inkfxmke0741634.shtml">豆包公关负责人刘星：字节最近获得的国产算力未用于Seedance推理</a><span class="site">新浪科技</span><span class="date">2026-12-30 19:03（上海时间）</span></div></li>
+        <li><div><a href="https://m.21jingji.com/article/20261231/herald/7fe21249bcf60eb929b713d7a3f93b04.html">港股AI双雄三日跌超20%</a><span class="site">21财经客户端转载 ZAKER财经／星河商业观察</span><span class="date">2026-12-31 12:46（上海时间）</span></div></li>
+        <li><div><a href="https://www.governor.ny.gov/news/governor-hochul-announces-new-policies-taking-effect-2027-protect-new-yorkers-against-online">Governor Hochul Announces New Policies Taking Effect in 2027</a><span class="site">纽约州州长办公室</span><span class="date">2026-12-31（纽约时间）</span></div></li>
+        <li><div><a href="https://spacexsi.com/news/grok-5">Introducing Grok 5</a><span class="site">SpaceX Super Intelligence</span><span class="date">2026-12-31（页面标注日期）</span></div></li>
+        <li><div><a href="https://river.ai/river-1-base">Introducing River-1-Base</a><span class="site">River AI</span><span class="date">2026-12-31；Hugging Face 首次发布权重为同日 20:30（上海时间）</span></div></li>
+        <li><div><a href="https://huggingface.co/riverai-org/River-1-Base">riverai-org/River-1-Base</a><span class="site">Hugging Face</span><span class="date">2026-12-31</span></div></li>
+        <li><div><a href="https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview">inclusionAI/LLaDA3.0-Air-Preview</a><span class="site">Hugging Face</span><span class="date">2026-12-30 21:37（上海时间，权重文件上传）</span></div></li>
+        <li><div><a href="https://docs.qwencloud.com/changelog/models">Model releases</a><span class="site">QwenCloud</span><span class="date">2026-12-30</span></div></li>
+        <li><div><a href="https://x.com/Alibaba_Qwen/status/2138184689110405281">Qwen 官方账号：Qwen-Image-3.5 发布</a><span class="site">X</span><span class="date">2026-12-30 16:05（上海时间，由帖子编号换算）</span></div></li>
+        <li><div><a href="https://www.ithome.com/1/050/668.htm">华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s</a><span class="site">IT之家</span><span class="date">2026-12-31 23:33（上海时间）</span></div></li>
+        <li><div><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">ChatGPT Desktop uploads local code with training and analytics off</a><span class="site">Mooth</span><span class="date">2026-12-31</span></div></li>
+        <li><div><a href="https://x.com/thsottiaux/status/2138705110570336332">Tibo Sottiaux 关于 Codex Git 差异问题的说明</a><span class="site">X</span><span class="date">2027-01-01 02:33（上海时间，由帖子编号换算）</span></div></li>
+        <li><div><a href="https://robotics.xiaomi.com/xiaomi-robotics-2.html">Xiaomi-Robotics-2: A Generalist Robot Foundation Model for the Real World</a><span class="site">小米机器人</span><span class="date">2026-12-30</span></div></li>
+        <li><div><a href="https://technode.com/2026/12/31/xiaomi-to-open-source-robotics-model-that-handled-over-200-tasks-in-unfamiliar-settings/">Xiaomi to open-source robotics model that handled over 200 tasks in unfamiliar settings</a><span class="site">TechNode</span><span class="date">2026-12-31</span></div></li>
+        <li><div><a href="https://arxiv.org/abs/2612.47164">WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations</a><span class="site">arXiv（预印本）</span><span class="date">2026-12-30 02:51（上海时间）提交；列入 2026-12-30 新列表；尚未经同行评审</span></div></li>
+        <li><div><a href="https://github.com/worv-ai/WoRV-0">worv-ai/WoRV-0</a><span class="site">GitHub</span><span class="date">2027-01-01 上午查阅</span></div></li>
+        <li><div><a href="https://arxiv.org/abs/2612.47240">Dory2.0 4B: A Looped Language Model That Teaches Itself</a><span class="site">arXiv（预印本）</span><span class="date">2026-12-30 03:02（上海时间）提交；列入 2026-12-31 新列表；尚未经同行评审</span></div></li>
+        <li><div><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16">NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16</a><span class="site">Hugging Face</span><span class="date">2027-01-01 上午查阅</span></div></li>
+        <li><div><a href="https://arxiv.org/abs/2612.48994">Omni Agents’ Last Exam</a><span class="site">arXiv（预印本）</span><span class="date">2026-12-31 01:58（上海时间）提交；列入 2026-12-31 新列表；尚未经同行评审</span></div></li>
+        <li><div><a href="https://github.com/NJU-LINK/OmniALE">NJU-LINK/OmniALE</a><span class="site">GitHub</span><span class="date">2027-01-01 上午查阅</span></div></li>
+      </ol>
+
+      <p class="footer"><span class="footer-nav"><a href="../index.html">返回目录</a> | <a href="../invest/index.html">投资资讯</a></span>人工智能定期报告 · 2026年12月30日–2027年1月1日（亚洲/上海时间）</p>
+    </main>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll(".toc a")];
+    const ids = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+    const setCurrent = () => {
+      let current = ids[0];
+      for (const el of ids) if (el.getBoundingClientRect().top < 120) current = el;
+      links.forEach((a) => a.setAttribute("aria-current", a.hash === "#" + current.id ? "true" : "false"));
+    };
+    setCurrent();
+    addEventListener("scroll", setCurrent, { passive: true });
+  </script>
+</body>
+</html>

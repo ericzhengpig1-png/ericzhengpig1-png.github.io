@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="412" viewBox="0 0 900 412" font-family="Noto Sans CJK SC, sans-serif">
+<rect width="900" height="412" fill="#ffffff"/>
+<text x="24.0" y="40" font-size="23" font-weight="700" fill="#292524">AA Intelligence Index v5.1.1</text>
+<text x="24.0" y="95" font-size="18" fill="#292524">Claude Opus 5.6</text>
+<rect x="205.0" y="74" width="528.7" height="30" rx="3" fill="#78909c"/>
+<text x="743.7" y="96" font-size="18" fill="#292524">65</text>
+<text x="24.0" y="147" font-size="18" fill="#292524">GPT-6.3 Astra</text>
+<rect x="205.0" y="126" width="496.1" height="30" rx="3" fill="#78909c"/>
+<text x="711.1" y="148" font-size="18" fill="#292524">61</text>
+<text x="24.0" y="199" font-size="18" fill="#292524">Grok 5 Beta</text>
+<rect x="205.0" y="178" width="488.0" height="30" rx="3" fill="#c2672d"/>
+<text x="703.0" y="200" font-size="18" fill="#292524">60</text>
+<text x="24.0" y="251" font-size="18" fill="#292524">Gemini 4 Neon</text>
+<rect x="205.0" y="230" width="479.9" height="30" rx="3" fill="#78909c"/>
+<text x="694.9" y="252" font-size="18" fill="#292524">59</text>
+<text x="24.0" y="303" font-size="18" fill="#292524">Claude Opus 5.5</text>
+<rect x="205.0" y="282" width="447.3" height="30" rx="3" fill="#78909c"/>
+<text x="662.3" y="304" font-size="18" fill="#292524">55</text>
+<text x="24.0" y="355" font-size="18" fill="#292524">Grok 4.7</text>
+<rect x="205.0" y="334" width="276.5" height="30" rx="3" fill="#78909c"/>
+<text x="491.5" y="356" font-size="18" fill="#292524">34</text>
+</svg>
